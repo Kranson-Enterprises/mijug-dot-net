@@ -544,8 +544,8 @@ img {
   will-change: transform;
 }
 </style>
-<link rel="preload" href="/assets/main.css" as="style" id="main-css-preload">
-<noscript><link rel="stylesheet" href="/assets/main.css"></noscript>
+<link rel="preload" href="/assets/main.css?v=12ad66db00d1a62c3f0e195024f481d3df644299e77d59223f3dd4ac91005d81" as="style" id="main-css-preload">
+<noscript><link rel="stylesheet" href="/assets/main.css?v=12ad66db00d1a62c3f0e195024f481d3df644299e77d59223f3dd4ac91005d81"></noscript>
 <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
   // Convert preload to stylesheet after load (CSP compliant)
   var preload = document.getElementById('main-css-preload');
@@ -561,7 +561,7 @@ img {
   
   <title>Cache Buster: Versioning the Site&#39;s CSS and JS | MIJUG.net</title>
   
-  <meta name="version" content="Nov 25, 2026" />
+  <meta name="version" content="Nov 29, 2026" />
   
 
   
@@ -573,9 +573,7 @@ img {
   
 
   <meta name="google-site-verification" content="googlece83719b3f856e56" />
-  <meta name="cache-version" content="20261125" />
-
-  <link rel="stylesheet" href="/assets/main.css?v=0529b100fa6c414f9deabc4e32e01ec81b538c9c4984eae767d660093e679094" media="print">
+  <meta name="cache-version" content="20261129" />
 
   <noscript>
     <div class="legacy-browser-notice" role="alert">
@@ -655,15 +653,15 @@ img {
     href="/feed.xml" />
   
   
-  <link rel="icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261125" />
-  <link rel="apple-touch-icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261125" />
+  <link rel="icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261129" />
+  <link rel="apple-touch-icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261129" />
   
   <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
   
 
-  <meta name="description" content="How MIJUG.net versions its CSS and JavaScript URLs: the two cache-buster scripts and their flags, what deploy:production refreshes, checks, and known issues." />
+  <meta name="description" content="How MIJUG.net versions its CSS and JavaScript URLs: the two cache-buster scripts and their flags, what deploy:production refreshes, and how to check a build." />
 <meta property="og:title" content="Cache Buster: Versioning the Site&#39;s CSS and JS" />
-<meta property="og:description" content="How MIJUG.net versions its CSS and JavaScript URLs: the two cache-buster scripts and their flags, what deploy:production refreshes, checks, and known issues." />
+<meta property="og:description" content="How MIJUG.net versions its CSS and JavaScript URLs: the two cache-buster scripts and their flags, what deploy:production refreshes, and how to check a build." />
 <meta property="og:url" content="https://www.mijug.net/docs/cache-buster/" />
 <meta property="og:site_name" content="My Info Just Under Glass" />
 <meta property="og:type" content="website" /><meta property="og:image" content="https://www.mijug.net/assets/kranson_enterprises_logo_180x180.png" /><link rel="canonical" href="https://www.mijug.net/docs/cache-buster/" />
@@ -698,7 +696,7 @@ img {
 
     <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
   window.MIJUG = window.MIJUG || {};
-  window.MIJUG.cacheVersion = "20261125";
+  window.MIJUG.cacheVersion = "20261129";
 </script>
 
     
@@ -732,14 +730,14 @@ img {
     <div class="wrapper">
       <a class="site-title" rel="home" href="/">
         
-        <img src="/assets/kranson_enterprises_logo_180x180.png?v=20261125" alt="My Info Just Under Glass" width="50" height="50">
+        <img src="/assets/kranson_enterprises_logo_180x180.png?v=20261129" alt="My Info Just Under Glass" width="50" height="50">
          My Info Just Under Glass
       </a>
 
       <!-- Mobile navigation toggle button -->
       <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation menu">
         
-        <img src="/assets/logo-mijug-48x48.png?v=20261125" alt="logo" width="24" height="24" aria-hidden="true">
+        <img src="/assets/logo-mijug-48x48.png?v=20261129" alt="logo" width="24" height="24" aria-hidden="true">
          Menu
       </button>
 
@@ -932,8 +930,7 @@ img {
     <tr>
       <td><code class="language-plaintext highlighter-rouge">cache_buster_css</code></td>
       <td>64-character hex</td>
-      <td>SHA3-256 over <code class="language-plaintext highlighter-rouge">jekyll-site/assets/main.scss</code> and every file directly inside <code class="language-plaintext highlighter-rouge">jekyll-site/assets/css/</code>
-</td>
+      <td>SHA3-256 over every <code class="language-plaintext highlighter-rouge">.css</code> and <code class="language-plaintext highlighter-rouge">.scss</code> file under <code class="language-plaintext highlighter-rouge">jekyll-site/assets/</code>, at any depth, each with its path</td>
       <td>
 <code class="language-plaintext highlighter-rouge">?v=</code> on every other asset type loaded through <code class="language-plaintext highlighter-rouge">cached-asset.html</code>: stylesheets, images, fonts, icons, the manifest, and plain links</td>
     </tr>
@@ -967,6 +964,8 @@ img {
 <div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">"stylesheet"</span> <span class="na">href=</span><span class="s">"/assets/main.css?v=40dc4992..."</span><span class="nt">&gt;</span>
 <span class="nt">&lt;script </span><span class="na">type=</span><span class="s">"module"</span> <span class="na">src=</span><span class="s">"/assets/js/mijug-es13.min.js?v=ba147ed8..."</span> <span class="na">defer</span> <span class="na">crossorigin=</span><span class="s">"anonymous"</span><span class="nt">&gt;&lt;/script&gt;</span>
 </code></pre></div></div>
+
+<p>The main stylesheet is the one exception to the plain <code class="language-plaintext highlighter-rouge">&lt;link rel="stylesheet"&gt;</code>: <code class="language-plaintext highlighter-rouge">critical-css.html</code> loads <code class="language-plaintext highlighter-rouge">/assets/main.css</code> through a <code class="language-plaintext highlighter-rouge">&lt;link rel="preload" as="style"&gt;</code> that a small script turns into the stylesheet, so the page is not held up waiting for it. That link carries the same <code class="language-plaintext highlighter-rouge">?v=</code> value.</p>
 
 <p>If <code class="language-plaintext highlighter-rouge">cache_buster_js</code> or <code class="language-plaintext highlighter-rouge">cache_buster_css</code> is empty, <code class="language-plaintext highlighter-rouge">cached-asset.html</code> uses the build time instead. A separate include, <code class="language-plaintext highlighter-rouge">cache-bust.html</code>, versions the logos, favicons, and slide-deck stylesheets with an 8-digit date (the page’s <code class="language-plaintext highlighter-rouge">last_modified_at</code>, otherwise the build date) and writes the <code class="language-plaintext highlighter-rouge">cache-version</code> meta tag. The scripts do not manage that date.</p>
 
@@ -1089,7 +1088,7 @@ img {
 
 <h3 id="checking-the-built-site-cache-managerjs">Checking the Built Site: cache-manager.js</h3>
 
-<p>This script needs a build first. It reads the HTML in <code class="language-plaintext highlighter-rouge">jekyll-site/_site/</code>, and for every <code class="language-plaintext highlighter-rouge">&lt;link rel="stylesheet"&gt;</code>, <code class="language-plaintext highlighter-rouge">&lt;script src&gt;</code>, and <code class="language-plaintext highlighter-rouge">&lt;img src&gt;</code> with a local URL it checks for <code class="language-plaintext highlighter-rouge">?v=</code> followed by an 8-digit date, a 14-digit timestamp, or a 64-character hex hash. It skips external URLs, inline SVG data URIs, anything inside <code class="language-plaintext highlighter-rouge">&lt;noscript&gt;</code>, and elements that carry a <code class="language-plaintext highlighter-rouge">data-skip-cache-bust</code> attribute. By default it checks only the category and tag archive pages; <code class="language-plaintext highlighter-rouge">--all</code> checks the whole site.</p>
+<p>This script needs a build first. It reads the HTML in <code class="language-plaintext highlighter-rouge">jekyll-site/_site/</code>, and for every <code class="language-plaintext highlighter-rouge">&lt;link rel="stylesheet"&gt;</code>, <code class="language-plaintext highlighter-rouge">&lt;link rel="preload" as="style"&gt;</code>, <code class="language-plaintext highlighter-rouge">&lt;script src&gt;</code>, and <code class="language-plaintext highlighter-rouge">&lt;img src&gt;</code> with a local URL it checks for <code class="language-plaintext highlighter-rouge">?v=</code> followed by an 8-digit date, a 14-digit timestamp, or a 64-character hex hash. It skips external URLs, inline SVG data URIs, anything inside <code class="language-plaintext highlighter-rouge">&lt;noscript&gt;</code>, and elements that carry a <code class="language-plaintext highlighter-rouge">data-skip-cache-bust</code> attribute. By default it checks only the category and tag archive pages; <code class="language-plaintext highlighter-rouge">--all</code> checks the whole site.</p>
 
 <table>
   <thead>
@@ -1175,12 +1174,11 @@ img {
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">--page &lt;path&gt;</code></td>
-      <td>Checks one file. Give the HTML file itself, such as <code class="language-plaintext highlighter-rouge">/index.html</code> or <code class="language-plaintext highlighter-rouge">/docs/cache-buster/index.html</code>
-</td>
+      <td>Checks one page. Give its address, such as <code class="language-plaintext highlighter-rouge">/about</code> or <code class="language-plaintext highlighter-rouge">/docs/cache-buster/</code>, or the HTML file itself. A path that matches no built page fails</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">--quiet</code></td>
-      <td>Prints nothing. The exit code is the only result</td>
+      <td>Prints errors, warnings and the result line only</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">--verbose</code></td>
@@ -1199,17 +1197,13 @@ img {
       <td>Exits 0 even when issues are found</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">--fix-specific</code></td>
-      <td>Not listed in <code class="language-plaintext highlighter-rouge">--help</code>. Limits the run to files already flagged in the same run; that list starts empty, so the run checks nothing</td>
-    </tr>
-    <tr>
       <td><code class="language-plaintext highlighter-rouge">--help</code></td>
       <td>Prints usage</td>
     </tr>
   </tbody>
 </table>
 
-<p>The exit code is 1 when a check finds issues (unless <code class="language-plaintext highlighter-rouge">--no-exit-code</code>), when <code class="language-plaintext highlighter-rouge">jekyll-site/_site/</code> is missing, or when a page cannot be parsed. Otherwise it is 0.</p>
+<p>The exit code is 1 when a check finds issues (unless <code class="language-plaintext highlighter-rouge">--no-exit-code</code>), when <code class="language-plaintext highlighter-rouge">jekyll-site/_site/</code> is missing, when a page cannot be read or parsed, when <code class="language-plaintext highlighter-rouge">--page</code> matches no built page, or when the run found nothing to check. Otherwise it is 0. A run that looked at no resources is a failed check, not a clean one.</p>
 
 <p><code class="language-plaintext highlighter-rouge">--fix</code> edits generated files only, and the next build replaces them. Treat it as a stopgap and fix the template, usually by loading the asset through <code class="language-plaintext highlighter-rouge">cached-asset.html</code>.</p>
 
@@ -1229,14 +1223,14 @@ img {
 ✅ SUCCESS: All resources have proper cache busting! 🎉
 </code></pre></div></div>
 
-<p><code class="language-plaintext highlighter-rouge">npm run cache:verify:all</code> checked 242 files and 1,013 resources on the same build, with no issues.</p>
+<p><code class="language-plaintext highlighter-rouge">npm run cache:verify:all</code> checked 244 files and 1,090 resources on a production build of 2026-11-29, with no issues.</p>
 
-<p><code class="language-plaintext highlighter-rouge">npm run cache:status</code> no longer prints a status summary. Apart from npm’s own <code class="language-plaintext highlighter-rouge">npm notice run</code> lines, it prints nothing, so read the exit code:</p>
+<p><code class="language-plaintext highlighter-rouge">npm run cache:status</code> prints the result line only. On a clean build:</p>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npm run cache:status<span class="p">;</span> <span class="nb">echo</span> <span class="s2">"exit code: </span><span class="nv">$?</span><span class="s2">"</span>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>✅ SUCCESS: All resources have proper cache busting! 🎉
 </code></pre></div></div>
 
-<p>0 means no issues. 1 means issues were found or there is no build. Use the <code class="language-plaintext highlighter-rouge">grep</code> command above to see the values themselves.</p>
+<p>When something is wrong it prints a warning with the number of pages affected, or an error saying why nothing could be checked, and exits 1. Use the <code class="language-plaintext highlighter-rouge">grep</code> command above to see the values themselves.</p>
 
 <h3 id="related-scripts">Related Scripts</h3>
 
@@ -1266,7 +1260,7 @@ git commit <span class="nt">-m</span> <span class="s2">"chore(deploy): refresh c
 
 <h2 id="troubleshooting">Troubleshooting</h2>
 
-<p><strong>A change does not show for visitors.</strong> View the page source on the live site and compare the <code class="language-plaintext highlighter-rouge">?v=</code> on the stylesheet or script with the value in <code class="language-plaintext highlighter-rouge">jekyll-site/_config_prod.yml</code>. If the two match but the content is old, the changed file is probably outside the hashed set (for example <code class="language-plaintext highlighter-rouge">jekyll-site/assets/fonts/inter.css</code>), so its URL did not change. An edit to the hashed sources gives a new value on the next <code class="language-plaintext highlighter-rouge">deploy:production</code>.</p>
+<p><strong>A change does not show for visitors.</strong> View the page source on the live site and compare the <code class="language-plaintext highlighter-rouge">?v=</code> on the stylesheet or script with the value in <code class="language-plaintext highlighter-rouge">jekyll-site/_config_prod.yml</code>. If the two match but the content is old, the changed file is probably not a stylesheet or script source the hashes cover (an image, for example), so its URL did not change. An edit to the hashed sources gives a new value on the next <code class="language-plaintext highlighter-rouge">deploy:production</code>.</p>
 
 <p><strong>The state file is damaged or deleted.</strong> The script warns, treats it as empty, and writes a new <code class="language-plaintext highlighter-rouge">build_time</code> on the next run. That is the same result as <code class="language-plaintext highlighter-rouge">cache:force-update</code>, so no manual reset is needed.</p>
 
@@ -1276,18 +1270,9 @@ git commit <span class="nt">-m</span> <span class="s2">"chore(deploy): refresh c
 npm run cache:verify:all
 </code></pre></div></div>
 
-<p><strong><code class="language-plaintext highlighter-rouge">cache:check-page</code> reports success but checked 0 resources.</strong> See the <code class="language-plaintext highlighter-rouge">--page</code> entry under <a href="#known-issues">Known Issues</a> and pass the HTML file path.</p>
-
 <h2 id="known-issues">Known Issues</h2>
 
-<ul>
-  <li>
-<strong><code class="language-plaintext highlighter-rouge">--page</code> with a folder path reports success without checking anything.</strong> A path such as <code class="language-plaintext highlighter-rouge">/about</code> or <code class="language-plaintext highlighter-rouge">/docs/cache-buster/</code> matches the folder before its <code class="language-plaintext highlighter-rouge">index.html</code>, fails with <code class="language-plaintext highlighter-rouge">EISDIR</code>, and still ends with “All resources have proper cache busting!” and exit code 0. A path that matches nothing also exits 0. Pass the HTML file path and confirm that “Resources checked” is above zero.</li>
-  <li>
-<strong><code class="language-plaintext highlighter-rouge">cache-manager.js --quiet</code> hides errors too,</strong> although <code class="language-plaintext highlighter-rouge">--help</code> describes it as “errors and results only”.</li>
-  <li>
-<strong>Gaps in what is hashed.</strong> <code class="language-plaintext highlighter-rouge">jekyll-site/_sass/</code> is still watched but no longer exists, and the CSS hash ignores stylesheets outside <code class="language-plaintext highlighter-rouge">main.scss</code> and the top level of <code class="language-plaintext highlighter-rouge">jekyll-site/assets/css/</code>.</li>
-</ul>
+<p>None at present. Three were listed here until November 2026 and are fixed: <code class="language-plaintext highlighter-rouge">--page</code> with a folder path (or a path that matched nothing) reported success after checking nothing; <code class="language-plaintext highlighter-rouge">--quiet</code> hid errors as well as chatter; and the CSS hash left out <code class="language-plaintext highlighter-rouge">fonts/inter.css</code> and any stylesheet in a subfolder. The main stylesheet’s own link also had no <code class="language-plaintext highlighter-rouge">?v=</code> until then.</p>
 
 <h2 id="files-involved">Files Involved</h2>
 
