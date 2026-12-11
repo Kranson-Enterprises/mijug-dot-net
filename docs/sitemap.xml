@@ -6,7 +6,7 @@
     <!-- Homepage - Highest priority -->
     <url>
         <loc>https://www.mijug.net/</loc>
-        <lastmod>2026-11-29T19:56:18-05:00</lastmod>
+        <lastmod>2026-12-10T22:21:14-05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
@@ -871,7 +871,8 @@
         
     
 
-    <!-- Archive pages - Tags (performance optimized) -->
+    <!-- Archive pages - Tags: every tag with two or more posts. A `limit: 50` here used to stop at the fiftieth tag
+         alphabetically, so no tag after about "linux" was ever listed (open item N61). -->
     
     
     
@@ -1201,18 +1202,285 @@
         
         
     
+        
+        
+        
+    
+        
+        
+        
+    
+        
+        
+        
+    
+        
+        
+        
+    
+        
+        
+        
+    
+        
+        
+        
+    
+        
+        
+        
+    
+        
+        
+        
+    
+        
+        
+        
+    
+        
+        
+        
+    
+        
+        
+        
+        <url>
+            <loc>https://www.mijug.net/tag/performance/</loc>
+            <lastmod>2026-11-22T13:30:00-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        
+    
+        
+        
+        
+    
+        
+        
+        
+    
+        
+        
+        
+        <url>
+            <loc>https://www.mijug.net/tag/productivity/</loc>
+            <lastmod>2026-05-07T15:38:20-04:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        
+    
+        
+        
+        
+    
+        
+        
+        
+    
+        
+        
+        
+    
+        
+        
+        
+        <url>
+            <loc>https://www.mijug.net/tag/security/</loc>
+            <lastmod>2026-11-22T13:30:00-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        
+    
+        
+        
+        
+    
+        
+        
+        
+        <url>
+            <loc>https://www.mijug.net/tag/sustainability/</loc>
+            <lastmod>2025-09-14T20:00:00-04:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        
+    
+        
+        
+        
+        <url>
+            <loc>https://www.mijug.net/tag/technology/</loc>
+            <lastmod>2026-06-02T15:55:00-04:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        
+    
+        
+        
+        
+    
+        
+        
+        
+    
+        
+        
+        
+        <url>
+            <loc>https://www.mijug.net/tag/tips/</loc>
+            <lastmod>2026-10-18T19:45:00-04:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        
+    
+        
+        
+        
+    
+        
+        
+        
+    
+        
+        
+        
+        <url>
+            <loc>https://www.mijug.net/tag/tutorial/</loc>
+            <lastmod>2025-10-01T21:53:42-04:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        
+    
+        
+        
+        
+        <url>
+            <loc>https://www.mijug.net/tag/typescript/</loc>
+            <lastmod>2025-10-06T16:39:01-04:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        
+    
+        
+        
+        
+        <url>
+            <loc>https://www.mijug.net/tag/usb/</loc>
+            <lastmod>2026-05-13T05:38:20-04:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        
+    
+        
+        
+        
+    
+        
+        
+        
+    
+        
+        
+        
+    
+        
+        
+        
+    
+        
+        
+        
+    
+        
+        
+        
+    
+        
+        
+        
+    
+        
+        
+        
+    
+        
+        
+        
+        <url>
+            <loc>https://www.mijug.net/tag/whimsy/</loc>
+            <lastmod>2026-11-22T13:30:00-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        
+    
+        
+        
+        
+        <url>
+            <loc>https://www.mijug.net/tag/windows/</loc>
+            <lastmod>2025-12-15T10:45:00-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        
+    
+        
+        
+        
+        <url>
+            <loc>https://www.mijug.net/tag/windows-11/</loc>
+            <lastmod>2026-04-24T20:00:00-04:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        
+    
+        
+        
+        
+        <url>
+            <loc>https://www.mijug.net/tag/wordpress/</loc>
+            <lastmod>2026-06-23T16:57:33-04:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        
+    
+        
+        
+        
+    
+        
+        
+        
+    
+        
+        
+        
+    
     
 
     <!-- Essential utility pages -->
     <url>
         <loc>https://www.mijug.net/tags/</loc>
-        <lastmod>2026-11-29T19:56:18-05:00</lastmod>
+        <lastmod>2026-12-10T22:21:14-05:00</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.4</priority>
     </url>
     <url>
         <loc>https://www.mijug.net/categories/</loc>
-        <lastmod>2026-11-29T19:56:18-05:00</lastmod>
+        <lastmod>2026-12-10T22:21:14-05:00</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.4</priority>
     </url>
