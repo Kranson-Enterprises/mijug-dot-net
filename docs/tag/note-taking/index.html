@@ -544,8 +544,8 @@ img {
   will-change: transform;
 }
 </style>
-<link rel="preload" href="/assets/main.css?v=12ad66db00d1a62c3f0e195024f481d3df644299e77d59223f3dd4ac91005d81" as="style" id="main-css-preload">
-<noscript><link rel="stylesheet" href="/assets/main.css?v=12ad66db00d1a62c3f0e195024f481d3df644299e77d59223f3dd4ac91005d81"></noscript>
+<link rel="preload" href="/assets/main.css?v=6a7156203e27397e23945319d5a24d9b4aadacabd3eee4dabffee44215f6e653" as="style" id="main-css-preload">
+<noscript><link rel="stylesheet" href="/assets/main.css?v=6a7156203e27397e23945319d5a24d9b4aadacabd3eee4dabffee44215f6e653"></noscript>
 <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
   // Convert preload to stylesheet after load (CSP compliant)
   var preload = document.getElementById('main-css-preload');
@@ -653,7 +653,7 @@ img {
   <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
   
 
-  <meta name="description" content="Articles Tagged Note-Taking on MIJUG.net. Capturing ideas on paper or on screen. 1 article: “Pencil to Markdown: The Evolution of Human Thought Capture”." />
+  <meta name="robots" content="noindex, follow" /><meta name="description" content="Articles Tagged Note-Taking on MIJUG.net. Capturing ideas on paper or on screen. 1 article: “Pencil to Markdown: The Evolution of Human Thought Capture”." />
 <meta property="og:title" content="Articles Tagged Note-Taking" />
 <meta property="og:description" content="Articles Tagged Note-Taking on MIJUG.net. Capturing ideas on paper or on screen. 1 article: “Pencil to Markdown: The Evolution of Human Thought Capture”." />
 <meta property="og:url" content="https://www.mijug.net/tag/note-taking/" />
@@ -744,18 +744,40 @@ img {
             <span aria-hidden="true">×</span>
           </button>
           <ul role="list" id="nav-items-static">
-            <!-- Pinned navigation items (optimization #7: split static/dynamic) -->
+            <!-- Pinned navigation items, as real links in the page: this list is what a visitor without JavaScript and a
+                 search engine reading the HTML get. With JavaScript, the script below builds the full sectioned list
+                 from #nav-data-dynamic and empties this one, so nothing is shown twice. -->
             
             
+            <li role="listitem">
+              <a href="/blog/" aria-label="Navigate to Blog">
+                Blog
+              </a>
+            </li>
             
             
             
+            <li role="listitem">
+              <a href="/about/" aria-label="Navigate to About">
+                About
+              </a>
+            </li>
             
             
             
+            <li role="listitem">
+              <a href="/services/" aria-label="Navigate to Services">
+                Services
+              </a>
+            </li>
             
             
             
+            <li role="listitem">
+              <a href="/docs/" aria-label="Navigate to Documentation">
+                Documentation
+              </a>
+            </li>
             
             
             
@@ -773,6 +795,11 @@ img {
             
             
             
+            <li role="listitem">
+              <a href="/docs/tags-and-categories-guide/" aria-label="Navigate to Tags and Categories System Guide">
+                Tags and Categories System Guide
+              </a>
+            </li>
             
             
             
@@ -780,6 +807,11 @@ img {
             
             
             
+            <li role="listitem">
+              <a href="/docs/cache-management/" aria-label="Navigate to Cache Management Strategies">
+                Cache Management Strategies
+              </a>
+            </li>
             
             
             
@@ -793,6 +825,11 @@ img {
             
             
             
+            <li role="listitem">
+              <a href="/docs/rel-attribute-guide/" aria-label="Navigate to The rel Attribute in HTML Links: A Comprehensive Guide">
+                The rel Attribute in HTML Links: A Comprehensive Guide
+              </a>
+            </li>
             
             
             
@@ -800,9 +837,19 @@ img {
             
             
             
+            <li role="listitem">
+              <a href="/2026/04/24/chips-and-windows/" aria-label="Navigate to Chips and Windows - 18 Years of Evolution">
+                Chips and Windows - 18 Years of Evolution
+              </a>
+            </li>
             
             
             
+            <li role="listitem">
+              <a href="/2025/12/15/computer-backup-checklist/" aria-label="Navigate to Computer Backup Checklist">
+                Computer Backup Checklist
+              </a>
+            </li>
             
             
             
@@ -834,6 +881,29 @@ img {
             
             
             
+            
+            
+            
+            
+            
+            
+            
+            
+            <li role="listitem">
+              <a href="/2025/07/02/welcome-to-mijug-dot-net/" aria-label="Navigate to Welcome to MIJUG.NET!">
+                Welcome to MIJUG.NET!
+              </a>
+            </li>
+            
+            
+            
+            
+            
+            <li role="listitem">
+              <a href="/2026/05/07/reviving-the-role-of-computer-operators/" aria-label="Navigate to Reviving the Role of Computer Operators">
+                Reviving the Role of Computer Operators
+              </a>
+            </li>
             
             
           </ul>
@@ -1223,6 +1293,15 @@ img {
         },
         
         {
+          "sectionKey": "main",
+          "title": "Documentation",
+          "permalink": "/docs/",
+          "ariaLabel": "Navigate to Documentation",
+          "current": false,
+          "navOrder": 4
+        },
+        
+        {
           "sectionKey": "docs",
           "title": "Tags and Categories System Guide",
           "permalink": "/docs/tags-and-categories-guide/",
@@ -1376,8 +1455,10 @@ img {
           lastSectionKey = item.sectionKey;
         });
 
-        // Show dynamic list
+        // Show the dynamic list. It repeats the pinned items under their sections, so the static list is emptied;
+        // if no item was built, the static links stay.
         dynamicList.style.display = '';
+        if (dynamicList.children.length > 0) staticList.textContent = '';
       };
 
       // Load on first interaction with navigation toggle (optimization #7)

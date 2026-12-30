@@ -544,8 +544,8 @@ img {
   will-change: transform;
 }
 </style>
-<link rel="preload" href="/assets/main.css?v=12ad66db00d1a62c3f0e195024f481d3df644299e77d59223f3dd4ac91005d81" as="style" id="main-css-preload">
-<noscript><link rel="stylesheet" href="/assets/main.css?v=12ad66db00d1a62c3f0e195024f481d3df644299e77d59223f3dd4ac91005d81"></noscript>
+<link rel="preload" href="/assets/main.css?v=6a7156203e27397e23945319d5a24d9b4aadacabd3eee4dabffee44215f6e653" as="style" id="main-css-preload">
+<noscript><link rel="stylesheet" href="/assets/main.css?v=6a7156203e27397e23945319d5a24d9b4aadacabd3eee4dabffee44215f6e653"></noscript>
 <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
   // Convert preload to stylesheet after load (CSP compliant)
   var preload = document.getElementById('main-css-preload');
@@ -561,7 +561,7 @@ img {
   
   <title>Accessibility Testing Configuration | MIJUG.net</title>
   
-  <meta name="version" content="Aug 21, 2026" />
+  <meta name="version" content="Dec 29, 2026" />
   
 
   
@@ -573,7 +573,7 @@ img {
   
 
   <meta name="google-site-verification" content="googlece83719b3f856e56" />
-  <meta name="cache-version" content="20261111" />
+  <meta name="cache-version" content="20261229" />
 
   <noscript>
     <div class="legacy-browser-notice" role="alert">
@@ -653,8 +653,8 @@ img {
     href="/feed.xml" />
   
   
-  <link rel="icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261111" />
-  <link rel="apple-touch-icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261111" />
+  <link rel="icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261229" />
+  <link rel="apple-touch-icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261229" />
   
   <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
   
@@ -711,7 +711,7 @@ img {
 
     <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
   window.MIJUG = window.MIJUG || {};
-  window.MIJUG.cacheVersion = "20261111";
+  window.MIJUG.cacheVersion = "20261229";
 </script>
 
     
@@ -745,14 +745,14 @@ img {
     <div class="wrapper">
       <a class="site-title" rel="home" href="/">
         
-        <img src="/assets/kranson_enterprises_logo_180x180.png?v=20261111" alt="My Info Just Under Glass" width="50" height="50">
+        <img src="/assets/kranson_enterprises_logo_180x180.png?v=20261229" alt="My Info Just Under Glass" width="50" height="50">
          My Info Just Under Glass
       </a>
 
       <!-- Mobile navigation toggle button -->
       <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation menu">
         
-        <img src="/assets/logo-mijug-48x48.png?v=20261111" alt="logo" width="24" height="24" aria-hidden="true">
+        <img src="/assets/logo-mijug-48x48.png?v=20261229" alt="logo" width="24" height="24" aria-hidden="true">
          Menu
       </button>
 
@@ -765,18 +765,40 @@ img {
             <span aria-hidden="true">×</span>
           </button>
           <ul role="list" id="nav-items-static">
-            <!-- Pinned navigation items (optimization #7: split static/dynamic) -->
+            <!-- Pinned navigation items, as real links in the page: this list is what a visitor without JavaScript and a
+                 search engine reading the HTML get. With JavaScript, the script below builds the full sectioned list
+                 from #nav-data-dynamic and empties this one, so nothing is shown twice. -->
             
             
+            <li role="listitem">
+              <a href="/blog/" aria-label="Navigate to Blog">
+                Blog
+              </a>
+            </li>
             
             
             
+            <li role="listitem">
+              <a href="/about/" aria-label="Navigate to About">
+                About
+              </a>
+            </li>
             
             
             
+            <li role="listitem">
+              <a href="/services/" aria-label="Navigate to Services">
+                Services
+              </a>
+            </li>
             
             
             
+            <li role="listitem">
+              <a href="/docs/" aria-label="Navigate to Documentation">
+                Documentation
+              </a>
+            </li>
             
             
             
@@ -794,6 +816,11 @@ img {
             
             
             
+            <li role="listitem">
+              <a href="/docs/tags-and-categories-guide/" aria-label="Navigate to Tags and Categories System Guide">
+                Tags and Categories System Guide
+              </a>
+            </li>
             
             
             
@@ -801,6 +828,11 @@ img {
             
             
             
+            <li role="listitem">
+              <a href="/docs/cache-management/" aria-label="Navigate to Cache Management Strategies">
+                Cache Management Strategies
+              </a>
+            </li>
             
             
             
@@ -814,6 +846,11 @@ img {
             
             
             
+            <li role="listitem">
+              <a href="/docs/rel-attribute-guide/" aria-label="Navigate to The rel Attribute in HTML Links: A Comprehensive Guide">
+                The rel Attribute in HTML Links: A Comprehensive Guide
+              </a>
+            </li>
             
             
             
@@ -821,9 +858,19 @@ img {
             
             
             
+            <li role="listitem">
+              <a href="/2026/04/24/chips-and-windows/" aria-label="Navigate to Chips and Windows - 18 Years of Evolution">
+                Chips and Windows - 18 Years of Evolution
+              </a>
+            </li>
             
             
             
+            <li role="listitem">
+              <a href="/2025/12/15/computer-backup-checklist/" aria-label="Navigate to Computer Backup Checklist">
+                Computer Backup Checklist
+              </a>
+            </li>
             
             
             
@@ -855,6 +902,29 @@ img {
             
             
             
+            
+            
+            
+            
+            
+            
+            
+            
+            <li role="listitem">
+              <a href="/2025/07/02/welcome-to-mijug-dot-net/" aria-label="Navigate to Welcome to MIJUG.NET!">
+                Welcome to MIJUG.NET!
+              </a>
+            </li>
+            
+            
+            
+            
+            
+            <li role="listitem">
+              <a href="/2026/05/07/reviving-the-role-of-computer-operators/" aria-label="Navigate to Reviving the Role of Computer Operators">
+                Reviving the Role of Computer Operators
+              </a>
+            </li>
             
             
           </ul>
@@ -964,7 +1034,9 @@ img {
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">test:a11y:site</code></td>
-      <td><code class="language-plaintext highlighter-rouge">TEST_ALL_PAGES_A11Y=true playwright test site-wide-…spec.ts</code></td>
+      <td>
+<code class="language-plaintext highlighter-rouge">build:jekyll-prod</code>, then <code class="language-plaintext highlighter-rouge">playwright test site-wide-…spec.ts</code>
+</td>
       <td>Opt-in full-site sweep — axe scan of every sitemap page</td>
     </tr>
     <tr>
@@ -1049,7 +1121,7 @@ img {
 <h3 id="4-site-wide-sweep-opt-in--testse2esite-wide-accessibilityspects">4. Site-wide sweep (opt-in) — <code class="language-plaintext highlighter-rouge">tests/e2e/site-wide-accessibility.spec.ts</code>
 </h3>
 
-<p><code class="language-plaintext highlighter-rouge">npm run test:a11y:site</code> answers “is every page checked?” with a yes: it reads the generated <code class="language-plaintext highlighter-rouge">sitemap.xml</code> (kept complete by <code class="language-plaintext highlighter-rouge">jekyll-sitemap</code>; pagecrypt-protected trees are excluded there by config), then runs the shared WCAG builder <strong>unscoped</strong> on every listed page — so content outside the main landmarks is covered too. It is deliberately not part of the standard gates (it takes a few minutes); run it before deploys that touch layouts, includes, or styles, and after adding new page types. A page added to the site is picked up automatically via the sitemap — no test-file list to maintain.</p>
+<p><code class="language-plaintext highlighter-rouge">npm run test:a11y:site</code> checks every page the sitemap lists: it runs the production build, reads the generated <code class="language-plaintext highlighter-rouge">sitemap.xml</code>, then runs the shared WCAG builder <strong>unscoped</strong> on every listed page — so content outside the main landmarks is covered too. The build comes first because the test server shows whatever was built last, not what you just changed. The sitemap is this site’s own template, so a page it leaves out is a page the sweep never visits: the pagecrypt-protected trees, redirect stubs, blog pagination pages, and tag pages with a single post are left out on purpose. It is deliberately not part of the standard gates (it takes a few minutes); run it before deploys that touch layouts, includes, or styles, and after adding new page types. A page added to the site is picked up as soon as the sitemap lists it — no test-file list to maintain. When you add a new kind of page, check that it shows up in <code class="language-plaintext highlighter-rouge">sitemap.xml</code>.</p>
 
 <h3 id="the-shared-engine--testse2eutilsaccessibility-helpersts">The shared engine — <code class="language-plaintext highlighter-rouge">tests/e2e/utils/accessibility-helpers.ts</code>
 </h3>
@@ -1203,7 +1275,7 @@ npx playwright <span class="nb">test</span> <span class="nt">--grep</span> @a11y
 npx playwright <span class="nb">test </span>code-block-accessibility.spec.ts <span class="nt">--project</span><span class="o">=</span>chromium
 <span class="nv">TEST_ALL_CODE_PAGES</span><span class="o">=</span><span class="nb">true </span>npx playwright <span class="nb">test </span>code-block-accessibility.spec.ts <span class="nt">--project</span><span class="o">=</span>chromium
 
-<span class="c"># Full-site sweep — every page in sitemap.xml, unscoped axe scan (a few minutes)</span>
+<span class="c"># Full-site sweep — production build, then every page in sitemap.xml, unscoped axe scan (a few minutes)</span>
 npm run <span class="nb">test</span>:a11y:site
 
 <span class="c"># Contrast + everything</span>
@@ -1540,6 +1612,15 @@ npm run validate:wcag
         },
         
         {
+          "sectionKey": "main",
+          "title": "Documentation",
+          "permalink": "/docs/",
+          "ariaLabel": "Navigate to Documentation",
+          "current": false,
+          "navOrder": 4
+        },
+        
+        {
           "sectionKey": "docs",
           "title": "Tags and Categories System Guide",
           "permalink": "/docs/tags-and-categories-guide/",
@@ -1693,8 +1774,10 @@ npm run validate:wcag
           lastSectionKey = item.sectionKey;
         });
 
-        // Show dynamic list
+        // Show the dynamic list. It repeats the pinned items under their sections, so the static list is emptied;
+        // if no item was built, the static links stay.
         dynamicList.style.display = '';
+        if (dynamicList.children.length > 0) staticList.textContent = '';
       };
 
       // Load on first interaction with navigation toggle (optimization #7)

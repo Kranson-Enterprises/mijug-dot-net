@@ -544,8 +544,8 @@ img {
   will-change: transform;
 }
 </style>
-<link rel="preload" href="/assets/main.css?v=12ad66db00d1a62c3f0e195024f481d3df644299e77d59223f3dd4ac91005d81" as="style" id="main-css-preload">
-<noscript><link rel="stylesheet" href="/assets/main.css?v=12ad66db00d1a62c3f0e195024f481d3df644299e77d59223f3dd4ac91005d81"></noscript>
+<link rel="preload" href="/assets/main.css?v=6a7156203e27397e23945319d5a24d9b4aadacabd3eee4dabffee44215f6e653" as="style" id="main-css-preload">
+<noscript><link rel="stylesheet" href="/assets/main.css?v=6a7156203e27397e23945319d5a24d9b4aadacabd3eee4dabffee44215f6e653"></noscript>
 <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
   // Convert preload to stylesheet after load (CSP compliant)
   var preload = document.getElementById('main-css-preload');
@@ -561,7 +561,7 @@ img {
   
   <title>FrontMatter CMS Usage | MIJUG.net: My Info Just Under Glass</title>
   
-  <meta name="version" content="Sep 25, 2025" />
+  <meta name="version" content="Dec 29, 2026" />
   
 
   
@@ -573,7 +573,7 @@ img {
   
 
   <meta name="google-site-verification" content="googlece83719b3f856e56" />
-  <meta name="cache-version" content="20261125" />
+  <meta name="cache-version" content="20261229" />
 
   <noscript>
     <div class="legacy-browser-notice" role="alert">
@@ -653,8 +653,8 @@ img {
     href="/feed.xml" />
   
   
-  <link rel="icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261125" />
-  <link rel="apple-touch-icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261125" />
+  <link rel="icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261229" />
+  <link rel="apple-touch-icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261229" />
   
   <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
   
@@ -711,7 +711,7 @@ img {
 
     <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
   window.MIJUG = window.MIJUG || {};
-  window.MIJUG.cacheVersion = "20261125";
+  window.MIJUG.cacheVersion = "20261229";
 </script>
 
     
@@ -745,14 +745,14 @@ img {
     <div class="wrapper">
       <a class="site-title" rel="home" href="/">
         
-        <img src="/assets/kranson_enterprises_logo_180x180.png?v=20261125" alt="My Info Just Under Glass" width="50" height="50">
+        <img src="/assets/kranson_enterprises_logo_180x180.png?v=20261229" alt="My Info Just Under Glass" width="50" height="50">
          My Info Just Under Glass
       </a>
 
       <!-- Mobile navigation toggle button -->
       <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation menu">
         
-        <img src="/assets/logo-mijug-48x48.png?v=20261125" alt="logo" width="24" height="24" aria-hidden="true">
+        <img src="/assets/logo-mijug-48x48.png?v=20261229" alt="logo" width="24" height="24" aria-hidden="true">
          Menu
       </button>
 
@@ -765,18 +765,40 @@ img {
             <span aria-hidden="true">×</span>
           </button>
           <ul role="list" id="nav-items-static">
-            <!-- Pinned navigation items (optimization #7: split static/dynamic) -->
+            <!-- Pinned navigation items, as real links in the page: this list is what a visitor without JavaScript and a
+                 search engine reading the HTML get. With JavaScript, the script below builds the full sectioned list
+                 from #nav-data-dynamic and empties this one, so nothing is shown twice. -->
             
             
+            <li role="listitem">
+              <a href="/blog/" aria-label="Navigate to Blog">
+                Blog
+              </a>
+            </li>
             
             
             
+            <li role="listitem">
+              <a href="/about/" aria-label="Navigate to About">
+                About
+              </a>
+            </li>
             
             
             
+            <li role="listitem">
+              <a href="/services/" aria-label="Navigate to Services">
+                Services
+              </a>
+            </li>
             
             
             
+            <li role="listitem">
+              <a href="/docs/" aria-label="Navigate to Documentation">
+                Documentation
+              </a>
+            </li>
             
             
             
@@ -794,6 +816,11 @@ img {
             
             
             
+            <li role="listitem">
+              <a href="/docs/tags-and-categories-guide/" aria-label="Navigate to Tags and Categories System Guide">
+                Tags and Categories System Guide
+              </a>
+            </li>
             
             
             
@@ -801,6 +828,11 @@ img {
             
             
             
+            <li role="listitem">
+              <a href="/docs/cache-management/" aria-label="Navigate to Cache Management Strategies">
+                Cache Management Strategies
+              </a>
+            </li>
             
             
             
@@ -814,6 +846,11 @@ img {
             
             
             
+            <li role="listitem">
+              <a href="/docs/rel-attribute-guide/" aria-label="Navigate to The rel Attribute in HTML Links: A Comprehensive Guide">
+                The rel Attribute in HTML Links: A Comprehensive Guide
+              </a>
+            </li>
             
             
             
@@ -821,9 +858,19 @@ img {
             
             
             
+            <li role="listitem">
+              <a href="/2026/04/24/chips-and-windows/" aria-label="Navigate to Chips and Windows - 18 Years of Evolution">
+                Chips and Windows - 18 Years of Evolution
+              </a>
+            </li>
             
             
             
+            <li role="listitem">
+              <a href="/2025/12/15/computer-backup-checklist/" aria-label="Navigate to Computer Backup Checklist">
+                Computer Backup Checklist
+              </a>
+            </li>
             
             
             
@@ -855,6 +902,29 @@ img {
             
             
             
+            
+            
+            
+            
+            
+            
+            
+            
+            <li role="listitem">
+              <a href="/2025/07/02/welcome-to-mijug-dot-net/" aria-label="Navigate to Welcome to MIJUG.NET!">
+                Welcome to MIJUG.NET!
+              </a>
+            </li>
+            
+            
+            
+            
+            
+            <li role="listitem">
+              <a href="/2026/05/07/reviving-the-role-of-computer-operators/" aria-label="Navigate to Reviving the Role of Computer Operators">
+                Reviving the Role of Computer Operators
+              </a>
+            </li>
             
             
           </ul>
@@ -1453,12 +1523,10 @@ img {
 <code class="language-plaintext highlighter-rouge">frontmatter.json</code>: Main CMS configuration (primary configuration)</li>
   <li>
 <code class="language-plaintext highlighter-rouge">jekyll-site/_config.yml</code>: Jekyll site configuration</li>
-  <li>
-<code class="language-plaintext highlighter-rouge">workspace.code-workspace</code>: VS Code integration (minimal FrontMatter settings)</li>
 </ul>
 
 <blockquote>
-  <p><strong>💡 Pro Tip</strong>: All FrontMatter CMS configuration is now centralized in <code class="language-plaintext highlighter-rouge">frontmatter.json</code> to avoid conflicts and maintain consistency. The workspace file only contains basic VS Code integration settings.</p>
+  <p><strong>💡 Pro Tip</strong>: All FrontMatter CMS configuration is centralized in <code class="language-plaintext highlighter-rouge">frontmatter.json</code> to avoid conflicts and maintain consistency. Open the repository folder itself in VS Code, so the extension finds that file at the root.</p>
 </blockquote>
 
 <h2 id="tips-and-best-practices">Tips and Best Practices</h2>
@@ -1759,6 +1827,15 @@ img {
         },
         
         {
+          "sectionKey": "main",
+          "title": "Documentation",
+          "permalink": "/docs/",
+          "ariaLabel": "Navigate to Documentation",
+          "current": false,
+          "navOrder": 4
+        },
+        
+        {
           "sectionKey": "docs",
           "title": "Tags and Categories System Guide",
           "permalink": "/docs/tags-and-categories-guide/",
@@ -1912,8 +1989,10 @@ img {
           lastSectionKey = item.sectionKey;
         });
 
-        // Show dynamic list
+        // Show the dynamic list. It repeats the pinned items under their sections, so the static list is emptied;
+        // if no item was built, the static links stay.
         dynamicList.style.display = '';
+        if (dynamicList.children.length > 0) staticList.textContent = '';
       };
 
       // Load on first interaction with navigation toggle (optimization #7)
