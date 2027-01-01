@@ -16,7 +16,7 @@
   -->
   <meta http-equiv="Content-Security-Policy" content="
       default-src 'self';
-      script-src 'self' 'unsafe-eval' 'unsafe-inline' 'nonce-ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44' 'strict-dynamic' https: http:;
+      script-src 'self' 'unsafe-eval' 'unsafe-inline' 'nonce-158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563' 'strict-dynamic' https: http:;
       style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net ;
       style-src-elem 'self' 'unsafe-inline' ;
       img-src 'self' data: https:;
@@ -544,9 +544,9 @@ img {
   will-change: transform;
 }
 </style>
-<link rel="preload" href="/assets/main.css?v=6a7156203e27397e23945319d5a24d9b4aadacabd3eee4dabffee44215f6e653" as="style" id="main-css-preload">
-<noscript><link rel="stylesheet" href="/assets/main.css?v=6a7156203e27397e23945319d5a24d9b4aadacabd3eee4dabffee44215f6e653"></noscript>
-<script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
+<link rel="preload" href="/assets/main.css?v=3a761380e1bc8eb2e5c49913829e3d7ec11a776654a969a6986a541e1e76aae8" as="style" id="main-css-preload">
+<noscript><link rel="stylesheet" href="/assets/main.css?v=3a761380e1bc8eb2e5c49913829e3d7ec11a776654a969a6986a541e1e76aae8"></noscript>
+<script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
   // Convert preload to stylesheet after load (CSP compliant)
   var preload = document.getElementById('main-css-preload');
   if (preload) {
@@ -561,7 +561,7 @@ img {
   
   <title>Tags and Categories System Guide | MIJUG.net</title>
   
-  <meta name="version" content="Nov 24, 2025" />
+  <meta name="version" content="Dec 30, 2026" />
   
 
   
@@ -573,16 +573,16 @@ img {
   
 
   <meta name="google-site-verification" content="googlece83719b3f856e56" />
-  <meta name="cache-version" content="20261125" />
+  <meta name="cache-version" content="20261230" />
 
   <noscript>
     <div class="legacy-browser-notice" role="alert">
-      <strong>No Script Support Available</strong>
-      <span class="notice-detail">Your browser does not support modern features required.</span>
+      <strong>This site needs JavaScript.</strong>
+      <span class="notice-detail">It is turned off in your browser, or your browser is too old to run it. Please turn it on, or use a current Chrome, Edge, Firefox or Safari.</span>
     </div>
   </noscript>
-  <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
-    // Enhanced module support detection - ES2020 optimized
+  <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
+    // Enhanced module support detection
     (() => {
       'use strict';
 
@@ -599,62 +599,92 @@ img {
         const notice = document.createElement('div');
         notice.className = 'legacy-browser-notice';
         notice.role = 'alert';
-        notice.innerHTML = '<strong>No Module Support Available</strong><span class="notice-detail">Your browser does not support modern features required.</span>';
+        notice.innerHTML = '<strong>This site needs a newer browser.</strong> <span class="notice-detail">Yours is too old to show these pages. Please update it, or use a current Chrome, Edge, Firefox or Safari.</span>';
         document.body?.prepend(notice);
         return;
       }
     })();
   </script>
-  <!-- Attempt to load and run ES13 feature detection (syntax-only check) -->
+  <!-- The ES2022 gate: load the site bundle and run its feature test -->
   
   
   
   
-  <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44" type="module">
+  
+  
+  <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563" type="module">
     (async () => {
 
-      var supportsEcmascript13 = false;
+      // Three outcomes, and only one of them blocks the page:
+      //   supported    the bundle loaded and its feature test passed
+      //   unsupported  the browser cannot parse the bundle (a SyntaxError), or the feature test failed: it is
+      //                below ES2022, and such browsers are blocked (.claude/rules/typescript-es2022.md)
+      //   unknown      the bundle did not arrive (a network fault, a blocker, a request the browser upgraded or
+      //                refused), or arrived without its feature test. That says nothing about the browser, so the
+      //                page stays as it is.
+      // The feature test is the bundle's export `testES13Features`, taken from the imported module and nowhere
+      // else: `npm run check:es13` fails a build whose bundle does not export it.
+      // The test is awaited: it is async, and its result is the verdict (workspace review 2026-12, F20).
+      // The verdict is written to the html element's data-es2022 attribute, where CSS and the browser tests
+      // (tests/e2e/browser-compatibility.spec.ts) can read it.
+      let verdict = 'unknown';
       const html = document.documentElement;
-      const candidatePaths = ['/assets/js/mijug-es13.min.js', '/assets/js/mijug-es13-bundle.js'];
-      for (const path of candidatePaths) {
-        try {
-          const mod = await import(path);
-          if (mod && typeof mod.testES13Features === 'function') {
-            try {
-              mod.testES13Features();
-              supportsEcmascript13 = true;
-              break;
-            } catch (e) { console.error('ES13 test failed:', e); }
-          } else if (typeof window.testES13Features === 'function') {
-            try {
-              window.testES13Features();
-              supportsEcmascript13 = true;
-              break;
-            } catch (e) { console.error('ES13 test failed:', e); }
-          } else {
-            console.debug('ES13 test module loaded but `testES13Features` not found.');
+      const path = '/assets/js/mijug-es13.min.js?v=158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563';
+      try {
+        const mod = await import(path);
+        const test = mod.testES13Features;
+        if (typeof test === 'function') {
+          try {
+            await test();
+            verdict = 'supported';
+          } catch (e) {
+            console.error('ES13 test failed:', e);
+            verdict = 'unsupported';
           }
-        } catch (err) {
-          console.debug('ES13 test module not present or failed to import:', path, err);
+        } else {
+          console.debug('Site bundle loaded but it does not export `testES13Features`:', path);
+        }
+      } catch (err) {
+        if (err instanceof SyntaxError) {
+          verdict = 'unsupported';
+        } else {
+          console.debug('Site bundle did not load:', path, err);
         }
       }
-      if (!supportsEcmascript13) {
+      html.setAttribute('data-es2022', verdict);
+      if (verdict === 'unsupported') {
         html.classList.add('no-ES2022');
-        // Show legacy browser notice for commerce functionality
-        document.write('<div class="legacy-browser-notice" role="alert"><strong>No ES2022 Support Available</strong><span class="notice-detail">Your browser does not support modern features required.</span></div>');
-        return; // Exit early for legacy browsers
+        // Block the page: the notice takes the place of the page's content. It is done in the DOM and not with
+        // document.write(): from an async script a write is honoured or ignored depending on the browser and the
+        // moment (measured 2026-12 with one verdict: Chromium replaced the page, Firefox did in one case of two,
+        // WebKit on one page of two). Only old, plain DOM calls here: this is the code an old browser runs.
+        const block = () => {
+          const notice = document.createElement('div');
+          notice.className = 'legacy-browser-notice';
+          notice.setAttribute('role', 'alert');
+          notice.innerHTML = '<strong>This site needs a newer browser.</strong> <span class="notice-detail">Yours is too old to show these pages. Please update it, or use a current Chrome, Edge, Firefox or Safari.</span>';
+          document.body.innerHTML = '';
+          document.body.appendChild(notice);
+        };
+        if (document.body) {
+          block();
+        } else {
+          document.addEventListener('DOMContentLoaded', block);
+        }
       }
+      // supported, or unknown: the page stays as it is
     })();
   </script>
-  <!-- WCAG 2.1 AA Accessibility Enhancements for scrollable regions -->
-  <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44" type="module" src="/assets/js/mijug-es13.min.js?v=ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44" defer crossorigin="anonymous"></script>
+
+  <!-- WCAG 2.2 AA Accessibility Enhancements for scrollable regions -->
+  <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563" type="module" src="/assets/js/mijug-es13.min.js?v=158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563" defer crossorigin="anonymous"></script>
 
   <link rel="alternate" type="application/rss+xml" title="My Info Just Under Glass"
     href="/feed.xml" />
   
   
-  <link rel="icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261125" />
-  <link rel="apple-touch-icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261125" />
+  <link rel="icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261230" />
+  <link rel="apple-touch-icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261230" />
   
   <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
   
@@ -709,13 +739,13 @@ img {
     </script>
     
 
-    <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
+    <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
   window.MIJUG = window.MIJUG || {};
-  window.MIJUG.cacheVersion = "20261125";
+  window.MIJUG.cacheVersion = "20261230";
 </script>
 
     
-    <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
+    <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
       window.MIJUG_DISABLE_PRINT = true;
       // Disable context menu without inline event handler (CSP compliant)
       document.addEventListener('DOMContentLoaded', function () {
@@ -727,7 +757,7 @@ img {
     </script>
     
 
-    <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44" src="/assets/js/mijug-consent.min.js?v=ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44"
+    <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563" src="/assets/js/mijug-consent.min.js?v=158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563"
   data-policy-version="1"
   data-max-age-days="180" data-ga-id="G-W1M1N0DCD4" data-clarity-id="xf9fa0avlg" data-adsense-client="ca-pub-3383458876439157"></script>
 
@@ -745,14 +775,14 @@ img {
     <div class="wrapper">
       <a class="site-title" rel="home" href="/">
         
-        <img src="/assets/kranson_enterprises_logo_180x180.png?v=20261125" alt="My Info Just Under Glass" width="50" height="50">
+        <img src="/assets/kranson_enterprises_logo_180x180.png?v=20261230" alt="My Info Just Under Glass" width="50" height="50">
          My Info Just Under Glass
       </a>
 
       <!-- Mobile navigation toggle button -->
       <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation menu">
         
-        <img src="/assets/logo-mijug-48x48.png?v=20261125" alt="logo" width="24" height="24" aria-hidden="true">
+        <img src="/assets/logo-mijug-48x48.png?v=20261230" alt="logo" width="24" height="24" aria-hidden="true">
          Menu
       </button>
 
@@ -945,47 +975,47 @@ img {
   </header>
 
   <div class="post-content">
-<p>This comprehensive guide explains how tags and categories work in our Jekyll workspace, their relationship to archive browsing, and best practices for creating and using taxonomy effectively.</p>
+<p>This guide explains how tags and categories work on MIJUG.net: how to choose them, how to add a new one, how the archive pages are built from them, and how to check that everything agrees.</p>
 
 <h2 id="-overview">📋 Overview</h2>
 
-<p>Our content management system uses a dual taxonomy approach:</p>
+<p>The site sorts its content two ways:</p>
 
 <ul>
   <li>
-<strong>Categories</strong>: Broad, hierarchical content organization (typically 1 per post)</li>
+<strong>Categories</strong>: Broad content areas (one to three per post)</li>
   <li>
-<strong>Tags</strong>: Specific, descriptive keywords (multiple per post)</li>
+<strong>Tags</strong>: Specific, descriptive keywords (several per post)</li>
 </ul>
 
-<p>Both systems work together to create powerful content discovery through automated archive pages and enhanced navigation.</p>
+<p>Together they give readers two ways in: a category page for a whole subject, and a tag page for one narrow topic.</p>
 
-<h2 id="️-system-architecture">🏗️ System Architecture</h2>
+<h2 id="-system-architecture">🧱 System Architecture</h2>
 
-<h3 id="jekyll-archive-integration">Jekyll Archive Integration</h3>
+<h3 id="-jekyll-archive-integration">📖 Jekyll Archive Integration</h3>
 
-<p>The taxonomy system integrates with Jekyll’s archive plugin to automatically generate:</p>
+<p>The <code class="language-plaintext highlighter-rouge">jekyll-archives</code> plugin builds a page for every category and tag that a published post uses:</p>
 
 <ul>
   <li>Category archive pages at <code class="language-plaintext highlighter-rouge">/category/{category-name}/</code>
 </li>
   <li>Tag archive pages at <code class="language-plaintext highlighter-rouge">/tag/{tag-name}/</code>
 </li>
-  <li>Paginated listings for each taxonomy term</li>
 </ul>
 
-<h3 id="frontmatter-cms-integration">FrontMatter CMS Integration</h3>
+<p>Two index pages list them all: <a href="/categories/">Categories</a> and <a href="/tags/">Tags</a>.</p>
 
-<p>Our FrontMatter CMS configuration provides:</p>
+<h3 id="-frontmatter-cms-integration">📝 FrontMatter CMS Integration</h3>
+
+<p>The FrontMatter CMS extension provides:</p>
 
 <ul>
   <li>Visual taxonomy management in VS Code</li>
-  <li>Predefined category and tag options</li>
-  <li>Automatic validation and suggestions</li>
-  <li>Data consistency across content</li>
+  <li>Categories and tags chosen from a list, so a typing mistake cannot create a new term</li>
+  <li>A limit of three categories on a post</li>
 </ul>
 
-<h3 id="data-file-structure">Data File Structure</h3>
+<h3 id="-data-file-structure">📁 Data File Structure</h3>
 
 <p>Taxonomy definitions are stored in:</p>
 
@@ -1004,126 +1034,280 @@ img {
   <li>
 <strong>color</strong>: Visual identification (hex code)</li>
   <li>
-<strong>icon</strong>: Optional emoji or symbol</li>
+<strong>icon</strong>: An emoji (categories only)</li>
 </ul>
 
-<h2 id="-categories-system">📚 Categories System</h2>
+<p>FrontMatter keeps its own copy of the two lists, for its pickers, in <code class="language-plaintext highlighter-rouge">.frontmatter/database/taxonomyDb.json</code>. That list and the data files must hold the same terms; a test checks that they do.</p>
 
-<h3 id="purpose-and-design">Purpose and Design</h3>
+<h2 id="-categories-system">📂 Categories System</h2>
+
+<h3 id="-purpose-and-design">💡 Purpose and Design</h3>
 
 <p>Categories represent <strong>broad content areas</strong> and follow these principles:</p>
 
 <ol>
   <li>
-<strong>Hierarchical</strong>: Organized from general to specific</li>
+<strong>Broad</strong>: A category names a whole subject, not one topic within it</li>
   <li>
-<strong>Exclusive</strong>: Each post typically belongs to one primary category</li>
+<strong>Few</strong>: A post has one main category and at most three</li>
   <li>
 <strong>Stable</strong>: Categories change infrequently</li>
   <li>
 <strong>Descriptive</strong>: Clear content area indication</li>
 </ol>
 
-<h3 id="available-categories">Available Categories</h3>
+<h3 id="-available-categories">📋 Available Categories</h3>
+
+<p>The site defines 38 categories. This table is built from <code class="language-plaintext highlighter-rouge">categories.yml</code> each time the site is built, so it is always the current list.</p>
 
 <table>
   <thead>
     <tr>
       <th>Category</th>
       <th>Purpose</th>
-      <th>Color</th>
       <th>Icon</th>
+      <th>Color</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">tutorial</code></td>
       <td>Step-by-step learning guides</td>
-      <td>#28A745</td>
       <td>📚</td>
+      <td><code class="language-plaintext highlighter-rouge">#28A745</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">getting-started</code></td>
-      <td>Initial setup and configuration</td>
-      <td>#17A2B8</td>
+      <td>Initial setup and configuration guides</td>
       <td>🚀</td>
+      <td><code class="language-plaintext highlighter-rouge">#17A2B8</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">development</code></td>
       <td>Software development topics</td>
-      <td>#007BFF</td>
       <td>💻</td>
+      <td><code class="language-plaintext highlighter-rouge">#007BFF</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">typescript</code></td>
       <td>TypeScript specific content</td>
-      <td>#3178C6</td>
       <td>🔷</td>
+      <td><code class="language-plaintext highlighter-rouge">#3178C6</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">jekyll</code></td>
-      <td>Jekyll static site generator</td>
-      <td>#CC0000</td>
+      <td>Jekyll static site generator content</td>
       <td>💎</td>
+      <td><code class="language-plaintext highlighter-rouge">#CC0000</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">testing</code></td>
       <td>Testing strategies and frameworks</td>
-      <td>#FF6B6B</td>
       <td>🧪</td>
+      <td><code class="language-plaintext highlighter-rouge">#FF6B6B</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">deployment</code></td>
       <td>Deployment and DevOps topics</td>
-      <td>#6F42C1</td>
       <td>🚀</td>
+      <td><code class="language-plaintext highlighter-rouge">#6F42C1</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">configuration</code></td>
       <td>Setup and configuration guides</td>
-      <td>#FFC107</td>
       <td>⚙️</td>
+      <td><code class="language-plaintext highlighter-rouge">#FFC107</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">best-practices</code></td>
-      <td>Recommended approaches</td>
-      <td>#28A745</td>
-      <td>⭐</td>
+      <td>Recommended approaches and patterns</td>
+      <td>✨</td>
+      <td><code class="language-plaintext highlighter-rouge">#20C997</code></td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">documentation</code></td>
-      <td>Documentation and writing</td>
-      <td>#6F42C1</td>
-      <td>📖</td>
+      <td><code class="language-plaintext highlighter-rouge">html</code></td>
+      <td>HTML markup and web standards</td>
+      <td>🌐</td>
+      <td><code class="language-plaintext highlighter-rouge">#E34F26</code></td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">navigation</code></td>
-      <td>Site navigation and UX</td>
-      <td>#17A2B8</td>
-      <td>🧭</td>
+      <td><code class="language-plaintext highlighter-rouge">web-development</code></td>
+      <td>General web development topics</td>
+      <td>🌍</td>
+      <td><code class="language-plaintext highlighter-rouge">#61DAFB</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">announcements</code></td>
-      <td>News and updates</td>
-      <td>#FFC107</td>
+      <td>Site announcements and updates</td>
       <td>📢</td>
+      <td><code class="language-plaintext highlighter-rouge">#FFC107</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">linux</code></td>
-      <td>Linux and Unix topics</td>
-      <td>#FCC624</td>
+      <td>Linux operating system topics</td>
       <td>🐧</td>
+      <td><code class="language-plaintext highlighter-rouge">#FCC624</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">documentation</code></td>
+      <td>Documentation and guides</td>
+      <td>📖</td>
+      <td><code class="language-plaintext highlighter-rouge">#17A2B8</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">navigation</code></td>
+      <td>Site navigation and structure</td>
+      <td>🧭</td>
+      <td><code class="language-plaintext highlighter-rouge">#6C757D</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">consulting</code></td>
+      <td>Professional advisory and implementation services</td>
+      <td>🤝</td>
+      <td><code class="language-plaintext highlighter-rouge">#1A3660</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">implementation</code></td>
+      <td>Hands-on deployment, setup, and rollout work</td>
+      <td>⚙️</td>
+      <td><code class="language-plaintext highlighter-rouge">#1E8449</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">training</code></td>
+      <td>Guided enablement and team education</td>
+      <td>🎓</td>
+      <td><code class="language-plaintext highlighter-rouge">#17A2B8</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">support</code></td>
+      <td>Ongoing operational guidance and troubleshooting</td>
+      <td>🛟</td>
+      <td><code class="language-plaintext highlighter-rouge">#C0392B</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">business</code></td>
+      <td>Technology at work and in small business</td>
+      <td>💼</td>
+      <td><code class="language-plaintext highlighter-rouge">#1A3660</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">digital-legacy</code></td>
+      <td>Keeping photos and documents safe for family</td>
+      <td>🗂️</td>
+      <td><code class="language-plaintext highlighter-rouge">#6F42C1</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">encryption</code></td>
+      <td>Locking your files and keeping the keys safe</td>
+      <td>🔐</td>
+      <td><code class="language-plaintext highlighter-rouge">#DC3545</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">evolution</code></td>
+      <td>How everyday tools and habits have changed</td>
+      <td>🌱</td>
+      <td><code class="language-plaintext highlighter-rouge">#20C997</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">guides</code></td>
+      <td>Practical how-to guides for home computer users</td>
+      <td>🗺️</td>
+      <td><code class="language-plaintext highlighter-rouge">#28A745</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">hardware</code></td>
+      <td>Chips, cables, ports and the parts inside</td>
+      <td>🔧</td>
+      <td><code class="language-plaintext highlighter-rouge">#6C757D</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">history</code></td>
+      <td>Stories from the history of computing and everyday tech</td>
+      <td>🕰️</td>
+      <td><code class="language-plaintext highlighter-rouge">#F7B93E</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">home</code></td>
+      <td>Technology around the house</td>
+      <td>🏠</td>
+      <td><code class="language-plaintext highlighter-rouge">#17A2B8</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">labor-day</code></td>
+      <td>Labor Day reflections on work and technology</td>
+      <td>🛠️</td>
+      <td><code class="language-plaintext highlighter-rouge">#C0392B</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">legacy</code></td>
+      <td>Older software, media and formats worth preserving</td>
+      <td>📼</td>
+      <td><code class="language-plaintext highlighter-rouge">#6C757D</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">memorial-day</code></td>
+      <td>Memorial Day reflections honoring those who served</td>
+      <td>🎖️</td>
+      <td><code class="language-plaintext highlighter-rouge">#1A3660</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">performance</code></td>
+      <td>Making sites, builds and tests run faster</td>
+      <td>⚡</td>
+      <td><code class="language-plaintext highlighter-rouge">#FF5722</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">productivity</code></td>
+      <td>Getting more done with simple tools and habits</td>
+      <td>✅</td>
+      <td><code class="language-plaintext highlighter-rouge">#28A745</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">security</code></td>
+      <td>Keeping your computer, accounts and data safe</td>
+      <td>🔒</td>
+      <td><code class="language-plaintext highlighter-rouge">#DC3545</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">technology</code></td>
+      <td>Plain-spoken looks at how technology works</td>
+      <td>💡</td>
+      <td><code class="language-plaintext highlighter-rouge">#007BFF</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">tools</code></td>
+      <td>Handy tools and checklists for everyday computing</td>
+      <td>🧰</td>
+      <td><code class="language-plaintext highlighter-rouge">#6F42C1</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">windows</code></td>
+      <td>Windows PC upgrades, settings and safeguards</td>
+      <td>🪟</td>
+      <td><code class="language-plaintext highlighter-rouge">#2088FF</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">workspace</code></td>
+      <td>How the workspace behind this site is set up and run</td>
+      <td>🗄️</td>
+      <td><code class="language-plaintext highlighter-rouge">#4B32C3</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">writing</code></td>
+      <td>Writing and note-taking, from paper to plain text</td>
+      <td>✏️</td>
+      <td><code class="language-plaintext highlighter-rouge">#F7B93E</code></td>
     </tr>
   </tbody>
 </table>
 
-<h3 id="category-best-practices">Category Best Practices</h3>
+<h3 id="-category-best-practices">✅ Category Best Practices</h3>
 
 <h4 id="choosing-categories">Choosing Categories</h4>
 
 <ol>
   <li>
-<strong>Single Category Rule</strong>: Most posts should have one primary category</li>
+<strong>Main Category First</strong>: List the category that best fits the post first; add a second or third only when the post truly belongs there too</li>
   <li>
 <strong>Content Alignment</strong>: Category should match the main topic</li>
   <li>
@@ -1144,7 +1328,7 @@ img {
   <li>
 <strong>Clear Purpose</strong>: Define specific content area</li>
   <li>
-<strong>Update Data File</strong>: Add to <code class="language-plaintext highlighter-rouge">jekyll-site/_data/categories.yml</code>
+<strong>Update Data File</strong>: Add to <code class="language-plaintext highlighter-rouge">jekyll-site/_data/categories.yml</code>, then follow the steps in <a href="#adding-new-taxonomy-terms">Adding New Taxonomy Terms</a>
 </li>
 </ol>
 
@@ -1158,7 +1342,7 @@ img {
 
 <h2 id="️-tags-system">🏷️ Tags System</h2>
 
-<h3 id="tag-purpose-and-design">Tag Purpose and Design</h3>
+<h3 id="-tag-purpose-and-design">💡 Tag Purpose and Design</h3>
 
 <p>Tags represent <strong>specific topics</strong> and follow these principles:</p>
 
@@ -1173,7 +1357,9 @@ img {
 <strong>Searchable</strong>: Enable precise content discovery</li>
 </ol>
 
-<h3 id="available-tags">Available Tags</h3>
+<h3 id="-available-tags">📋 Available Tags</h3>
+
+<p>The site defines 128 tags. This table is built from <code class="language-plaintext highlighter-rouge">tags.yml</code> each time the site is built.</p>
 
 <table>
   <thead>
@@ -1186,88 +1372,648 @@ img {
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">typescript</code></td>
-      <td>Microsoft’s typed JavaScript</td>
-      <td>#3178C6</td>
+      <td>Microsoft’s typed superset of JavaScript</td>
+      <td><code class="language-plaintext highlighter-rouge">#3178C6</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">jekyll</code></td>
-      <td>Static site generator</td>
-      <td>#CC0000</td>
+      <td>Transform your plain text into static websites and blogs</td>
+      <td><code class="language-plaintext highlighter-rouge">#CC0000</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">development</code></td>
-      <td>Software development</td>
-      <td>#28A745</td>
+      <td>Software development tools and practices</td>
+      <td><code class="language-plaintext highlighter-rouge">#28A745</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">vscode</code></td>
-      <td>Visual Studio Code</td>
-      <td>#007ACC</td>
+      <td>Visual Studio Code editor and extensions</td>
+      <td><code class="language-plaintext highlighter-rouge">#007ACC</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">wsl</code></td>
       <td>Windows Subsystem for Linux</td>
-      <td>#FCC624</td>
+      <td><code class="language-plaintext highlighter-rouge">#FCC624</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">testing</code></td>
-      <td>Testing frameworks</td>
-      <td>#FF6B6B</td>
+      <td>Testing frameworks and methodologies</td>
+      <td><code class="language-plaintext highlighter-rouge">#FF6B6B</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">playwright</code></td>
-      <td>End-to-end testing</td>
-      <td>#45BA4B</td>
+      <td>End-to-end testing framework</td>
+      <td><code class="language-plaintext highlighter-rouge">#45BA4B</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">jest</code></td>
-      <td>JavaScript testing</td>
-      <td>#C21325</td>
+      <td>JavaScript testing framework</td>
+      <td><code class="language-plaintext highlighter-rouge">#C21325</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">markdown</code></td>
-      <td>Markup language</td>
-      <td>#083FA1</td>
+      <td>Lightweight markup language</td>
+      <td><code class="language-plaintext highlighter-rouge">#083FA1</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">documentation</code></td>
-      <td>Technical writing</td>
-      <td>#6F42C1</td>
+      <td>Technical writing and documentation</td>
+      <td><code class="language-plaintext highlighter-rouge">#6F42C1</code></td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">docs</code></td>
-      <td>Documentation content</td>
-      <td>#6F42C1</td>
+      <td><code class="language-plaintext highlighter-rouge">ci-cd</code></td>
+      <td>Continuous Integration and Deployment</td>
+      <td><code class="language-plaintext highlighter-rouge">#17A2B8</code></td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">guide</code></td>
-      <td>How-to content</td>
-      <td>#28A745</td>
+      <td><code class="language-plaintext highlighter-rouge">github-actions</code></td>
+      <td>GitHub’s CI/CD platform</td>
+      <td><code class="language-plaintext highlighter-rouge">#2088FF</code></td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">navigation</code></td>
-      <td>Site navigation</td>
-      <td>#17A2B8</td>
+      <td><code class="language-plaintext highlighter-rouge">eslint</code></td>
+      <td>JavaScript and TypeScript linting</td>
+      <td><code class="language-plaintext highlighter-rouge">#4B32C3</code></td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">tutorial</code></td>
-      <td>Step-by-step guides</td>
-      <td>#28A745</td>
+      <td><code class="language-plaintext highlighter-rouge">prettier</code></td>
+      <td>Code formatting tool</td>
+      <td><code class="language-plaintext highlighter-rouge">#F7B93E</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ruby</code></td>
+      <td>Programming language used by Jekyll</td>
+      <td><code class="language-plaintext highlighter-rouge">#CC342D</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">bundler</code></td>
+      <td>Ruby dependency management</td>
+      <td><code class="language-plaintext highlighter-rouge">#CC342D</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">liquid</code></td>
+      <td>Jekyll templating language</td>
+      <td><code class="language-plaintext highlighter-rouge">#7AB55C</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">frontmatter</code></td>
+      <td>VS Code CMS extension for Jekyll</td>
+      <td><code class="language-plaintext highlighter-rouge">#FF6B35</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">cpus</code></td>
-      <td>Central processing units</td>
-      <td>#007BFF</td>
+      <td>Central Processing Units and processor technology</td>
+      <td><code class="language-plaintext highlighter-rouge">#FF5722</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">gpus</code></td>
-      <td>Graphics processing units</td>
-      <td>#FF6B35</td>
+      <td>Graphics Processing Units and graphics technology</td>
+      <td><code class="language-plaintext highlighter-rouge">#4CAF50</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">guide</code></td>
+      <td>Step-by-step guides and tutorials</td>
+      <td><code class="language-plaintext highlighter-rouge">#28A745</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">navigation</code></td>
+      <td>Site navigation and user interface</td>
+      <td><code class="language-plaintext highlighter-rouge">#6C757D</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">tutorial</code></td>
+      <td>Educational tutorials and learning materials</td>
+      <td><code class="language-plaintext highlighter-rouge">#007BFF</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">taxonomy</code></td>
+      <td>Content organization systems like tags and categories</td>
+      <td><code class="language-plaintext highlighter-rouge">#6F42C1</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">content-management</code></td>
+      <td>Content creation and management systems</td>
+      <td><code class="language-plaintext highlighter-rouge">#17A2B8</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">javascript</code></td>
+      <td>JavaScript programming language and ecosystem</td>
+      <td><code class="language-plaintext highlighter-rouge">#F7DF1E</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">web-development</code></td>
+      <td>Modern web development techniques and tools</td>
+      <td><code class="language-plaintext highlighter-rouge">#61DAFB</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">browser-compatibility</code></td>
+      <td>Cross-browser support and compatibility testing</td>
+      <td><code class="language-plaintext highlighter-rouge">#FF5722</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">security</code></td>
+      <td>Web security and vulnerability management</td>
+      <td><code class="language-plaintext highlighter-rouge">#DC3545</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">accessibility</code></td>
+      <td>Web accessibility and inclusive design</td>
+      <td><code class="language-plaintext highlighter-rouge">#28A745</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">performance</code></td>
+      <td>Web performance optimization and monitoring</td>
+      <td><code class="language-plaintext highlighter-rouge">#FFC107</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">rollup</code></td>
+      <td>Module bundler for JavaScript applications</td>
+      <td><code class="language-plaintext highlighter-rouge">#EC4A3F</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">babel</code></td>
+      <td>JavaScript compiler and transpiler</td>
+      <td><code class="language-plaintext highlighter-rouge">#F9DC3E</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">es6</code></td>
+      <td>ECMAScript 2015 features and syntax</td>
+      <td><code class="language-plaintext highlighter-rouge">#F7DF1E</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">es5</code></td>
+      <td>ECMAScript 5 legacy JavaScript standard</td>
+      <td><code class="language-plaintext highlighter-rouge">#F7DF1E</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">linux</code></td>
+      <td>Free operating systems that give older computers a safe second life</td>
+      <td><code class="language-plaintext highlighter-rouge">#FCC624</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ke-net-screen</code></td>
+      <td>The little Raspberry Pi box that screens ads and trackers for a whole home network</td>
+      <td><code class="language-plaintext highlighter-rouge">#1A3660</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">agenda</code></td>
+      <td>What a class or workshop will cover</td>
+      <td><code class="language-plaintext highlighter-rouge">#17A2B8</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ai</code></td>
+      <td>Artificial intelligence in plain terms</td>
+      <td><code class="language-plaintext highlighter-rouge">#3178C6</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">announcements</code></td>
+      <td>Site news and updates</td>
+      <td><code class="language-plaintext highlighter-rouge">#17A2B8</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">appliances</code></td>
+      <td>Household appliances and the technology inside them</td>
+      <td><code class="language-plaintext highlighter-rouge">#F7B93E</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">assets</code></td>
+      <td>Images, styles and scripts a website serves</td>
+      <td><code class="language-plaintext highlighter-rouge">#3178C6</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">automation</code></td>
+      <td>Letting the computer handle repetitive work</td>
+      <td><code class="language-plaintext highlighter-rouge">#3178C6</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">backup</code></td>
+      <td>Keeping safe copies of your files</td>
+      <td><code class="language-plaintext highlighter-rouge">#DC3545</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">bitlocker</code></td>
+      <td>Windows drive encryption and its recovery key</td>
+      <td><code class="language-plaintext highlighter-rouge">#DC3545</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">browsers</code></td>
+      <td>Web browsers and how sites behave in them</td>
+      <td><code class="language-plaintext highlighter-rouge">#3178C6</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">browserslist</code></td>
+      <td>The list of browsers a website supports</td>
+      <td><code class="language-plaintext highlighter-rouge">#3178C6</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">build</code></td>
+      <td>Turning source files into a finished website</td>
+      <td><code class="language-plaintext highlighter-rouge">#3178C6</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">business-intelligence</code></td>
+      <td>Turning business data into decisions</td>
+      <td><code class="language-plaintext highlighter-rouge">#1A3660</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">cache</code></td>
+      <td>Saved copies that make pages load faster</td>
+      <td><code class="language-plaintext highlighter-rouge">#3178C6</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">cdn</code></td>
+      <td>Content delivery networks that serve files quickly</td>
+      <td><code class="language-plaintext highlighter-rouge">#3178C6</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">checklist</code></td>
+      <td>Step-by-step lists you can follow</td>
+      <td><code class="language-plaintext highlighter-rouge">#28A745</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">compatibility</code></td>
+      <td>Whether hardware and software work together</td>
+      <td><code class="language-plaintext highlighter-rouge">#6C757D</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">computer-operators</code></td>
+      <td>The people who keep computer systems running</td>
+      <td><code class="language-plaintext highlighter-rouge">#1A3660</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">computers</code></td>
+      <td>Personal computers past and present</td>
+      <td><code class="language-plaintext highlighter-rouge">#6C757D</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">computing-history</code></td>
+      <td>How computers and the people behind them got here</td>
+      <td><code class="language-plaintext highlighter-rouge">#F7B93E</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">copyright</code></td>
+      <td>Who owns digital music, video and books</td>
+      <td><code class="language-plaintext highlighter-rouge">#1A3660</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">cryptography</code></td>
+      <td>Codes and ciphers that keep information secret</td>
+      <td><code class="language-plaintext highlighter-rouge">#DC3545</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">data-protection</code></td>
+      <td>Guarding your files against loss or theft</td>
+      <td><code class="language-plaintext highlighter-rouge">#DC3545</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">deployment</code></td>
+      <td>Publishing a website or software update</td>
+      <td><code class="language-plaintext highlighter-rouge">#3178C6</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">detection</code></td>
+      <td>Finding out which browser or feature a visitor has</td>
+      <td><code class="language-plaintext highlighter-rouge">#3178C6</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">diagrams</code></td>
+      <td>Charts and drawings that explain how things work</td>
+      <td><code class="language-plaintext highlighter-rouge">#6F42C1</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">digital-legacy</code></td>
+      <td>Photos, documents and accounts you leave to family</td>
+      <td><code class="language-plaintext highlighter-rouge">#6F42C1</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">digital-workflows</code></td>
+      <td>Ways of getting work done on a computer</td>
+      <td><code class="language-plaintext highlighter-rouge">#6F42C1</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">diy</code></td>
+      <td>Do-it-yourself computer projects</td>
+      <td><code class="language-plaintext highlighter-rouge">#28A745</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">drm</code></td>
+      <td>Copy protection on music, video and e-books</td>
+      <td><code class="language-plaintext highlighter-rouge">#1A3660</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">e-waste</code></td>
+      <td>Old electronics and how to keep them out of landfills</td>
+      <td><code class="language-plaintext highlighter-rouge">#28A745</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">education</code></td>
+      <td>Classes, seminars and learning resources</td>
+      <td><code class="language-plaintext highlighter-rouge">#17A2B8</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">es11</code></td>
+      <td>The 2020 edition of JavaScript, also called ES2020</td>
+      <td><code class="language-plaintext highlighter-rouge">#3178C6</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">es2020</code></td>
+      <td>The 2020 edition of the JavaScript language</td>
+      <td><code class="language-plaintext highlighter-rouge">#3178C6</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">es2022</code></td>
+      <td>The 2022 edition of the JavaScript language</td>
+      <td><code class="language-plaintext highlighter-rouge">#3178C6</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">evening-schedules</code></td>
+      <td>Class times for people busy during the day</td>
+      <td><code class="language-plaintext highlighter-rouge">#17A2B8</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">gitea</code></td>
+      <td>A self-hosted service for storing and building code</td>
+      <td><code class="language-plaintext highlighter-rouge">#3178C6</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">guided-support</code></td>
+      <td>One-on-one help while you do the work yourself</td>
+      <td><code class="language-plaintext highlighter-rouge">#17A2B8</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">hands-on</code></td>
+      <td>Learning by doing, with your own computer</td>
+      <td><code class="language-plaintext highlighter-rouge">#17A2B8</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">handwriting</code></td>
+      <td>Pen, pencil and paper notes</td>
+      <td><code class="language-plaintext highlighter-rouge">#6F42C1</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">hardware</code></td>
+      <td>The physical parts of a computer</td>
+      <td><code class="language-plaintext highlighter-rouge">#6C757D</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">hardware-evolution</code></td>
+      <td>How computer parts have changed over the years</td>
+      <td><code class="language-plaintext highlighter-rouge">#6C757D</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">history</code></td>
+      <td>Looking back at how technology developed</td>
+      <td><code class="language-plaintext highlighter-rouge">#F7B93E</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">home</code></td>
+      <td>Technology around the house</td>
+      <td><code class="language-plaintext highlighter-rouge">#17A2B8</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">identity</code></td>
+      <td>Signing in and proving who you are online</td>
+      <td><code class="language-plaintext highlighter-rouge">#DC3545</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">internet</code></td>
+      <td>The network that connects the world’s computers</td>
+      <td><code class="language-plaintext highlighter-rouge">#3178C6</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">labor-day</code></td>
+      <td>Labor Day reflections on work and technology</td>
+      <td><code class="language-plaintext highlighter-rouge">#C0392B</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">legal</code></td>
+      <td>Laws and rights that affect your digital life</td>
+      <td><code class="language-plaintext highlighter-rouge">#1A3660</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">lessons-learned</code></td>
+      <td>What went wrong and what it taught me</td>
+      <td><code class="language-plaintext highlighter-rouge">#FF6B35</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">local-service</code></td>
+      <td>In-person help close to home</td>
+      <td><code class="language-plaintext highlighter-rouge">#17A2B8</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">mainframes</code></td>
+      <td>The room-sized computers that ran business for decades</td>
+      <td><code class="language-plaintext highlighter-rouge">#F7B93E</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">memorial-day</code></td>
+      <td>Memorial Day reflections honoring those who served</td>
+      <td><code class="language-plaintext highlighter-rouge">#C0392B</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">memory</code></td>
+      <td>Memory, both the computer kind and the human kind</td>
+      <td><code class="language-plaintext highlighter-rouge">#FF6B35</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">mermaid</code></td>
+      <td>Diagrams drawn from plain text with Mermaid</td>
+      <td><code class="language-plaintext highlighter-rouge">#6F42C1</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">migration</code></td>
+      <td>Moving your files and settings to a new computer</td>
+      <td><code class="language-plaintext highlighter-rouge">#2088FF</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">modernization</code></td>
+      <td>Bringing older code and systems up to date</td>
+      <td><code class="language-plaintext highlighter-rouge">#3178C6</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">music</code></td>
+      <td>Digital music collections and how to keep them</td>
+      <td><code class="language-plaintext highlighter-rouge">#1A3660</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">nodejs</code></td>
+      <td>The JavaScript runtime behind many web tools</td>
+      <td><code class="language-plaintext highlighter-rouge">#3178C6</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">note-taking</code></td>
+      <td>Capturing ideas on paper or on screen</td>
+      <td><code class="language-plaintext highlighter-rouge">#6F42C1</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">optimization</code></td>
+      <td>Making websites and tools run faster</td>
+      <td><code class="language-plaintext highlighter-rouge">#3178C6</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">organization</code></td>
+      <td>Keeping schedules, files and plans in order</td>
+      <td><code class="language-plaintext highlighter-rouge">#6F42C1</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">outdoor</code></td>
+      <td>Stepping away from the screen and getting outside</td>
+      <td><code class="language-plaintext highlighter-rouge">#FF6B35</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">permissions</code></td>
+      <td>What a browser or app is allowed to do</td>
+      <td><code class="language-plaintext highlighter-rouge">#DC3545</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">plain-text</code></td>
+      <td>Simple text files that open anywhere</td>
+      <td><code class="language-plaintext highlighter-rouge">#6F42C1</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">planning</code></td>
+      <td>Thinking ahead before you start</td>
+      <td><code class="language-plaintext highlighter-rouge">#6F42C1</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">productivity</code></td>
+      <td>Getting more done with less fuss</td>
+      <td><code class="language-plaintext highlighter-rouge">#6F42C1</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">quantum-computing</code></td>
+      <td>A new kind of computer built on quantum physics</td>
+      <td><code class="language-plaintext highlighter-rouge">#F7B93E</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">secure-coding</code></td>
+      <td>Writing software that resists attack</td>
+      <td><code class="language-plaintext highlighter-rouge">#DC3545</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">silicon-valley</code></td>
+      <td>The California region where the chip industry grew up</td>
+      <td><code class="language-plaintext highlighter-rouge">#F7B93E</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">sustainability</code></td>
+      <td>Using technology longer and wasting less</td>
+      <td><code class="language-plaintext highlighter-rouge">#28A745</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">technology</code></td>
+      <td>How everyday technology works</td>
+      <td><code class="language-plaintext highlighter-rouge">#6C757D</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">time-management</code></td>
+      <td>Making good use of the hours you have</td>
+      <td><code class="language-plaintext highlighter-rouge">#6F42C1</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">tips</code></td>
+      <td>Short, practical pieces of advice</td>
+      <td><code class="language-plaintext highlighter-rouge">#28A745</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">tpm</code></td>
+      <td>The security chip Windows 11 requires</td>
+      <td><code class="language-plaintext highlighter-rouge">#DC3545</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">tribute</code></td>
+      <td>Remembering people who made a difference</td>
+      <td><code class="language-plaintext highlighter-rouge">#FF6B35</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">usb</code></td>
+      <td>USB drives, cables and ports</td>
+      <td><code class="language-plaintext highlighter-rouge">#6C757D</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">usb-2-0</code></td>
+      <td>The older, slower USB standard</td>
+      <td><code class="language-plaintext highlighter-rouge">#6C757D</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">usb-3-0</code></td>
+      <td>The faster USB standard, often with blue ports</td>
+      <td><code class="language-plaintext highlighter-rouge">#6C757D</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">usb-ports</code></td>
+      <td>Telling one USB socket from another</td>
+      <td><code class="language-plaintext highlighter-rouge">#6C757D</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">validation</code></td>
+      <td>Checking that something works as intended</td>
+      <td><code class="language-plaintext highlighter-rouge">#3178C6</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">veterans</code></td>
+      <td>Honoring those who served</td>
+      <td><code class="language-plaintext highlighter-rouge">#C0392B</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">video</code></td>
+      <td>Digital video collections and how to keep them</td>
+      <td><code class="language-plaintext highlighter-rouge">#1A3660</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">weather</code></td>
+      <td>Good days to take a break from the screen</td>
+      <td><code class="language-plaintext highlighter-rouge">#FF6B35</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">welcome</code></td>
+      <td>Introductions for new visitors</td>
+      <td><code class="language-plaintext highlighter-rouge">#17A2B8</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">wellness</code></td>
+      <td>Looking after yourself while using technology</td>
+      <td><code class="language-plaintext highlighter-rouge">#FF6B35</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">whimsy</code></td>
+      <td>Lighthearted stories with a lesson tucked inside</td>
+      <td><code class="language-plaintext highlighter-rouge">#FF6B35</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">windows</code></td>
+      <td>Microsoft Windows on home computers</td>
+      <td><code class="language-plaintext highlighter-rouge">#2088FF</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">windows-11</code></td>
+      <td>Microsoft’s current Windows and its requirements</td>
+      <td><code class="language-plaintext highlighter-rouge">#2088FF</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">windows-upgrade</code></td>
+      <td>Moving a PC to a newer version of Windows</td>
+      <td><code class="language-plaintext highlighter-rouge">#2088FF</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">wordpress</code></td>
+      <td>The popular website builder and its plugins</td>
+      <td><code class="language-plaintext highlighter-rouge">#3178C6</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">work-life-balance</code></td>
+      <td>Fitting learning around work and family</td>
+      <td><code class="language-plaintext highlighter-rouge">#FF6B35</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">workshop-preview</code></td>
+      <td>A look at what an upcoming workshop covers</td>
+      <td><code class="language-plaintext highlighter-rouge">#17A2B8</code></td>
     </tr>
   </tbody>
 </table>
 
-<h3 id="tag-best-practices">Tag Best Practices</h3>
+<h3 id="-tag-best-practices">✅ Tag Best Practices</h3>
 
 <h4 id="choosing-tags">Choosing Tags</h4>
 
@@ -1305,10 +2051,8 @@ img {
   <li>
 <strong>Validate Uniqueness</strong>: Ensure no duplicates or near-duplicates</li>
   <li>
-<strong>Update Data File</strong>: Add to <code class="language-plaintext highlighter-rouge">jekyll-site/_data/tags.yml</code>
+<strong>Update Data File</strong>: Add to <code class="language-plaintext highlighter-rouge">jekyll-site/_data/tags.yml</code>, then follow the steps in <a href="#adding-new-taxonomy-terms">Adding New Taxonomy Terms</a>
 </li>
-  <li>
-<strong>Consider Aliases</strong>: Think about alternative names</li>
 </ol>
 
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Example new tag</span>
@@ -1320,7 +2064,7 @@ img {
 
 <h2 id="-content-creation-workflow">🔄 Content Creation Workflow</h2>
 
-<h3 id="using-frontmatter-cms">Using FrontMatter CMS</h3>
+<h3 id="-using-frontmatter-cms">📝 Using FrontMatter CMS</h3>
 
 <ol>
   <li>
@@ -1330,41 +2074,45 @@ img {
   <li>
 <strong>Create Content</strong>: Choose content type (post, documentation, page)</li>
   <li>
-<strong>Select Taxonomy</strong>: Use dropdown menus for categories and tags</li>
-  <li>
-<strong>Validate</strong>: FrontMatter validates against data files</li>
+<strong>Select Taxonomy</strong>: Pick categories and tags from the lists</li>
 </ol>
 
-<h3 id="manual-front-matter">Manual Front Matter</h3>
+<h3 id="-manual-front-matter">💻 Manual Front Matter</h3>
 
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nn">---</span>
 <span class="na">layout</span><span class="pi">:</span> <span class="s">post</span>
 <span class="na">title</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Your</span><span class="nv"> </span><span class="s">Post</span><span class="nv"> </span><span class="s">Title"</span>
 <span class="na">description</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Brief</span><span class="nv"> </span><span class="s">description</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">SEO"</span>
-<span class="na">date</span><span class="pi">:</span> <span class="s">2025-08-05</span>
+<span class="na">author</span><span class="pi">:</span> <span class="s">Bob Kranson</span>
+<span class="na">date</span><span class="pi">:</span> <span class="s">2026-12-30T09:00:00.000Z</span>
 <span class="na">categories</span><span class="pi">:</span>
-  <span class="pi">-</span> <span class="s">development</span> <span class="c1"># Single primary category</span>
+  <span class="pi">-</span> <span class="s">development</span> <span class="c1"># Main category first; three at most</span>
 <span class="na">tags</span><span class="pi">:</span>
-  <span class="pi">-</span> <span class="s">typescript</span> <span class="c1"># Multiple specific tags</span>
+  <span class="pi">-</span> <span class="s">typescript</span> <span class="c1"># Several specific tags</span>
   <span class="pi">-</span> <span class="s">testing</span>
   <span class="pi">-</span> <span class="s">vscode</span>
-<span class="na">author</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Your</span><span class="nv"> </span><span class="s">Name"</span>
 <span class="nn">---</span>
 </code></pre></div></div>
 
-<h3 id="validation-checklist">Validation Checklist</h3>
+<h3 id="-validation-checklist">✅ Validation Checklist</h3>
 
 <p>Before publishing:</p>
 
-<p>A. Category exists in <code class="language-plaintext highlighter-rouge">jekyll-site/_data/categories.yml</code>
-B. All tags exist in <code class="language-plaintext highlighter-rouge">jekyll-site/_data/tags.yml</code>
-C. Category aligns with main content topic
-D. Tags are specific and relevant
-E. Spelling and formatting are correct</p>
+<ol>
+  <li>Every category exists in <code class="language-plaintext highlighter-rouge">jekyll-site/_data/categories.yml</code>
+</li>
+  <li>All tags exist in <code class="language-plaintext highlighter-rouge">jekyll-site/_data/tags.yml</code>
+</li>
+  <li>The first category matches the main content topic</li>
+  <li>Tags are specific and relevant</li>
+  <li>Spelling and formatting are correct</li>
+</ol>
 
-<h2 id="-archive-browsing">📊 Archive Browsing</h2>
+<p>The first two are checked for you: <code class="language-plaintext highlighter-rouge">npm test -- tests/taxonomy-consistency.test.ts</code> fails when a post uses a term that is not defined, and the push hook runs it.</p>
 
-<h3 id="generated-archive-pages">Generated Archive Pages</h3>
+<h2 id="-archive-browsing">🧭 Archive Browsing</h2>
+
+<h3 id="-generated-archive-pages">📖 Generated Archive Pages</h3>
 
 <p>Jekyll automatically creates:</p>
 
@@ -1373,9 +2121,9 @@ E. Spelling and formatting are correct</p>
 <ul>
   <li>URL pattern: <code class="language-plaintext highlighter-rouge">/category/{category-name}/</code>
 </li>
-  <li>Lists all posts in that category</li>
-  <li>Paginated if many posts</li>
-  <li>Includes category metadata</li>
+  <li>Lists the posts in that category, and the guides in this documentation that carry it</li>
+  <li>Shows how many of each there are</li>
+  <li>Uses the category’s name and description from the data file</li>
 </ul>
 
 <p><strong>Tag Archives</strong>:</p>
@@ -1384,28 +2132,27 @@ E. Spelling and formatting are correct</p>
   <li>URL pattern: <code class="language-plaintext highlighter-rouge">/tag/{tag-name}/</code>
 </li>
   <li>Lists all posts with that tag</li>
-  <li>Cross-references related tags</li>
-  <li>Shows tag description</li>
+  <li>Uses the tag’s name and description from the data file</li>
 </ul>
 
-<h3 id="navigation-integration">Navigation Integration</h3>
+<p>A page is generated only for a term that a published post uses. A category carried only by guides gets a hand-made page instead (<code class="language-plaintext highlighter-rouge">jekyll-site/_pages/category-testing.md</code> is one).</p>
 
-<p>Archives integrate with site navigation:</p>
+<h3 id="-navigation-integration">🧭 Navigation Integration</h3>
+
+<p>Archives are reached from:</p>
 
 <ol>
   <li>
-<strong>Category Menu</strong>: Main navigation by content area</li>
+<strong>Post Pages</strong>: Each post links its categories and tags to their archive pages</li>
   <li>
-<strong>Tag Cloud</strong>: Popular tags visualization</li>
+<strong>Index Pages</strong>: <a href="/categories/">Categories</a> and <a href="/tags/">Tags</a> list every term in use</li>
   <li>
-<strong>Related Content</strong>: Posts with similar tags</li>
-  <li>
-<strong>Breadcrumbs</strong>: Category-based navigation paths</li>
+<strong>Home Page</strong>: The “Explore by Category” section links to the main categories</li>
 </ol>
 
-<h3 id="user-experience">User Experience</h3>
+<h3 id="-user-experience">👥 User Experience</h3>
 
-<p>The taxonomy system enhances UX through:</p>
+<p>The taxonomy system helps readers through:</p>
 
 <ul>
   <li>
@@ -1413,14 +2160,12 @@ E. Spelling and formatting are correct</p>
   <li>
 <strong>Filtering</strong>: Narrow results by specific topics</li>
   <li>
-<strong>Related Content</strong>: Find similar articles</li>
-  <li>
 <strong>Progressive Disclosure</strong>: From general (category) to specific (tags)</li>
 </ul>
 
 <h2 id="️-maintenance-and-management">🛠️ Maintenance and Management</h2>
 
-<h3 id="regular-maintenance-tasks">Regular Maintenance Tasks</h3>
+<h3 id="-regular-maintenance-tasks">🔄 Regular Maintenance Tasks</h3>
 
 <h4 id="monthly-review">Monthly Review</h4>
 
@@ -1430,9 +2175,9 @@ E. Spelling and formatting are correct</p>
   <li>
 <strong>Consistency Check</strong>: Verify naming conventions</li>
   <li>
-<strong>Data Validation</strong>: Ensure all used terms have data file entries</li>
+<strong>Data Validation</strong>: Run the consistency test (see Validation Commands below)</li>
   <li>
-<strong>Archive Testing</strong>: Verify archive page generation</li>
+<strong>Archive Testing</strong>: Open a few archive pages after a build</li>
 </ol>
 
 <h4 id="quarterly-cleanup">Quarterly Cleanup</h4>
@@ -1443,35 +2188,37 @@ E. Spelling and formatting are correct</p>
   <li>
 <strong>Consolidation</strong>: Merge similar or redundant terms</li>
   <li>
-<strong>Performance Check</strong>: Ensure fast archive page loading</li>
-  <li>
-<strong>SEO Review</strong>: Optimize for search engines</li>
+<strong>SEO Review</strong>: Check that each term’s description still says what its pages hold</li>
 </ol>
 
-<h3 id="data-file-management">Data File Management</h3>
+<h3 id="-data-file-management">📁 Data File Management</h3>
 
-<h4 id="categories-data-file">Categories Data File</h4>
+<table>
+  <thead>
+    <tr>
+      <th>File</th>
+      <th>Holds</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">jekyll-site/_data/categories.yml</code></td>
+      <td>Category definitions: name, description, color, icon</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">jekyll-site/_data/tags.yml</code></td>
+      <td>Tag definitions: name, description, color</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">.frontmatter/database/taxonomyDb.json</code></td>
+      <td>The lists FrontMatter offers in its pickers</td>
+    </tr>
+  </tbody>
+</table>
 
-<p>Location: <code class="language-plaintext highlighter-rouge">jekyll-site/_data/categories.yml</code></p>
+<p>The examples under <a href="#adding-new-categories">Adding New Categories</a> and <a href="#adding-new-tags">Adding New Tags</a> show the format of an entry.</p>
 
-<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">category-name</span><span class="pi">:</span>
-  <span class="na">name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Display</span><span class="nv"> </span><span class="s">Name"</span>
-  <span class="na">description</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Purpose</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">scope</span><span class="nv"> </span><span class="s">description"</span>
-  <span class="na">color</span><span class="pi">:</span> <span class="s2">"</span><span class="s">#HexColor"</span>
-  <span class="na">icon</span><span class="pi">:</span> <span class="s2">"</span><span class="s">📚"</span> <span class="c1"># Optional emoji</span>
-</code></pre></div></div>
-
-<h4 id="tags-data-file">Tags Data File</h4>
-
-<p>Location: <code class="language-plaintext highlighter-rouge">jekyll-site/_data/tags.yml</code></p>
-
-<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">tag-name</span><span class="pi">:</span>
-  <span class="na">name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Display</span><span class="nv"> </span><span class="s">Name"</span>
-  <span class="na">description</span><span class="pi">:</span> <span class="s2">"</span><span class="s">What</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">tag</span><span class="nv"> </span><span class="s">represents"</span>
-  <span class="na">color</span><span class="pi">:</span> <span class="s2">"</span><span class="s">#HexColor"</span>
-</code></pre></div></div>
-
-<h3 id="adding-new-taxonomy-terms">Adding New Taxonomy Terms</h3>
+<h3 id="adding-new-taxonomy-terms">🏷️ Adding New Taxonomy Terms</h3>
 
 <h4 id="step-by-step-process">Step-by-Step Process</h4>
 
@@ -1481,38 +2228,43 @@ E. Spelling and formatting are correct</p>
   <li>
 <strong>Plan</strong>: Define purpose and scope clearly</li>
   <li>
-<strong>Add Data</strong>: Update appropriate YAML file</li>
+<strong>Add Data</strong>: Add the entry to <code class="language-plaintext highlighter-rouge">categories.yml</code> or <code class="language-plaintext highlighter-rouge">tags.yml</code>
+</li>
   <li>
-<strong>Test</strong>: Create test content using new term</li>
+<strong>Add to the Picker</strong>: Add the same term in FrontMatter’s taxonomy view, which writes <code class="language-plaintext highlighter-rouge">.frontmatter/database/taxonomyDb.json</code>
+</li>
   <li>
-<strong>Validate</strong>: Check archive page generation</li>
+<strong>Test</strong>: Run the validation commands below</li>
   <li>
-<strong>Document</strong>: Update this guide if needed</li>
+<strong>Use It</strong>: Put the term on a post and check its archive page</li>
 </ol>
 
 <h4 id="validation-commands">Validation Commands</h4>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Test Jekyll build with new taxonomy</span>
-<span class="nb">cd </span>jekyll-site
-bundle <span class="nb">exec </span>jekyll build <span class="nt">--drafts</span>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Check that every term in use is defined, and that the picker list matches the data files</span>
+npm <span class="nb">test</span> <span class="nt">--</span> tests/taxonomy-consistency.test.ts
 
-<span class="c"># Check for missing data file entries</span>
-npm run taxonomy:validate  <span class="c"># If available</span>
+<span class="c"># Preview the site with drafts, and open the new term's archive page</span>
+npm run dev:jekyll:drafts
+
+<span class="c"># Build as a deploy will, with strict front matter</span>
+npm run build:jekyll-prod
 </code></pre></div></div>
 
 <h2 id="-troubleshooting">🔍 Troubleshooting</h2>
 
-<h3 id="common-issues">Common Issues</h3>
+<h3 id="-common-issues">🚧 Common Issues</h3>
 
 <h4 id="frontmatter-not-showing-taxonomy">FrontMatter Not Showing Taxonomy</h4>
 
-<p><strong>Symptoms</strong>: Categories/tags don’t appear in Data tab</p>
+<p><strong>Symptoms</strong>: Categories/tags don’t appear in the pickers</p>
 
 <p><strong>Solutions</strong>:</p>
 
 <ol>
-  <li>Check <code class="language-plaintext highlighter-rouge">frontmatter.json</code> taxonomy configuration</li>
-  <li>Verify data files exist and are properly formatted</li>
+  <li>Open the repository’s own folder in VS Code: FrontMatter reads its lists from <code class="language-plaintext highlighter-rouge">.frontmatter/</code> in the folder that is open</li>
+  <li>Check that the term is in <code class="language-plaintext highlighter-rouge">.frontmatter/database/taxonomyDb.json</code>
+</li>
   <li>Restart VS Code and FrontMatter extension</li>
   <li>Validate YAML syntax in data files</li>
 </ol>
@@ -1524,9 +2276,11 @@ npm run taxonomy:validate  <span class="c"># If available</span>
 <p><strong>Solutions</strong>:</p>
 
 <ol>
-  <li>Verify <code class="language-plaintext highlighter-rouge">jekyll-archives</code> plugin is enabled</li>
-  <li>Check <code class="language-plaintext highlighter-rouge">_config.yml</code> archive settings</li>
-  <li>Ensure taxonomy terms exist in data files</li>
+  <li>Check that a published post uses the term: no page is generated for a term that only drafts or guides use</li>
+  <li>Verify the <code class="language-plaintext highlighter-rouge">jekyll-archives</code> plugin is enabled, and check its settings in <code class="language-plaintext highlighter-rouge">_config.yml</code>
+</li>
+  <li>For a category that only guides use, add a page for it in <code class="language-plaintext highlighter-rouge">jekyll-site/_pages/</code>
+</li>
   <li>Rebuild Jekyll site completely</li>
 </ol>
 
@@ -1537,13 +2291,12 @@ npm run taxonomy:validate  <span class="c"># If available</span>
 <p><strong>Solutions</strong>:</p>
 
 <ol>
-  <li>Run taxonomy audit script</li>
+  <li>Run the consistency test; it names every term that is used but not defined</li>
   <li>Standardize naming conventions</li>
   <li>Update content to use consistent terms</li>
-  <li>Create alias system if needed</li>
 </ol>
 
-<h3 id="validation-scripts">Validation Scripts</h3>
+<h3 id="-validation-scripts">💻 Validation Scripts</h3>
 
 <h4 id="check-taxonomy-consistency">Check Taxonomy Consistency</h4>
 
@@ -1557,19 +2310,19 @@ npm run taxonomy:validate  <span class="c"># If available</span>
 <span class="nb">grep</span> <span class="nt">-h</span> <span class="s2">"categories:</span><span class="se">\|</span><span class="s2">tags:"</span> jekyll-site/_posts/<span class="k">*</span>.md | <span class="nb">sort</span> | <span class="nb">uniq</span>
 </code></pre></div></div>
 
-<h2 id="-advanced-features">📈 Advanced Features</h2>
+<h2 id="-advanced-features">✨ Advanced Features</h2>
 
-<h3 id="custom-archive-layouts">Custom Archive Layouts</h3>
+<h3 id="-custom-archive-layouts">📖 Custom Archive Layouts</h3>
 
-<p>Create specialized archive templates:</p>
+<p>One layout draws every category and tag page:</p>
 
 <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>jekyll-site/_layouts/
-├── archive.html        # Default archive layout
-├── category-archive.html  # Category-specific layout
-└── tag-archive.html    # Tag-specific layout
+└── archive-indexed.html  # Used by every archive page; named in _config.yml under jekyll-archives
 </code></pre></div></div>
 
-<h3 id="taxonomy-based-navigation">Taxonomy-Based Navigation</h3>
+<p>To change how archives look, edit that file, or name a different layout in <code class="language-plaintext highlighter-rouge">_config.yml</code>.</p>
+
+<h3 id="-taxonomy-based-navigation">🧭 Taxonomy-Based Navigation</h3>
 
 <p>Generate dynamic navigation:</p>
 
@@ -1581,7 +2334,9 @@ npm run taxonomy:validate  <span class="c"># If available</span>
 <span class="cp">{%</span><span class="w"> </span><span class="nt">endfor</span><span class="w"> </span><span class="cp">%}</span>
 </code></pre></div></div>
 
-<h3 id="related-content-system">Related Content System</h3>
+<p>The home page builds its “Explore by Category” section this way.</p>
+
+<h3 id="-related-content-system">📚 Related Content System</h3>
 
 <p>Use tags for content recommendations:</p>
 
@@ -1589,9 +2344,11 @@ npm run taxonomy:validate  <span class="c"># If available</span>
 <span class="cp">{%</span><span class="w"> </span><span class="nt">assign</span><span class="w"> </span><span class="nv">related_posts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">site</span><span class="p">.</span><span class="nv">posts</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">where_exp</span><span class="p">:</span><span class="w"> </span><span class="s2">"post"</span><span class="p">,</span><span class="w"> </span><span class="s2">"post.tags contains page.tags[0]"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">limit</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="cp">%}</span>
 </code></pre></div></div>
 
-<h2 id="-best-practices-summary">🎯 Best Practices Summary</h2>
+<p>This one is an example to build on; the site does not show related posts today.</p>
 
-<h3 id="content-creators">Content Creators</h3>
+<h2 id="-best-practices-summary">💡 Best Practices Summary</h2>
+
+<h3 id="-content-creators">📝 Content Creators</h3>
 
 <ol>
   <li>
@@ -1604,39 +2361,37 @@ npm run taxonomy:validate  <span class="c"># If available</span>
 <strong>Validate Early</strong>: Check taxonomy exists in data files</li>
 </ol>
 
-<h3 id="site-maintainers">Site Maintainers</h3>
+<h3 id="️-site-maintainers">🛠️ Site Maintainers</h3>
 
 <ol>
   <li>
 <strong>Regular Audits</strong>: Review taxonomy usage monthly</li>
   <li>
-<strong>Performance Monitoring</strong>: Track archive page load times</li>
-  <li>
-<strong>User Analytics</strong>: Monitor which archives are popular</li>
+<strong>Merge, Don’t Multiply</strong>: Fold a near-duplicate term into the one already in use</li>
   <li>
 <strong>Documentation</strong>: Keep this guide updated</li>
 </ol>
 
-<h3 id="development-team">Development Team</h3>
+<h3 id="-developers">🔧 Developers</h3>
 
 <ol>
   <li>
-<strong>Automation</strong>: Create scripts for taxonomy validation</li>
+<strong>Automation</strong>: The consistency test is the taxonomy check; extend it when a new rule is needed</li>
   <li>
-<strong>Testing</strong>: Include taxonomy in CI/CD pipeline</li>
+<strong>Testing</strong>: The push hook runs it, so an undefined term cannot reach the repository</li>
   <li>
-<strong>Monitoring</strong>: Track archive page generation errors</li>
-  <li>
-<strong>Performance</strong>: Optimize archive page queries</li>
+<strong>Monitoring</strong>: Watch the build output for archive pages that were not generated</li>
 </ol>
 
 <h2 id="-resources">📚 Resources</h2>
 
-<h3 id="configuration-files">Configuration Files</h3>
+<h3 id="️-configuration-files">⚙️ Configuration Files</h3>
 
 <ul>
   <li>
 <code class="language-plaintext highlighter-rouge">frontmatter.json</code>: FrontMatter CMS configuration</li>
+  <li>
+<code class="language-plaintext highlighter-rouge">.frontmatter/database/taxonomyDb.json</code>: FrontMatter’s picker lists</li>
   <li>
 <code class="language-plaintext highlighter-rouge">jekyll-site/_config.yml</code>: Jekyll site configuration</li>
   <li>
@@ -1645,7 +2400,7 @@ npm run taxonomy:validate  <span class="c"># If available</span>
 <code class="language-plaintext highlighter-rouge">jekyll-site/_data/tags.yml</code>: Tag definitions</li>
 </ul>
 
-<h3 id="archive-examples">Archive Examples</h3>
+<h3 id="-archive-examples">🧭 Archive Examples</h3>
 
 <ul>
   <li><a href="/category/development/">Development Category</a></li>
@@ -1653,19 +2408,19 @@ npm run taxonomy:validate  <span class="c"># If available</span>
   <li><a href="/category/tutorial/">Tutorial Category</a></li>
 </ul>
 
-<h3 id="external-documentation">External Documentation</h3>
+<h3 id="-external-documentation">🌐 External Documentation</h3>
 
 <ul>
   <li><a href="https://github.com/jekyll/jekyll-archives" rel="external noopener noreferrer" target="_blank">Jekyll Archives Plugin</a></li>
-  <li><a href="https://frontmatter.codes/docs/taxonomy" rel="external noopener noreferrer" target="_blank">FrontMatter CMS Taxonomy</a></li>
+  <li><a href="https://frontmatter.codes/docs/dashboard/taxonomy-view" rel="external noopener noreferrer" target="_blank">FrontMatter CMS Taxonomy</a></li>
   <li><a href="https://jekyllrb.com/docs/datafiles/" rel="external noopener noreferrer" target="_blank">Jekyll Data Files</a></li>
 </ul>
 
 <hr>
 
-<p><strong>Last Updated</strong>: August 5, 2025
-<strong>Maintainer</strong>: MIJUG Development Team
-<strong>Related Documentation</strong>: <a href="/docs/frontmatter-cms/">Content Management Guide</a></p>
+<p><strong>Related Documentation</strong>: <a href="/docs/frontmatter-cms/">FrontMatter CMS Usage</a></p>
+
+<p><strong>Last Updated</strong>: December 30, 2026</p>
 </div>
 </article>
 </div>
@@ -1687,7 +2442,7 @@ npm run taxonomy:validate  <span class="c"># If available</span>
         </div>
         <div class="footer-col footer-col-3">
           <p>
-            © 2026
+            © 2027
             <a rel="external nofollow" href="https://share.google/8Ir6br641K4uU74l2">Kranson Enterprises</a><br>
                 subscribe
             <a href="/feed.xml">via RSS<svg class="svg-icon">
@@ -1768,8 +2523,8 @@ npm run taxonomy:validate  <span class="c"># If available</span>
 
 
   <!-- Accessibility enhancement for Rouge code blocks: preserve code semantics with accessible labels -->
-  <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
-    // Code block accessibility - ES2020 optimized
+  <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
+    // Code block accessibility
     (() => {
       'use strict';
 
@@ -1803,8 +2558,8 @@ npm run taxonomy:validate  <span class="c"># If available</span>
     })();
   </script>
 
-  <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
-    // Navigation toggle functionality - ES2020 optimized
+  <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
+    // Navigation toggle functionality
     (() => {
       'use strict';
 
@@ -2018,7 +2773,7 @@ npm run taxonomy:validate  <span class="c"># If available</span>
   </script>
 
   <!-- Lazy-load dynamic navigation items (optimization #7) -->
-  <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
+  <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
     // @ts-nocheck -- Liquid template tags are not valid JS; suppress false-positive parse errors
     (() => {
       'use strict';

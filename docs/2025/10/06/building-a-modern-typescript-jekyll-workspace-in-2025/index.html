@@ -16,7 +16,7 @@
   -->
   <meta http-equiv="Content-Security-Policy" content="
       default-src 'self';
-      script-src 'self' 'unsafe-eval' 'unsafe-inline' 'nonce-ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44' 'strict-dynamic' https: http:;
+      script-src 'self' 'unsafe-eval' 'unsafe-inline' 'nonce-158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563' 'strict-dynamic' https: http:;
       style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net ;
       style-src-elem 'self' 'unsafe-inline' ;
       img-src 'self' data: https:;
@@ -544,9 +544,9 @@ img {
   will-change: transform;
 }
 </style>
-<link rel="preload" href="/assets/main.css?v=6a7156203e27397e23945319d5a24d9b4aadacabd3eee4dabffee44215f6e653" as="style" id="main-css-preload">
-<noscript><link rel="stylesheet" href="/assets/main.css?v=6a7156203e27397e23945319d5a24d9b4aadacabd3eee4dabffee44215f6e653"></noscript>
-<script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
+<link rel="preload" href="/assets/main.css?v=3a761380e1bc8eb2e5c49913829e3d7ec11a776654a969a6986a541e1e76aae8" as="style" id="main-css-preload">
+<noscript><link rel="stylesheet" href="/assets/main.css?v=3a761380e1bc8eb2e5c49913829e3d7ec11a776654a969a6986a541e1e76aae8"></noscript>
+<script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
   // Convert preload to stylesheet after load (CSP compliant)
   var preload = document.getElementById('main-css-preload');
   if (preload) {
@@ -559,24 +559,24 @@ img {
 
 
   
-  <title>Building a Modern TypeScript + Jekyll Workspace in 2025</title>
+  <title>Building a Modern TypeScript + Jekyll Workspace in 2026</title>
   
-  <meta name="version" content="Nov 20, 2025" />
+  <meta name="version" content="Dec 30, 2026" />
   
 
   
 
   <meta name="google-site-verification" content="googlece83719b3f856e56" />
-  <meta name="cache-version" content="20261125" />
+  <meta name="cache-version" content="20261230" />
 
   <noscript>
     <div class="legacy-browser-notice" role="alert">
-      <strong>No Script Support Available</strong>
-      <span class="notice-detail">Your browser does not support modern features required.</span>
+      <strong>This site needs JavaScript.</strong>
+      <span class="notice-detail">It is turned off in your browser, or your browser is too old to run it. Please turn it on, or use a current Chrome, Edge, Firefox or Safari.</span>
     </div>
   </noscript>
-  <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
-    // Enhanced module support detection - ES2020 optimized
+  <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
+    // Enhanced module support detection
     (() => {
       'use strict';
 
@@ -593,69 +593,99 @@ img {
         const notice = document.createElement('div');
         notice.className = 'legacy-browser-notice';
         notice.role = 'alert';
-        notice.innerHTML = '<strong>No Module Support Available</strong><span class="notice-detail">Your browser does not support modern features required.</span>';
+        notice.innerHTML = '<strong>This site needs a newer browser.</strong> <span class="notice-detail">Yours is too old to show these pages. Please update it, or use a current Chrome, Edge, Firefox or Safari.</span>';
         document.body?.prepend(notice);
         return;
       }
     })();
   </script>
-  <!-- Attempt to load and run ES13 feature detection (syntax-only check) -->
+  <!-- The ES2022 gate: load the site bundle and run its feature test -->
   
   
   
   
-  <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44" type="module">
+  
+  
+  <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563" type="module">
     (async () => {
 
-      var supportsEcmascript13 = false;
+      // Three outcomes, and only one of them blocks the page:
+      //   supported    the bundle loaded and its feature test passed
+      //   unsupported  the browser cannot parse the bundle (a SyntaxError), or the feature test failed: it is
+      //                below ES2022, and such browsers are blocked (.claude/rules/typescript-es2022.md)
+      //   unknown      the bundle did not arrive (a network fault, a blocker, a request the browser upgraded or
+      //                refused), or arrived without its feature test. That says nothing about the browser, so the
+      //                page stays as it is.
+      // The feature test is the bundle's export `testES13Features`, taken from the imported module and nowhere
+      // else: `npm run check:es13` fails a build whose bundle does not export it.
+      // The test is awaited: it is async, and its result is the verdict (workspace review 2026-12, F20).
+      // The verdict is written to the html element's data-es2022 attribute, where CSS and the browser tests
+      // (tests/e2e/browser-compatibility.spec.ts) can read it.
+      let verdict = 'unknown';
       const html = document.documentElement;
-      const candidatePaths = ['/assets/js/mijug-es13.min.js', '/assets/js/mijug-es13-bundle.js'];
-      for (const path of candidatePaths) {
-        try {
-          const mod = await import(path);
-          if (mod && typeof mod.testES13Features === 'function') {
-            try {
-              mod.testES13Features();
-              supportsEcmascript13 = true;
-              break;
-            } catch (e) { console.error('ES13 test failed:', e); }
-          } else if (typeof window.testES13Features === 'function') {
-            try {
-              window.testES13Features();
-              supportsEcmascript13 = true;
-              break;
-            } catch (e) { console.error('ES13 test failed:', e); }
-          } else {
-            console.debug('ES13 test module loaded but `testES13Features` not found.');
+      const path = '/assets/js/mijug-es13.min.js?v=158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563';
+      try {
+        const mod = await import(path);
+        const test = mod.testES13Features;
+        if (typeof test === 'function') {
+          try {
+            await test();
+            verdict = 'supported';
+          } catch (e) {
+            console.error('ES13 test failed:', e);
+            verdict = 'unsupported';
           }
-        } catch (err) {
-          console.debug('ES13 test module not present or failed to import:', path, err);
+        } else {
+          console.debug('Site bundle loaded but it does not export `testES13Features`:', path);
+        }
+      } catch (err) {
+        if (err instanceof SyntaxError) {
+          verdict = 'unsupported';
+        } else {
+          console.debug('Site bundle did not load:', path, err);
         }
       }
-      if (!supportsEcmascript13) {
+      html.setAttribute('data-es2022', verdict);
+      if (verdict === 'unsupported') {
         html.classList.add('no-ES2022');
-        // Show legacy browser notice for commerce functionality
-        document.write('<div class="legacy-browser-notice" role="alert"><strong>No ES2022 Support Available</strong><span class="notice-detail">Your browser does not support modern features required.</span></div>');
-        return; // Exit early for legacy browsers
+        // Block the page: the notice takes the place of the page's content. It is done in the DOM and not with
+        // document.write(): from an async script a write is honoured or ignored depending on the browser and the
+        // moment (measured 2026-12 with one verdict: Chromium replaced the page, Firefox did in one case of two,
+        // WebKit on one page of two). Only old, plain DOM calls here: this is the code an old browser runs.
+        const block = () => {
+          const notice = document.createElement('div');
+          notice.className = 'legacy-browser-notice';
+          notice.setAttribute('role', 'alert');
+          notice.innerHTML = '<strong>This site needs a newer browser.</strong> <span class="notice-detail">Yours is too old to show these pages. Please update it, or use a current Chrome, Edge, Firefox or Safari.</span>';
+          document.body.innerHTML = '';
+          document.body.appendChild(notice);
+        };
+        if (document.body) {
+          block();
+        } else {
+          document.addEventListener('DOMContentLoaded', block);
+        }
       }
+      // supported, or unknown: the page stays as it is
     })();
   </script>
-  <!-- WCAG 2.1 AA Accessibility Enhancements for scrollable regions -->
-  <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44" type="module" src="/assets/js/mijug-es13.min.js?v=ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44" defer crossorigin="anonymous"></script>
+
+  <!-- WCAG 2.2 AA Accessibility Enhancements for scrollable regions -->
+  <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563" type="module" src="/assets/js/mijug-es13.min.js?v=158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563" defer crossorigin="anonymous"></script>
 
   <link rel="alternate" type="application/rss+xml" title="My Info Just Under Glass"
     href="/feed.xml" />
   
   
-  <link rel="icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261125" />
-  <link rel="apple-touch-icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261125" />
+  <link rel="icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261230" />
+  <link rel="apple-touch-icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261230" />
   
   <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
   
 
-  <meta name="description" content="A comprehensive guide to building a production-ready development workspace with TypeScript, Jekyll, and modern tooling for maximum developer productivity" />
-<meta property="og:title" content="Building a Modern TypeScript + Jekyll Workspace in 2025" />
-<meta property="og:description" content="A comprehensive guide to building a production-ready development workspace with TypeScript, Jekyll, and modern tooling for maximum developer productivity" />
+  <meta name="description" content="A practical guide to the workspace behind MIJUG.net, built with TypeScript, Jekyll, and modern tooling, with the versions and measured times of 2026" />
+<meta property="og:title" content="Building a Modern TypeScript + Jekyll Workspace in 2026" />
+<meta property="og:description" content="A practical guide to the workspace behind MIJUG.net, built with TypeScript, Jekyll, and modern tooling, with the versions and measured times of 2026" />
 <meta property="og:url" content="https://www.mijug.net/2025/10/06/building-a-modern-typescript-jekyll-workspace-in-2025/" />
 <meta property="og:site_name" content="My Info Just Under Glass" />
 <meta property="og:type" content="article" /><meta property="og:image" content="https://www.mijug.net/assets/kranson_enterprises_logo_180x180.png" /><meta property="article:author" content="https://www.linkedin.com/in/bobkranson" /><link rel="canonical" href="https://www.mijug.net/2025/10/06/building-a-modern-typescript-jekyll-workspace-in-2025/" />
@@ -688,13 +718,13 @@ img {
 </script>
 
 
-    <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
+    <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
   window.MIJUG = window.MIJUG || {};
-  window.MIJUG.cacheVersion = "20261125";
+  window.MIJUG.cacheVersion = "20261230";
 </script>
 
     
-    <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
+    <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
       window.MIJUG_DISABLE_PRINT = true;
       // Disable context menu without inline event handler (CSP compliant)
       document.addEventListener('DOMContentLoaded', function () {
@@ -706,7 +736,7 @@ img {
     </script>
     
 
-    <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44" src="/assets/js/mijug-consent.min.js?v=ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44"
+    <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563" src="/assets/js/mijug-consent.min.js?v=158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563"
   data-policy-version="1"
   data-max-age-days="180" data-ga-id="G-W1M1N0DCD4" data-clarity-id="xf9fa0avlg" data-adsense-client="ca-pub-3383458876439157"></script>
 
@@ -724,14 +754,14 @@ img {
     <div class="wrapper">
       <a class="site-title" rel="home" href="/">
         
-        <img src="/assets/kranson_enterprises_logo_180x180.png?v=20261125" alt="My Info Just Under Glass" width="50" height="50">
+        <img src="/assets/kranson_enterprises_logo_180x180.png?v=20261230" alt="My Info Just Under Glass" width="50" height="50">
          My Info Just Under Glass
       </a>
 
       <!-- Mobile navigation toggle button -->
       <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation menu">
         
-        <img src="/assets/logo-mijug-48x48.png?v=20261125" alt="logo" width="24" height="24" aria-hidden="true">
+        <img src="/assets/logo-mijug-48x48.png?v=20261230" alt="logo" width="24" height="24" aria-hidden="true">
          Menu
       </button>
 
@@ -920,202 +950,219 @@ img {
     <div class="wrapper">
 <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
   <header class="post-header">
-    <h1 class="post-title p-name" itemprop="name headline">Building a Modern TypeScript + Jekyll Workspace in 2025</h1>
+    <h1 class="post-title p-name" itemprop="name headline">Building a Modern TypeScript + Jekyll Workspace in 2026</h1>
     <p class="post-meta">
       <time class="dt-published" datetime="2025-10-06T16:39:01-04:00" itemprop="datePublished">
         Published Oct 6, 2025
       </time><span class="post-meta-separator"> • </span>
-      <time class="dt-modified" datetime="2026-11-25T16:45:37-05:00" itemprop="dateModified">
-        Updated Nov 25, 2026
+      <time class="dt-modified" datetime="2026-12-30T17:25:54-05:00" itemprop="dateModified">
+        Updated Dec 30, 2026
       </time><span class="post-meta-separator"> • </span>
       <span itemprop="author" itemscope itemtype="http://schema.org/Person"><a class="p-author h-card u-url" itemprop="url" rel="author external noopener noreferrer" target="_blank" href="https://github.com/devopsbob"><span itemprop="name">Bob Kranson</span><span class="visually-hidden">, on GitHub, opens in a new tab</span></a><link itemprop="sameAs" href="https://github.com/devopsbob">
 <link itemprop="sameAs" href="https://www.linkedin.com/in/bobkranson"></span></p>
-<p class="post-description">A comprehensive guide to building a production-ready development workspace with TypeScript, Jekyll, and modern tooling for maximum developer productivity</p>
+<p class="post-description">A practical guide to the workspace behind MIJUG.net, built with TypeScript, Jekyll, and modern tooling, with the versions and measured times of 2026</p>
 <div class="post-tags">
 <a href="/tag/typescript/" class="tag-link">#typescript</a><a href="/tag/jekyll/" class="tag-link">#jekyll</a><a href="/tag/nodejs/" class="tag-link">#nodejs</a><a href="/tag/ruby/" class="tag-link">#ruby</a><a href="/tag/performance/" class="tag-link">#performance</a><a href="/tag/automation/" class="tag-link">#automation</a><a href="/tag/ci-cd/" class="tag-link">#ci-cd</a><a href="/tag/accessibility/" class="tag-link">#accessibility</a>
 </div></header>
 
   <div class="post-content e-content" itemprop="articleBody">
-<h2 id="from-zero-to-production-building-a-modern-typescript--jekyll-workspace-in-2025">From Zero to Production: Building a Modern TypeScript + Jekyll Workspace in 2025</h2>
+<h2 id="-from-zero-to-production-building-a-modern-typescript--jekyll-workspace-in-2026">📋 From Zero to Production: Building a Modern TypeScript + Jekyll Workspace in 2026</h2>
 
-<p>Ever wondered how to build a development workspace that handles everything from content management to automated testing? At MIJUG, we’ve spent months perfecting a TypeScript + Jekyll workspace that goes from idea to production deployment in minutes, not hours.</p>
+<p>Ever wondered how to build a development workspace that handles everything from content management to automated testing? At MIJUG, we’ve spent more than a year refining a TypeScript + Jekyll workspace that takes a change from idea to a tested, published page in minutes, not hours.</p>
 
-<h2 id="what-makes-this-different">What Makes This Different?</h2>
+<p><em>Updated December 2026.</em> This post first appeared in October 2025. Every version, command, and time below has been checked against the workspace as it runs today, and the targets we quoted then have been replaced by times we measured. The web address still says 2025 so that older links keep working.</p>
+
+<h2 id="-what-makes-this-different">⭐ What Makes This Different?</h2>
 
 <p>This isn’t just another Jekyll setup. We’re talking about a <strong>dual-repository architecture</strong> with:</p>
 
 <ul>
   <li>
-<strong>Performance-First Design</strong>: &lt; 15 second startup times, &lt; 90 second full test suites</li>
+<strong>Performance-First Design</strong>: The development site is up in about 8 seconds, and the smoke tests finish in about a minute</li>
   <li>
-<strong>70+ NPM Commands</strong>: Everything from <code class="language-plaintext highlighter-rouge">npm run quick:start</code> to <code class="language-plaintext highlighter-rouge">npm run deploy:optimized</code>
-</li>
+<strong>About 230 npm Scripts</strong>: Everything from <code class="language-plaintext highlighter-rouge">npm run quick:start</code> to <code class="language-plaintext highlighter-rouge">npm run deploy:production</code>, with a couple of dozen doing the daily work</li>
   <li>
-<strong>Multi-Browser Testing</strong>: Chromium, Firefox, WebKit with accessibility compliance</li>
+<strong>Multi-Browser Testing</strong>: Chromium, Firefox, and WebKit, with accessibility checks against WCAG 2.2 AA</li>
   <li>
-<strong>Smart Cache Management</strong>: Two-phase cache busting that actually works</li>
+<strong>Smart Cache Management</strong>: Cache-buster values that change only when the assets do</li>
   <li>
-<strong>Memory Optimization</strong>: 50% memory reduction with 60% faster execution</li>
+<strong>A Small Footprint</strong>: Every time in this post was measured on a Raspberry Pi 5 with 8 GB of memory</li>
 </ul>
 
-<h2 id="the-technology-stack-2025-edition">The Technology Stack (2025 Edition)</h2>
+<h2 id="-the-technology-stack-2026-edition">🧰 The Technology Stack (2026 Edition)</h2>
 
-<h3 id="core-foundation">Core Foundation</h3>
+<h3 id="-core-foundation">🧱 Core Foundation</h3>
 
 <ul>
   <li>
-<strong>Node.js 22.8+ LTS</strong> with V8 performance optimizations</li>
+<strong>Node.js 26</strong> with <strong>npm 12</strong>; every install checks both and stops when either is out of range</li>
   <li>
-<strong>Ruby 3.3.8</strong> with YJIT JIT compiler (15-25% performance boost)</li>
+<strong>Ruby 4.0.10</strong> with the YJIT compiler built in</li>
   <li>
-<strong>TypeScript 5.5+</strong> with strict compilation and enhanced IntelliSense</li>
+<strong>TypeScript 6</strong> in strict mode, targeting ES2022</li>
   <li>
-<strong>ESLint 9.15.0</strong> with flat configuration system</li>
+<strong>ESLint 10</strong> with flat configuration and zero warnings allowed</li>
 </ul>
 
-<h3 id="development-superpowers">Development Superpowers</h3>
+<h3 id="️-development-superpowers">🛠️ Development Superpowers</h3>
 
 <ul>
   <li>
-<strong>Jekyll 4.4.1</strong> with liquid templating and incremental builds</li>
+<strong>Jekyll 4.4.1</strong> with Liquid templating, and incremental builds while you develop</li>
   <li>
-<strong>Playwright 1.47+</strong> for enhanced browser automation</li>
+<strong>Playwright 1.65</strong> with axe-core for browser and accessibility testing</li>
   <li>
-<strong>Jest 29.7+</strong> with TypeScript support and worker pools</li>
+<strong>Jest 30</strong> running 356 unit tests</li>
   <li>
 <strong>FrontMatter CMS</strong> for visual content management</li>
 </ul>
 
-<h2 id="quick-start-30-seconds-to-productivity">Quick Start: 30 Seconds to Productivity</h2>
+<h2 id="-quick-start-from-a-fresh-clone-to-a-running-site">🚀 Quick Start: From a Fresh Clone to a Running Site</h2>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
-<span class="c"># Rapid project setup and health check (&lt; 30 seconds)</span>
-npm <span class="nb">install</span> <span class="o">&amp;&amp;</span> <span class="nb">cd </span>docs <span class="o">&amp;&amp;</span> bundle <span class="nb">install</span> <span class="o">&amp;&amp;</span> <span class="nb">cd</span> ..
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Install everything (run from the repository root)</span>
+npm ci                        <span class="c"># Node packages, exactly as locked; also installs the git hooks</span>
+npm run jekyll:setup          <span class="c"># Ruby gems for the Jekyll site</span>
+npm run playwright:ensure     <span class="c"># Browsers for the end-to-end tests</span>
+
+<span class="c"># Check the setup (about 20 seconds)</span>
 npm run health-check
 
-<span class="c"># Ultra-fast development environment (&lt; 15 seconds startup)</span>
-npm run quick:start           <span class="c"># TypeScript + Jekyll with performance monitoring</span>
-npm run dev:optimized         <span class="c"># Parallel development with memory limits</span>
+<span class="c"># Start the development site (about 8 seconds)</span>
+npm run quick:start           <span class="c"># Port check, then Jekyll with drafts and live reload</span>
 
-<span class="c"># Performance-monitored testing (&lt; 90 seconds)</span>
-npm run <span class="nb">test</span>:all:safe         <span class="c"># Jest + Playwright + Accessibility + Mermaid</span>
-npm run <span class="nb">test</span>:smoke            <span class="c"># Quick validation (&lt; 15s)</span>
+<span class="c"># Test while you work</span>
+npm run <span class="nb">test</span>:smoke            <span class="c"># Unit tests + a Chromium compatibility run (about 1 minute)</span>
+npm run <span class="nb">test</span>:changed          <span class="c"># Only the tests that cover the files you changed</span>
 </code></pre></div></div>
 
-<h2 id="the-secret-sauce-performance-benchmarks">The Secret Sauce: Performance Benchmarks</h2>
+<h2 id="️-the-secret-sauce-measured-times">⏱️ The Secret Sauce: Measured Times</h2>
+
+<p>In 2025 this table listed targets. These are measurements:</p>
 
 <table>
   <thead>
     <tr>
       <th>Operation</th>
-      <th>Target Time</th>
-      <th>Memory Limit</th>
+      <th>Measured Time</th>
       <th>Command</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>TypeScript Build</td>
-      <td>&lt; 3s</td>
-      <td>2GB</td>
-      <td><code class="language-plaintext highlighter-rouge">npm run build:optimized</code></td>
+      <td>Type check</td>
+      <td>1 to 2 seconds</td>
+      <td><code class="language-plaintext highlighter-rouge">npm run build:ts:check</code></td>
     </tr>
     <tr>
-      <td>Jekyll Build (Dev)</td>
-      <td>&lt; 8s</td>
-      <td>1GB</td>
-      <td><code class="language-plaintext highlighter-rouge">npm run build:jekyll:incremental</code></td>
+      <td>Development start</td>
+      <td>8 seconds</td>
+      <td><code class="language-plaintext highlighter-rouge">npm run quick:start</code></td>
     </tr>
     <tr>
-      <td>Full Test Suite</td>
-      <td>&lt; 90s</td>
-      <td>6GB</td>
-      <td><code class="language-plaintext highlighter-rouge">npm run test:all:parallel</code></td>
+      <td>Development build</td>
+      <td>8 seconds</td>
+      <td><code class="language-plaintext highlighter-rouge">npm run build:parallel</code></td>
     </tr>
     <tr>
-      <td>E2E Tests</td>
-      <td>&lt; 30s</td>
-      <td>2GB/worker</td>
-      <td><code class="language-plaintext highlighter-rouge">npm run test:e2e --project=chromium</code></td>
+      <td>Production build</td>
+      <td>8 seconds</td>
+      <td><code class="language-plaintext highlighter-rouge">npm run build:parallel:optimized</code></td>
+    </tr>
+    <tr>
+      <td>Smoke tests</td>
+      <td>1 minute</td>
+      <td><code class="language-plaintext highlighter-rouge">npm run test:smoke</code></td>
+    </tr>
+    <tr>
+      <td>Pre-push gate</td>
+      <td>1 to 2 minutes</td>
+      <td><code class="language-plaintext highlighter-rouge">npm run precheckin</code></td>
+    </tr>
+    <tr>
+      <td>Full test suite</td>
+      <td>4 minutes</td>
+      <td><code class="language-plaintext highlighter-rouge">npm run test:all:safe</code></td>
     </tr>
   </tbody>
 </table>
 
-<h2 id="real-world-features-that-matter">Real-World Features That Matter</h2>
+<p>Measured in December 2026 on a Raspberry Pi 5 (four cores, 8 GB of memory), with a warm cache. A desktop or laptop is faster. The <a href="/docs/getting-started/#typical-timings">Getting Started guide</a> has the full table.</p>
 
-<h3 id="1-accessibility-first-development">1. Accessibility-First Development</h3>
+<h2 id="-real-world-features-that-matter">✨ Real-World Features That Matter</h2>
 
-<p>Every component is tested for WCAG 2.1 AA compliance automatically:</p>
+<h3 id="-1-accessibility-first-development">♿ 1. Accessibility-First Development</h3>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
-npm run <span class="nb">test</span>:a11y             <span class="c"># Comprehensive accessibility audits</span>
-npm run <span class="nb">test</span>:a11y:headed      <span class="c"># Visual accessibility verification</span>
+<p>Every page can be checked against WCAG 2.2 AA automatically:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npm run <span class="nb">test</span>:a11y             <span class="c"># 61 accessibility tests with axe-core, in Chromium</span>
+npm run <span class="nb">test</span>:a11y:headed      <span class="c"># The same tests, with the browser window visible</span>
+npm run <span class="nb">test</span>:a11y:site        <span class="c"># A production build, then a check of every page in the sitemap</span>
 </code></pre></div></div>
 
-<h3 id="2-dual-repository-workflow">2. Dual Repository Workflow</h3>
+<p>Automated checks find many problems and miss others. A pass with the keyboard alone, and with a screen reader, is still part of the job.</p>
+
+<h3 id="-2-dual-repository-workflow">📁 2. Dual Repository Workflow</h3>
 
 <ul>
   <li>
 <strong>Private workspace</strong> (<code class="language-plaintext highlighter-rouge">mijug-dot-net-project</code>) for development</li>
   <li>
-<strong>Public deployment</strong> (<code class="language-plaintext highlighter-rouge">mijug-dot-net</code>) auto-generated from builds</li>
+<strong>Public repository</strong> (<code class="language-plaintext highlighter-rouge">mijug-dot-net</code>) holds the built site, written there by the deploy script</li>
   <li>
-<strong>Never edit public repository directly</strong> - changes flow through automation</li>
+<strong>Never edit the public repository directly</strong>: every change starts in the workspace and arrives through a deploy</li>
 </ul>
 
-<h3 id="3-smart-cache-management">3. Smart Cache Management</h3>
+<h3 id="️-3-smart-cache-management">🗄️ 3. Smart Cache Management</h3>
 
-<p>Two-phase cache busting system that optimizes both build performance and browser caching:</p>
+<p>Browsers hold on to stylesheets and scripts for a long time. So each one carries a version value, a “cache buster”, that changes only when the file does:</p>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
-npm run cache:manage          <span class="c"># Smart cache updates only when assets change</span>
-npm run cache:optimize        <span class="c"># Build performance optimization</span>
-npm run cache:verify:debug    <span class="c"># Debug cache issues</span>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npm run cache:manage          <span class="c"># Update cache-buster values only when assets changed</span>
+npm run cache:optimize        <span class="c"># Check cache-buster values in every built page, then build</span>
+npm run cache:verify:debug    <span class="c"># Check them with extra detail, for tracking down a problem</span>
 </code></pre></div></div>
 
-<h2 id="content-management-that-actually-works">Content Management That Actually Works</h2>
+<h2 id="-content-management-that-actually-works">📝 Content Management That Actually Works</h2>
 
 <p>Using <strong>FrontMatter CMS</strong> integrated directly into VS Code:</p>
 
 <ol>
   <li>
-<strong>Access</strong>: Command Palette → “FrontMatter”</li>
+<strong>Access</strong>: Command Palette → “FrontMatter: Open Dashboard”</li>
   <li>
-<strong>Content Types</strong>: Posts, Documentation, Drafts with structured metadata</li>
+<strong>Content Types</strong>: Posts, pages, service pages, and documentation, each with structured metadata</li>
   <li>
-<strong>Jekyll Workflow</strong>: Create drafts → Preview → Publish with automated file naming</li>
+<strong>Jekyll Workflow</strong>: Create a draft → preview it → publish it under a dated file name</li>
   <li>
-<strong>Bulk Operations</strong>: Tagging, categorization, scheduling from visual dashboard</li>
+<strong>Tags and Categories</strong>: Chosen from lists, so a typing mistake cannot create a new one</li>
 </ol>
 
-<h2 id="testing-strategy-comprehensive-but-fast">Testing Strategy: Comprehensive but Fast</h2>
+<h2 id="-testing-strategy-comprehensive-but-fast">🧪 Testing Strategy: Comprehensive but Fast</h2>
 
-<h3 id="browser-compatibility-matrix">Browser Compatibility Matrix</h3>
+<h3 id="-browser-compatibility-matrix">🌐 Browser Compatibility Matrix</h3>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
-npm run <span class="nb">test</span>:browser-compat        <span class="c"># Multi-browser compatibility (&lt; 60s)</span>
-npm run <span class="nb">test</span>:firefox:timeout-fix   <span class="c"># Firefox with memory optimization</span>
-npm run browsers:ensure-safe       <span class="c"># Browser management automation</span>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npm run <span class="nb">test</span>:browser-compat        <span class="c"># Compatibility checks in every configured browser</span>
+npm run <span class="nb">test</span>:firefox:timeout-fix   <span class="c"># A Firefox run with settings tuned for its timeouts, and retries</span>
+npm run browsers:ensure-safe       <span class="c"># Download missing browsers; skip where that is not permitted</span>
 </code></pre></div></div>
 
-<h3 id="specialized-testing">Specialized Testing</h3>
+<h3 id="-specialized-testing">🧪 Specialized Testing</h3>
 
 <ul>
   <li>
-<strong>Mermaid Diagrams</strong>: Dedicated testing with <code class="language-plaintext highlighter-rouge">scripts/test-mermaid-diagrams.js</code>
-</li>
+<strong>Mermaid Diagrams</strong>: A dedicated runner, <code class="language-plaintext highlighter-rouge">scripts/test-mermaid-diagrams.js</code>, in three browsers</li>
   <li>
-<strong>Performance Monitoring</strong>: Built-in benchmarking for regression detection</li>
+<strong>Only What Changed</strong>: <code class="language-plaintext highlighter-rouge">npm run test:changed</code> picks the tests that cover the files you touched</li>
   <li>
-<strong>Memory Efficiency</strong>: Single worker for complex tests, parallel for standard E2E</li>
+<strong>Performance Monitoring</strong>: Times are saved as a baseline, and a later run can be compared against it</li>
+  <li>
+<strong>Memory Efficiency</strong>: Playwright runs one worker at a time, which keeps memory steady on a small machine</li>
 </ul>
 
-<h2 id="deployment-from-local-to-production">Deployment: From Local to Production</h2>
+<h2 id="️-deployment-from-local-to-production">🏗️ Deployment: From Local to Production</h2>
 
-<h3 id="pre-commit-quality-gateway">Pre-Commit Quality Gateway</h3>
+<h3 id="-quality-gate-before-a-push">✅ Quality Gate Before a Push</h3>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
-npm run precheckin     <span class="c"># Full checkpoint: format → lint → build → test → validate</span>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npm run precheckin     <span class="c"># Format → lint → clean → build → test → validate</span>
 </code></pre></div></div>
 
 <p>This single command runs:</p>
@@ -1123,114 +1170,175 @@ npm run precheckin     <span class="c"># Full checkpoint: format → lint → bu
 <ul>
   <li>Auto-format all code files</li>
   <li>Fix auto-fixable linting issues</li>
-  <li>Clear all caches and build artifacts</li>
-  <li>Full production build validation</li>
-  <li>Complete test suite (unit + E2E + accessibility)</li>
-  <li>HTML, links, and liquid templating validation</li>
+  <li>Clear build output and the Jekyll cache</li>
+  <li>A TypeScript build and a development Jekyll build</li>
+  <li>Unit tests, the browser-compatibility tests in Chromium, and the Mermaid diagram tests</li>
+  <li>Liquid templating and internal link validation</li>
 </ul>
 
-<h3 id="production-deployment">Production Deployment</h3>
+<p>Git hooks do the checking for you: a quick check of the staged files on every commit, and a full gate, with a strict production build, on every push. There is no build server; it all runs on your own machine.</p>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
-npm run deploy:optimized     <span class="c"># Automated sync with performance benchmarks</span>
-npm run deploy:production    <span class="c"># Production deployment with NODE_ENV=production</span>
+<h3 id="-production-deployment">🌐 Production Deployment</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npm run quick:deploy-ready   <span class="c"># Final checks before a deploy</span>
+npm run deploy:production    <span class="c"># Production build, then sync into the public repository</span>
 </code></pre></div></div>
 
-<h2 id="performance-monitoring-in-real-time">Performance Monitoring in Real-Time</h2>
+<p>The deploy rebuilds the site’s script bundle, refreshes the cache-buster values, and copies the built site into the public repository. The last step is by hand, on purpose: review the changes there, then commit and push them yourself.</p>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
-npm run perf:monitor            <span class="c"># Live performance metrics</span>
-npm run analyze:memory          <span class="c"># Memory usage analysis</span>
-npm run perf:regression-check   <span class="c"># Detect performance regressions</span>
+<h2 id="-performance-monitoring">📊 Performance Monitoring</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npm run perf:monitor            <span class="c"># Time the standard build and smoke tests, report cache sizes, save the results</span>
+npm run analyze:memory          <span class="c"># Sample the memory a command really uses while it runs</span>
+npm run perf:regression-check   <span class="c"># Measure again, compare with the saved baseline, fail on a regression</span>
 </code></pre></div></div>
 
-<h2 id="why-this-matters-for-your-projects">Why This Matters for Your Projects</h2>
+<h2 id="-why-this-matters-for-your-projects">💡 Why This Matters for Your Projects</h2>
 
-<h3 id="for-content-creators">For Content Creators</h3>
+<h3 id="-for-content-creators">📝 For Content Creators</h3>
 
 <ul>
   <li>Visual content management with structured metadata</li>
-  <li>Automatic file naming and organization</li>
+  <li>Consistent file naming and organization</li>
   <li>Draft workflow with live preview</li>
   <li>Accessibility validation built-in</li>
 </ul>
 
-<h3 id="for-developers">For Developers</h3>
+<h3 id="-for-developers">🔧 For Developers</h3>
 
 <ul>
-  <li>Sub-second TypeScript compilation</li>
+  <li>A type check in a second or two</li>
   <li>Parallel build systems</li>
-  <li>Comprehensive testing that actually runs fast</li>
-  <li>Memory-optimized operations</li>
+  <li>A one-minute smoke test, and tests chosen by what you changed</li>
+  <li>All of it at home in 8 GB of memory</li>
 </ul>
 
-<h3 id="for-teams">For Teams</h3>
+<h3 id="-for-teams">👥 For Teams</h3>
 
 <ul>
-  <li>Consistent development environment</li>
-  <li>Pre-commit validation prevents CI/CD failures</li>
-  <li>Automated deployment with verification</li>
-  <li>Performance benchmarking for optimization</li>
+  <li>Consistent development environment, with the Node.js and Ruby versions pinned in the repository</li>
+  <li>Git hooks stop a broken commit or push before it leaves the machine</li>
+  <li>Scripted deployment, with a review step before anything goes public</li>
+  <li>Measured times to compare against when something slows down</li>
 </ul>
 
-<h2 id="getting-started-with-your-own-workspace">Getting Started with Your Own Workspace</h2>
+<h2 id="️-getting-started-with-your-own-workspace">🛠️ Getting Started with Your Own Workspace</h2>
 
-<h3 id="system-requirements-wsl2-ubuntu-2404">System Requirements (WSL2 Ubuntu 24.04)</h3>
+<h3 id="-system-requirements-debian-13-or-ubuntu-2204-and-later">🐧 System Requirements (Debian 13 or Ubuntu 22.04 and Later)</h3>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
-<span class="c"># Performance-optimized system preparation</span>
+<p>These steps work on Linux itself, and under WSL2 on Windows.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># System preparation</span>
 <span class="nb">sudo </span>apt update <span class="o">&amp;&amp;</span> <span class="nb">sudo </span>apt upgrade <span class="nt">-y</span>
 
-<span class="c"># Install build tools with performance optimization</span>
-<span class="nb">sudo </span>apt <span class="nb">install</span> <span class="nt">-y</span> curl wget gnupg software-properties-common <span class="se">\</span>
-  build-essential zlib1g-dev libssl-dev libreadline-dev
+<span class="c"># Build tools, and the libraries Ruby is compiled against</span>
+<span class="nb">sudo </span>apt <span class="nb">install</span> <span class="nt">-y</span> curl wget gnupg build-essential <span class="se">\</span>
+  zlib1g-dev libssl-dev libyaml-dev libffi-dev
 
-<span class="c"># Critical for Jekyll performance</span>
-<span class="nb">echo </span>fs.inotify.max_user_watches<span class="o">=</span>524288 | <span class="nb">sudo tee</span> <span class="nt">-a</span> /etc/sysctl.conf
-<span class="nb">echo </span>fs.inotify.max_user_instances<span class="o">=</span>256 | <span class="nb">sudo tee</span> <span class="nt">-a</span> /etc/sysctl.conf
-<span class="nb">sudo </span>sysctl <span class="nt">-p</span>
+<span class="c"># Critical for Jekyll performance: file watcher limits, in a file that is read at every boot</span>
+<span class="nb">printf</span> <span class="s1">'%s\n'</span> <span class="s1">'fs.inotify.max_user_watches = 524288'</span> <span class="s1">'fs.inotify.max_user_instances = 256'</span> |
+  <span class="nb">sudo tee</span> /etc/sysctl.d/60-inotify-watches.conf
+
+<span class="c"># Load that file now, without a reboot</span>
+<span class="nb">sudo </span>sysctl <span class="nt">-p</span> /etc/sysctl.d/60-inotify-watches.conf
 </code></pre></div></div>
 
-<h3 id="nodejs-with-performance-tuning">Node.js with Performance Tuning</h3>
+<p>The 2025 version of this post added those two settings to <code class="language-plaintext highlighter-rouge">/etc/sysctl.conf</code>. Debian 13 no longer has that file and does not load it when the machine starts, so the change was gone after a reboot. A file in <code class="language-plaintext highlighter-rouge">/etc/sysctl.d/</code> is read at every start on Ubuntu and on Debian alike.</p>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
-<span class="c"># Install nvm and Node.js LTS</span>
-curl <span class="nt">-o-</span> https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+<h3 id="-nodejs-with-nvm">📦 Node.js with nvm</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Install nvm, then Node.js 26</span>
+curl <span class="nt">-o-</span> https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
 <span class="nb">source</span> ~/.bashrc
-nvm <span class="nb">install </span>22 <span class="o">&amp;&amp;</span> nvm use 22 <span class="o">&amp;&amp;</span> nvm <span class="nb">alias </span>default 22
+nvm <span class="nb">install </span>26 <span class="o">&amp;&amp;</span> nvm use 26 <span class="o">&amp;&amp;</span> nvm <span class="nb">alias </span>default 26
 
-<span class="c"># Configure npm for performance</span>
-npm config <span class="nb">set </span>fund <span class="nb">false
-</span>npm config <span class="nb">set </span>audit-level moderate
-npm config <span class="nb">set </span>maxsockets 50
+<span class="c"># npm 12: a new Node.js 26 can arrive with npm 11</span>
+npm <span class="nb">install</span> <span class="nt">-g</span> npm@12
 </code></pre></div></div>
 
-<h3 id="ruby-with-yjit-optimization">Ruby with YJIT Optimization</h3>
+<p>Inside a project that has an <code class="language-plaintext highlighter-rouge">.nvmrc</code> file, a plain <code class="language-plaintext highlighter-rouge">nvm install</code> reads the version from it.</p>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
-<span class="c"># Install rbenv with performance configuration</span>
+<h3 id="-ruby-with-yjit">💎 Ruby with YJIT</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Rust first: without it Ruby is built without YJIT, and nothing tells you</span>
+curl <span class="nt">--proto</span> <span class="s1">'=https'</span> <span class="nt">--tlsv1</span>.2 <span class="nt">-sSf</span> https://sh.rustup.rs | sh
+
+<span class="c"># Install rbenv</span>
 curl <span class="nt">-fsSL</span> https://github.com/rbenv/rbenv-installer/raw/HEAD/bin/rbenv-installer | bash
 
-<span class="c"># Enable YJIT for 15-25% performance improvement</span>
-<span class="nb">echo</span> <span class="s1">'export RUBY_CONFIGURE_OPTS="--enable-yjit"'</span> <span class="o">&gt;&gt;</span> ~/.bashrc
-<span class="nv">RUBY_CONFIGURE_OPTS</span><span class="o">=</span><span class="s2">"--enable-yjit"</span> rbenv <span class="nb">install </span>3.3.8
-rbenv global 3.3.8
+<span class="c"># Build Ruby with YJIT, then confirm it is there</span>
+<span class="nv">RUBY_CONFIGURE_OPTS</span><span class="o">=</span><span class="s2">"--enable-yjit"</span> rbenv <span class="nb">install </span>4.0.10
+rbenv global 4.0.10
+ruby <span class="nt">--yjit</span> <span class="nt">--version</span>         <span class="c"># "+YJIT" in the output means YJIT is built in</span>
 </code></pre></div></div>
 
-<h2 id="the-results-measurable-developer-productivity">The Results: Measurable Developer Productivity</h2>
+<p>YJIT is worth having, and worth measuring. On a site this size the ordinary production build measured faster (6.8 seconds against 7.6 with YJIT on), so one script, <code class="language-plaintext highlighter-rouge">npm run build:jekyll-turbo</code>, turns YJIT on and the everyday scripts leave it off.</p>
+
+<h2 id="-the-results-what-a-year-of-measuring-taught-us">📈 The Results: What a Year of Measuring Taught Us</h2>
+
+<p>The 2025 version of this post closed with four percentages. None of them was a measurement, so they are gone. Here is what we can stand behind:</p>
 
 <ul>
   <li>
-<strong>15-20% faster</strong> Node.js operations with v22.8+</li>
+<strong>About 8 seconds</strong> from one command to a running development site, and about 8 more for a full production build</li>
   <li>
-<strong>15-25% performance boost</strong> for Jekyll builds with YJIT</li>
+<strong>356 unit tests and 61 accessibility tests</strong>, plus a sweep that checks all 130 pages of the site</li>
   <li>
-<strong>50% faster test execution</strong> with enhanced browser management</li>
+<strong>One browser at a time</strong>: Playwright runs a single worker, which holds memory down on a small machine</li>
   <li>
-<strong>40% faster IDE response</strong> with optimized VS Code extensions</li>
+<strong>Measure before you believe</strong>: YJIT sounded faster than it measured on this site, and we only know because we timed both</li>
 </ul>
 
-<h2 id="next-steps-making-it-your-own">Next Steps: Making It Your Own</h2>
+<p>And here is how the stack moved in that year:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Tool</th>
+      <th>October 2025</th>
+      <th>December 2026</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Node.js</td>
+      <td>22</td>
+      <td>26</td>
+    </tr>
+    <tr>
+      <td>Ruby</td>
+      <td>3.3.8</td>
+      <td>4.0.10</td>
+    </tr>
+    <tr>
+      <td>TypeScript</td>
+      <td>5.5</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>ESLint</td>
+      <td>9</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <td>Jest</td>
+      <td>29</td>
+      <td>30</td>
+    </tr>
+    <tr>
+      <td>Playwright</td>
+      <td>1.47</td>
+      <td>1.65</td>
+    </tr>
+    <tr>
+      <td>Accessibility target</td>
+      <td>WCAG 2.1 AA</td>
+      <td>WCAG 2.2 AA</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="-next-steps-making-it-your-own">🎯 Next Steps: Making It Your Own</h2>
 
 <ol>
   <li>
@@ -1238,24 +1346,24 @@ rbenv global 3.3.8
   <li>
 <strong>Customize Gradually</strong>: Adapt the npm scripts for your specific needs</li>
   <li>
-<strong>Monitor Performance</strong>: Use the built-in benchmarking tools</li>
+<strong>Measure, Then Tune</strong>: Time a build before and after a change, and keep the change only if it is faster</li>
   <li>
-<strong>Scale Confidently</strong>: The architecture handles complexity gracefully</li>
+<strong>Add Gates as You Grow</strong>: Start with a commit hook, then add the tests that would have caught your last mistake</li>
 </ol>
 
-<h2 id="conclusion-development-workspace-as-competitive-advantage">Conclusion: Development Workspace as Competitive Advantage</h2>
+<h2 id="-conclusion-development-workspace-as-competitive-advantage">💡 Conclusion: Development Workspace as Competitive Advantage</h2>
 
-<p>In 2025, your development environment isn’t just tooling—it’s a competitive advantage. When you can go from idea to tested, accessible, production-ready deployment in minutes instead of hours, you’re not just more productive. You’re fundamentally changing how fast your team can innovate.</p>
+<p>In 2026, your development environment isn’t just tooling. It’s a competitive advantage. When you can go from idea to tested, accessible, production-ready deployment in minutes instead of hours, you’re not just more productive. You’re changing how fast you can try something new.</p>
 
-<p>The MIJUG workspace represents thousands of hours of optimization, testing, and real-world usage. Every script, every configuration, every performance tweak serves a purpose: <strong>making developers more productive while maintaining the highest quality standards</strong>.</p>
-
-<hr>
-
-<p><em>Ready to transform your development workflow? <a href="/contact/">Contact our team</a> for consultation on implementing modern development workspaces, or check out our <a href="/docs/getting-started/">Getting Started guide</a> to dive deeper into the technical details.</em></p>
+<p>The MIJUG workspace represents more than a year of optimization, testing, and real-world use. Every script, every configuration, every performance tweak serves a purpose: <strong>making developers more productive while maintaining the highest quality standards</strong>.</p>
 
 <hr>
 
-<p><em>This post was created using FrontMatter CMS for efficient content management and tested with our comprehensive accessibility and performance validation suite.</em></p>
+<p><em>Ready to transform your development workflow? <a href="/contact/">Contact us</a> for consultation on implementing modern development workspaces, or check out our <a href="/docs/getting-started/">Getting Started guide</a> to dive deeper into the technical details.</em></p>
+
+<hr>
+
+<p><em>This post was created using FrontMatter CMS for efficient content management and checked with our accessibility test suite.</em></p>
 </div>
 <div class="post-categories">
     <strong>Categories:</strong> <a href="/category/development/" class="category-link">development</a>,<a href="/category/tutorial/" class="category-link">tutorial</a>,<a href="/category/workspace/" class="category-link">workspace</a>
@@ -1356,7 +1464,7 @@ rbenv global 3.3.8
         </div>
         <div class="footer-col footer-col-3">
           <p>
-            © 2026
+            © 2027
             <a rel="external nofollow" href="https://share.google/8Ir6br641K4uU74l2">Kranson Enterprises</a><br>
                 subscribe
             <a href="/feed.xml">via RSS<svg class="svg-icon">
@@ -1437,8 +1545,8 @@ rbenv global 3.3.8
 
 
   <!-- Accessibility enhancement for Rouge code blocks: preserve code semantics with accessible labels -->
-  <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
-    // Code block accessibility - ES2020 optimized
+  <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
+    // Code block accessibility
     (() => {
       'use strict';
 
@@ -1472,8 +1580,8 @@ rbenv global 3.3.8
     })();
   </script>
 
-  <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
-    // Navigation toggle functionality - ES2020 optimized
+  <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
+    // Navigation toggle functionality
     (() => {
       'use strict';
 
@@ -1687,7 +1795,7 @@ rbenv global 3.3.8
   </script>
 
   <!-- Lazy-load dynamic navigation items (optimization #7) -->
-  <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
+  <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
     // @ts-nocheck -- Liquid template tags are not valid JS; suppress false-positive parse errors
     (() => {
       'use strict';

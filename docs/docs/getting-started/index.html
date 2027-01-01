@@ -16,7 +16,7 @@
   -->
   <meta http-equiv="Content-Security-Policy" content="
       default-src 'self';
-      script-src 'self' 'unsafe-eval' 'unsafe-inline' 'nonce-ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44' 'strict-dynamic' https: http:;
+      script-src 'self' 'unsafe-eval' 'unsafe-inline' 'nonce-158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563' 'strict-dynamic' https: http:;
       style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net ;
       style-src-elem 'self' 'unsafe-inline' ;
       img-src 'self' data: https:;
@@ -544,9 +544,9 @@ img {
   will-change: transform;
 }
 </style>
-<link rel="preload" href="/assets/main.css?v=6a7156203e27397e23945319d5a24d9b4aadacabd3eee4dabffee44215f6e653" as="style" id="main-css-preload">
-<noscript><link rel="stylesheet" href="/assets/main.css?v=6a7156203e27397e23945319d5a24d9b4aadacabd3eee4dabffee44215f6e653"></noscript>
-<script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
+<link rel="preload" href="/assets/main.css?v=3a761380e1bc8eb2e5c49913829e3d7ec11a776654a969a6986a541e1e76aae8" as="style" id="main-css-preload">
+<noscript><link rel="stylesheet" href="/assets/main.css?v=3a761380e1bc8eb2e5c49913829e3d7ec11a776654a969a6986a541e1e76aae8"></noscript>
+<script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
   // Convert preload to stylesheet after load (CSP compliant)
   var preload = document.getElementById('main-css-preload');
   if (preload) {
@@ -561,7 +561,7 @@ img {
   
   <title>Getting Started: TypeScript + Jekyll Setup Guide | MIJUG.net</title>
   
-  <meta name="version" content="Sep 28, 2025" />
+  <meta name="version" content="Dec 30, 2026" />
   
 
   
@@ -573,16 +573,16 @@ img {
   
 
   <meta name="google-site-verification" content="googlece83719b3f856e56" />
-  <meta name="cache-version" content="20261125" />
+  <meta name="cache-version" content="20261230" />
 
   <noscript>
     <div class="legacy-browser-notice" role="alert">
-      <strong>No Script Support Available</strong>
-      <span class="notice-detail">Your browser does not support modern features required.</span>
+      <strong>This site needs JavaScript.</strong>
+      <span class="notice-detail">It is turned off in your browser, or your browser is too old to run it. Please turn it on, or use a current Chrome, Edge, Firefox or Safari.</span>
     </div>
   </noscript>
-  <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
-    // Enhanced module support detection - ES2020 optimized
+  <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
+    // Enhanced module support detection
     (() => {
       'use strict';
 
@@ -599,62 +599,92 @@ img {
         const notice = document.createElement('div');
         notice.className = 'legacy-browser-notice';
         notice.role = 'alert';
-        notice.innerHTML = '<strong>No Module Support Available</strong><span class="notice-detail">Your browser does not support modern features required.</span>';
+        notice.innerHTML = '<strong>This site needs a newer browser.</strong> <span class="notice-detail">Yours is too old to show these pages. Please update it, or use a current Chrome, Edge, Firefox or Safari.</span>';
         document.body?.prepend(notice);
         return;
       }
     })();
   </script>
-  <!-- Attempt to load and run ES13 feature detection (syntax-only check) -->
+  <!-- The ES2022 gate: load the site bundle and run its feature test -->
   
   
   
   
-  <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44" type="module">
+  
+  
+  <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563" type="module">
     (async () => {
 
-      var supportsEcmascript13 = false;
+      // Three outcomes, and only one of them blocks the page:
+      //   supported    the bundle loaded and its feature test passed
+      //   unsupported  the browser cannot parse the bundle (a SyntaxError), or the feature test failed: it is
+      //                below ES2022, and such browsers are blocked (.claude/rules/typescript-es2022.md)
+      //   unknown      the bundle did not arrive (a network fault, a blocker, a request the browser upgraded or
+      //                refused), or arrived without its feature test. That says nothing about the browser, so the
+      //                page stays as it is.
+      // The feature test is the bundle's export `testES13Features`, taken from the imported module and nowhere
+      // else: `npm run check:es13` fails a build whose bundle does not export it.
+      // The test is awaited: it is async, and its result is the verdict (workspace review 2026-12, F20).
+      // The verdict is written to the html element's data-es2022 attribute, where CSS and the browser tests
+      // (tests/e2e/browser-compatibility.spec.ts) can read it.
+      let verdict = 'unknown';
       const html = document.documentElement;
-      const candidatePaths = ['/assets/js/mijug-es13.min.js', '/assets/js/mijug-es13-bundle.js'];
-      for (const path of candidatePaths) {
-        try {
-          const mod = await import(path);
-          if (mod && typeof mod.testES13Features === 'function') {
-            try {
-              mod.testES13Features();
-              supportsEcmascript13 = true;
-              break;
-            } catch (e) { console.error('ES13 test failed:', e); }
-          } else if (typeof window.testES13Features === 'function') {
-            try {
-              window.testES13Features();
-              supportsEcmascript13 = true;
-              break;
-            } catch (e) { console.error('ES13 test failed:', e); }
-          } else {
-            console.debug('ES13 test module loaded but `testES13Features` not found.');
+      const path = '/assets/js/mijug-es13.min.js?v=158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563';
+      try {
+        const mod = await import(path);
+        const test = mod.testES13Features;
+        if (typeof test === 'function') {
+          try {
+            await test();
+            verdict = 'supported';
+          } catch (e) {
+            console.error('ES13 test failed:', e);
+            verdict = 'unsupported';
           }
-        } catch (err) {
-          console.debug('ES13 test module not present or failed to import:', path, err);
+        } else {
+          console.debug('Site bundle loaded but it does not export `testES13Features`:', path);
+        }
+      } catch (err) {
+        if (err instanceof SyntaxError) {
+          verdict = 'unsupported';
+        } else {
+          console.debug('Site bundle did not load:', path, err);
         }
       }
-      if (!supportsEcmascript13) {
+      html.setAttribute('data-es2022', verdict);
+      if (verdict === 'unsupported') {
         html.classList.add('no-ES2022');
-        // Show legacy browser notice for commerce functionality
-        document.write('<div class="legacy-browser-notice" role="alert"><strong>No ES2022 Support Available</strong><span class="notice-detail">Your browser does not support modern features required.</span></div>');
-        return; // Exit early for legacy browsers
+        // Block the page: the notice takes the place of the page's content. It is done in the DOM and not with
+        // document.write(): from an async script a write is honoured or ignored depending on the browser and the
+        // moment (measured 2026-12 with one verdict: Chromium replaced the page, Firefox did in one case of two,
+        // WebKit on one page of two). Only old, plain DOM calls here: this is the code an old browser runs.
+        const block = () => {
+          const notice = document.createElement('div');
+          notice.className = 'legacy-browser-notice';
+          notice.setAttribute('role', 'alert');
+          notice.innerHTML = '<strong>This site needs a newer browser.</strong> <span class="notice-detail">Yours is too old to show these pages. Please update it, or use a current Chrome, Edge, Firefox or Safari.</span>';
+          document.body.innerHTML = '';
+          document.body.appendChild(notice);
+        };
+        if (document.body) {
+          block();
+        } else {
+          document.addEventListener('DOMContentLoaded', block);
+        }
       }
+      // supported, or unknown: the page stays as it is
     })();
   </script>
-  <!-- WCAG 2.1 AA Accessibility Enhancements for scrollable regions -->
-  <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44" type="module" src="/assets/js/mijug-es13.min.js?v=ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44" defer crossorigin="anonymous"></script>
+
+  <!-- WCAG 2.2 AA Accessibility Enhancements for scrollable regions -->
+  <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563" type="module" src="/assets/js/mijug-es13.min.js?v=158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563" defer crossorigin="anonymous"></script>
 
   <link rel="alternate" type="application/rss+xml" title="My Info Just Under Glass"
     href="/feed.xml" />
   
   
-  <link rel="icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261125" />
-  <link rel="apple-touch-icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261125" />
+  <link rel="icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261230" />
+  <link rel="apple-touch-icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261230" />
   
   <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
   
@@ -709,13 +739,13 @@ img {
     </script>
     
 
-    <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
+    <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
   window.MIJUG = window.MIJUG || {};
-  window.MIJUG.cacheVersion = "20261125";
+  window.MIJUG.cacheVersion = "20261230";
 </script>
 
     
-    <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
+    <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
       window.MIJUG_DISABLE_PRINT = true;
       // Disable context menu without inline event handler (CSP compliant)
       document.addEventListener('DOMContentLoaded', function () {
@@ -727,7 +757,7 @@ img {
     </script>
     
 
-    <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44" src="/assets/js/mijug-consent.min.js?v=ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44"
+    <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563" src="/assets/js/mijug-consent.min.js?v=158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563"
   data-policy-version="1"
   data-max-age-days="180" data-ga-id="G-W1M1N0DCD4" data-clarity-id="xf9fa0avlg" data-adsense-client="ca-pub-3383458876439157"></script>
 
@@ -745,14 +775,14 @@ img {
     <div class="wrapper">
       <a class="site-title" rel="home" href="/">
         
-        <img src="/assets/kranson_enterprises_logo_180x180.png?v=20261125" alt="My Info Just Under Glass" width="50" height="50">
+        <img src="/assets/kranson_enterprises_logo_180x180.png?v=20261230" alt="My Info Just Under Glass" width="50" height="50">
          My Info Just Under Glass
       </a>
 
       <!-- Mobile navigation toggle button -->
       <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation menu">
         
-        <img src="/assets/logo-mijug-48x48.png?v=20261125" alt="logo" width="24" height="24" aria-hidden="true">
+        <img src="/assets/logo-mijug-48x48.png?v=20261230" alt="logo" width="24" height="24" aria-hidden="true">
          Menu
       </button>
 
@@ -945,10 +975,10 @@ img {
   </header>
 
   <div class="post-content">
-<p>Welcome to the comprehensive setup guide for the MIJUG .NET workspace - a powerful development environment that combines TypeScript application development with Jekyll documentation, all optimized for WSL integration.</p>
+<p>This guide takes a fresh machine to a running MIJUG.net workspace: the TypeScript tooling and the Jekyll site behind this website. The workspace runs natively on Debian or Ubuntu Linux (x86-64 or ARM64), and on Windows through WSL2.</p>
 
 <blockquote>
-  <p><strong>📋 Prerequisites</strong>: This guide assumes you have the main repository access. For public users, the core concepts and architecture are documented here, but specific installation commands are available in the private repository.</p>
+  <p><strong>📋 Prerequisites</strong>: The workspace repository is private. If you have access, every command below works as written. If you are reading out of interest, the architecture and workflow sections show how this site is built, and the same pattern suits a Jekyll and TypeScript project of your own.</p>
 </blockquote>
 
 <h2 id="table-of-contents">Table of Contents</h2>
@@ -958,38 +988,39 @@ img {
 <ul id="markdown-toc">
   <li><a href="#table-of-contents" id="markdown-toc-table-of-contents">Table of Contents</a></li>
   <li>
-<a href="#quick-setup-overview" id="markdown-toc-quick-setup-overview">Quick Setup Overview</a>    <ul>
-      <li><a href="#essential-commands" id="markdown-toc-essential-commands">Essential Commands</a></li>
-      <li><a href="#technology-stack" id="markdown-toc-technology-stack">Technology Stack</a></li>
+<a href="#-quick-setup-overview" id="markdown-toc--quick-setup-overview">⚡ Quick Setup Overview</a>    <ul>
+      <li><a href="#-essential-commands" id="markdown-toc--essential-commands">💻 Essential Commands</a></li>
+      <li><a href="#-technology-stack" id="markdown-toc--technology-stack">🧰 Technology Stack</a></li>
     </ul>
   </li>
   <li>
-<a href="#core-architecture" id="markdown-toc-core-architecture">Core Architecture</a>    <ul>
-      <li><a href="#workspace-structure" id="markdown-toc-workspace-structure">Workspace Structure</a></li>
-      <li><a href="#development-philosophy" id="markdown-toc-development-philosophy">Development Philosophy</a></li>
+<a href="#-core-architecture" id="markdown-toc--core-architecture">🧱 Core Architecture</a>    <ul>
+      <li><a href="#-workspace-structure" id="markdown-toc--workspace-structure">📁 Workspace Structure</a></li>
+      <li><a href="#-development-philosophy" id="markdown-toc--development-philosophy">💡 Development Philosophy</a></li>
     </ul>
   </li>
   <li>
-<a href="#development-workflows" id="markdown-toc-development-workflows">Development Workflows</a>    <ul>
+<a href="#-development-workflows" id="markdown-toc--development-workflows">🔄 Development Workflows</a>    <ul>
       <li><a href="#-quick-start-development" id="markdown-toc--quick-start-development">🚀 Quick Start Development</a></li>
       <li><a href="#-testing-workflows" id="markdown-toc--testing-workflows">🧪 Testing Workflows</a></li>
       <li><a href="#%EF%B8%8F-build--deployment" id="markdown-toc-️-build--deployment">🏗️ Build &amp; Deployment</a></li>
     </ul>
   </li>
   <li>
-<a href="#key-features--capabilities" id="markdown-toc-key-features--capabilities">Key Features &amp; Capabilities</a>    <ul>
-      <li><a href="#typescript-development" id="markdown-toc-typescript-development">TypeScript Development</a></li>
-      <li><a href="#jekyll-documentation" id="markdown-toc-jekyll-documentation">Jekyll Documentation</a></li>
-      <li><a href="#testing-excellence" id="markdown-toc-testing-excellence">Testing Excellence</a></li>
-      <li><a href="#quality-assurance" id="markdown-toc-quality-assurance">Quality Assurance</a></li>
+<a href="#-key-features--capabilities" id="markdown-toc--key-features--capabilities">✨ Key Features &amp; Capabilities</a>    <ul>
+      <li><a href="#-typescript-development" id="markdown-toc--typescript-development">🔧 TypeScript Development</a></li>
+      <li><a href="#-jekyll-site" id="markdown-toc--jekyll-site">📖 Jekyll Site</a></li>
+      <li><a href="#-testing" id="markdown-toc--testing">🔬 Testing</a></li>
+      <li><a href="#-quality-assurance" id="markdown-toc--quality-assurance">✅ Quality Assurance</a></li>
     </ul>
   </li>
   <li>
-<a href="#development-environment-setup" id="markdown-toc-development-environment-setup">Development Environment Setup</a>    <ul>
-      <li><a href="#nodejs--typescript" id="markdown-toc-nodejs--typescript">Node.js &amp; TypeScript</a></li>
-      <li><a href="#ruby--jekyll" id="markdown-toc-ruby--jekyll">Ruby &amp; Jekyll</a></li>
+<a href="#development-environment-setup" id="markdown-toc-development-environment-setup">🛠️ Development Environment Setup</a>    <ul>
+      <li><a href="#-nodejs--typescript" id="markdown-toc--nodejs--typescript">📦 Node.js &amp; TypeScript</a></li>
+      <li><a href="#-ruby--jekyll" id="markdown-toc--ruby--jekyll">💎 Ruby &amp; Jekyll</a></li>
+      <li><a href="#-browsers-for-testing" id="markdown-toc--browsers-for-testing">🌐 Browsers for Testing</a></li>
       <li>
-<a href="#code-examples" id="markdown-toc-code-examples">Code Examples</a>        <ul>
+<a href="#-code-examples" id="markdown-toc--code-examples">📝 Code Examples</a>        <ul>
           <li><a href="#typescript-function-with-types" id="markdown-toc-typescript-function-with-types">TypeScript Function with Types</a></li>
           <li><a href="#jekyll-front-matter-configuration" id="markdown-toc-jekyll-front-matter-configuration">Jekyll Front Matter Configuration</a></li>
           <li><a href="#packagejson-script-examples" id="markdown-toc-packagejson-script-examples">Package.json Script Examples</a></li>
@@ -998,238 +1029,267 @@ img {
     </ul>
   </li>
   <li>
-<a href="#troubleshooting" id="markdown-toc-troubleshooting">Troubleshooting</a>    <ul>
+<a href="#-troubleshooting" id="markdown-toc--troubleshooting">🔍 Troubleshooting</a>    <ul>
       <li>
-<a href="#common-setup-issues" id="markdown-toc-common-setup-issues">Common Setup Issues</a>        <ul>
+<a href="#-common-setup-issues" id="markdown-toc--common-setup-issues">🚧 Common Setup Issues</a>        <ul>
           <li><a href="#nodejs-version-problems" id="markdown-toc-nodejs-version-problems">Node.js Version Problems</a></li>
           <li><a href="#rubyjekyll-issues" id="markdown-toc-rubyjekyll-issues">Ruby/Jekyll Issues</a></li>
           <li><a href="#permission-errors" id="markdown-toc-permission-errors">Permission Errors</a></li>
           <li><a href="#port-conflicts" id="markdown-toc-port-conflicts">Port Conflicts</a></li>
           <li><a href="#build-cache-corruption" id="markdown-toc-build-cache-corruption">Build Cache Corruption</a></li>
-          <li><a href="#wsl-file-system-issues" id="markdown-toc-wsl-file-system-issues">WSL File System Issues</a></li>
+          <li><a href="#front-matter-errors-at-deploy-time" id="markdown-toc-front-matter-errors-at-deploy-time">Front Matter Errors at Deploy Time</a></li>
+          <li><a href="#end-to-end-tests-fail-after-an-update" id="markdown-toc-end-to-end-tests-fail-after-an-update">End-to-End Tests Fail After an Update</a></li>
+          <li><a href="#file-watching-and-wsl" id="markdown-toc-file-watching-and-wsl">File Watching and WSL</a></li>
         </ul>
       </li>
       <li>
-<a href="#performance-optimization" id="markdown-toc-performance-optimization">Performance Optimization</a>        <ul>
+<a href="#-performance-optimization" id="markdown-toc--performance-optimization">📈 Performance Optimization</a>        <ul>
           <li><a href="#memory-issues" id="markdown-toc-memory-issues">Memory Issues</a></li>
           <li><a href="#build-speed" id="markdown-toc-build-speed">Build Speed</a></li>
         </ul>
       </li>
     </ul>
   </li>
-  <li><a href="#next-steps" id="markdown-toc-next-steps">Next Steps</a></li>
-  <li><a href="#performance-targets" id="markdown-toc-performance-targets">Performance Targets</a></li>
-  <li><a href="#getting-help" id="markdown-toc-getting-help">Getting Help</a></li>
+  <li><a href="#-next-steps" id="markdown-toc--next-steps">🎯 Next Steps</a></li>
+  <li><a href="#typical-timings" id="markdown-toc-typical-timings">⏱️ Typical Timings</a></li>
+  <li><a href="#-getting-help" id="markdown-toc--getting-help">💬 Getting Help</a></li>
 </ul>
 
 <!-- prettier-ignore-end -->
 
-<h2 id="quick-setup-overview">Quick Setup Overview</h2>
+<h2 id="-quick-setup-overview">⚡ Quick Setup Overview</h2>
 
-<h3 id="essential-commands">Essential Commands</h3>
+<h3 id="-essential-commands">💻 Essential Commands</h3>
+
+<p>Run these from the repository root, once Node.js and Ruby are installed (see <a href="#development-environment-setup">Development Environment Setup</a>).</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 1. Install dependencies</span>
-npm <span class="nb">install
-cd </span>jekyll-site <span class="o">&amp;&amp;</span> bundle <span class="nb">install</span> <span class="o">&amp;&amp;</span> <span class="nb">cd</span> ..
+npm ci                      <span class="c"># Node packages, exactly as locked; also installs the git hooks</span>
+npm run jekyll:setup        <span class="c"># Ruby gems for jekyll-site/, into ~/gems</span>
+npm run playwright:ensure   <span class="c"># Browsers for the end-to-end tests</span>
 
-<span class="c"># 2. Start development (process-safe)</span>
-npm run dev:safe            <span class="c"># Checks for conflicts first</span>
-npm run quick:start         <span class="c"># Fast startup with process checking</span>
+<span class="c"># 2. Verify the setup</span>
+npm run health-check        <span class="c"># Node.js, config files, TypeScript, lint, formatting, audit</span>
 
-<span class="c"># 3. Build for production (process-safe)</span>
-npm run quick:build         <span class="c"># Build with process checking</span>
-npm run build:parallel:safe <span class="c"># Parallel build with safety checks</span>
+<span class="c"># 3. Start development</span>
+npm run quick:start         <span class="c"># Port check, then Jekyll with drafts and live reload</span>
 
-<span class="c"># 2. Start development environment</span>
-npm run dev:optimized          <span class="c"># Parallel TypeScript + Jekyll development</span>
-
-<span class="c"># 3. Verify setup</span>
-npm run health-check          <span class="c"># Comprehensive environment validation</span>
+<span class="c"># 4. Before you push</span>
+npm run precheckin          <span class="c"># Format → lint → clean → build → test → validate</span>
 </code></pre></div></div>
 
-<h3 id="technology-stack">Technology Stack</h3>
+<p>The site is then at <code class="language-plaintext highlighter-rouge">http://localhost:4000</code>, and the page in your browser reloads when you save a file.</p>
+
+<h3 id="-technology-stack">🧰 Technology Stack</h3>
 
 <ul>
   <li>
-<strong>TypeScript 5.5+</strong> with ES2022 target and strict compilation</li>
+<strong>TypeScript 6</strong> in strict mode, with an ES2022 target and ES modules</li>
   <li>
-<strong>Jekyll 4.4.1</strong> with Ruby 3.3.8+YJIT for enhanced performance</li>
+<strong>Jekyll 4.4.1</strong> on <strong>Ruby 4.0.10</strong> with YJIT</li>
   <li>
-<strong>Node.js 22.8+ LTS</strong> with nvm management</li>
+<strong>Node.js 26</strong> with <strong>npm 12</strong>, managed with nvm. Every install checks both and stops when either is outside that range</li>
   <li>
-<strong>WSL2 + Ubuntu 24.04 LTS</strong> for cross-platform development</li>
+<strong>ESLint 10</strong> (flat config, zero warnings), <strong>Prettier</strong>, <strong>Jest 30</strong>, and <strong>Playwright</strong> with axe-core</li>
+  <li>
+<strong>Debian 13 or Ubuntu 22.04 and later</strong>, natively or under WSL2 on Windows</li>
 </ul>
 
-<h2 id="core-architecture">Core Architecture</h2>
+<h2 id="-core-architecture">🧱 Core Architecture</h2>
 
-<h3 id="workspace-structure">Workspace Structure</h3>
+<h3 id="-workspace-structure">📁 Workspace Structure</h3>
 
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>mijug-dot-net-project/          # Development workspace
-├── src/                        # TypeScript source code
-├── jekyll-site/                       # Jekyll documentation site
-├── tests/                      # Jest unit tests
-├── e2e/                        # Playwright E2E tests
-├── scripts/                    # Build and deployment automation
-└── package.json               # 70+ npm commands for all workflows
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>mijug-dot-net-project/     # Private development workspace
+├── src/                   # TypeScript source, browser scripts included
+├── jekyll-site/           # Jekyll site source: posts, docs, layouts, assets
+├── tests/                 # Jest unit tests
+│   └── e2e/               # Playwright end-to-end and accessibility tests
+├── scripts/               # Build, validation and deployment automation
+└── package.json           # About 230 npm scripts; this guide covers the ones you need
 
-mijug-dot-net/                  # Auto-generated public repository
-└── jekyll-site/                       # Deployed Jekyll site
+mijug-dot-net/             # Public repository, served by GitHub Pages
+└── docs/                  # The built site, written only by the deploy script
 </code></pre></div></div>
 
-<h3 id="development-philosophy">Development Philosophy</h3>
+<h3 id="-development-philosophy">💡 Development Philosophy</h3>
 
 <ul>
   <li>
-<strong>Dual Repository Workflow</strong>: Private development → Public deployment</li>
+<strong>Dual Repository Workflow</strong>: Work happens in the private workspace. The public repository holds only the built site and is never edited by hand.</li>
   <li>
-<strong>Performance First</strong>: &lt; 12s builds, &lt; 90s test suite, memory-optimized</li>
+<strong>Local, Deliberate Publishing</strong>: <code class="language-plaintext highlighter-rouge">npm run deploy:production</code> builds the site and syncs it into the public repository on your own machine. The commit and push there are a manual step. No CI pipeline deploys.</li>
   <li>
-<strong>Quality Gates</strong>: ESLint, Prettier, accessibility, cross-browser testing</li>
+<strong>Quality Gates</strong>: Git hooks check the staged files on every commit and run the full gate (lint, tests and a production build) on every push.</li>
   <li>
-<strong>Developer Experience</strong>: Hot reload, parallel builds, intelligent caching</li>
+<strong>Developer Experience</strong>: Live reload, incremental Jekyll builds, and a port check before any server starts.</li>
 </ul>
 
-<h2 id="development-workflows">Development Workflows</h2>
+<h2 id="-development-workflows">🔄 Development Workflows</h2>
 
 <h3 id="-quick-start-development">🚀 Quick Start Development</h3>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Ultra-fast startup (&lt; 15 seconds)</span>
-npm run quick:start             <span class="c"># TypeScript + Jekyll with drafts + monitoring</span>
-npm run dev:fast               <span class="c"># Skip initial build for rapid iteration</span>
-
-<span class="c"># Comprehensive development</span>
-npm run dev:optimized          <span class="c"># Memory-efficient parallel development</span>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npm run quick:start     <span class="c"># Port check, then Jekyll with drafts and live reload</span>
+npm run dev:safe        <span class="c"># Port check, TypeScript dev build, then Jekyll without drafts</span>
+npm run dev:fast        <span class="c"># TypeScript in watch mode; Jekyll skips its first build</span>
+npm run dev:restart     <span class="c"># Stop the dev servers, then start again</span>
 </code></pre></div></div>
+
+<p>Use <code class="language-plaintext highlighter-rouge">quick:start</code> when you are writing content: it is the one that shows drafts. <code class="language-plaintext highlighter-rouge">dev:fast</code> serves the site as it was last built, so run a build first on a fresh checkout.</p>
 
 <h3 id="-testing-workflows">🧪 Testing Workflows</h3>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Quick validation (&lt; 15 seconds)</span>
-npm run <span class="nb">test</span>:smoke             <span class="c"># Unit + Chromium E2E</span>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># While you work</span>
+npm run <span class="nb">test</span>:smoke          <span class="c"># Unit tests + a Chromium browser-compatibility run</span>
+npm run <span class="nb">test</span>:changed        <span class="c"># Only the tests that cover the files you changed</span>
 
-<span class="c"># Comprehensive testing (&lt; 90 seconds)</span>
-npm run <span class="nb">test</span>:all:safe          <span class="c"># Jest + Playwright + Accessibility + Mermaid</span>
+<span class="c"># One kind of test</span>
+npm run <span class="nb">test</span>:unit           <span class="c"># All Jest unit tests</span>
+npm run <span class="nb">test</span>:e2e            <span class="c"># All Playwright tests, in Chromium</span>
+npm run <span class="nb">test</span>:a11y           <span class="c"># WCAG 2.2 AA checks with axe-core</span>
+npm run <span class="nb">test</span>:browser-compat <span class="c"># Compatibility checks in every configured browser</span>
 
-<span class="c"># Specialized testing</span>
-npm run <span class="nb">test</span>:a11y              <span class="c"># WCAG 2.1 AA compliance testing</span>
-npm run <span class="nb">test</span>:browser-compat    <span class="c"># Multi-browser compatibility matrix</span>
+<span class="c"># Everything</span>
+npm run <span class="nb">test</span>:all:safe       <span class="c"># Unit + end-to-end + Mermaid diagrams in three browsers</span>
 </code></pre></div></div>
+
+<p>Automated accessibility checks find many problems and miss others. A pass with the keyboard alone, and with a screen reader, is still part of the job.</p>
 
 <h3 id="️-build--deployment">🏗️ Build &amp; Deployment</h3>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Development builds</span>
-npm run build:parallel         <span class="c"># TypeScript + Jekyll simultaneously</span>
-npm run build:fast             <span class="c"># Rapid iteration builds</span>
+npm run build:parallel            <span class="c"># Type check + development Jekyll build, side by side</span>
 
 <span class="c"># Production builds</span>
-npm run build:parallel:optimized <span class="c"># Memory-efficient production builds</span>
-npm run deploy:optimized       <span class="c"># Automated private → public sync</span>
+npm run build:jekyll-prod         <span class="c"># Production Jekyll build, strict front matter</span>
+npm run build:parallel:optimized  <span class="c"># Production TypeScript + production Jekyll build</span>
 
-<span class="c"># Pre-commit validation</span>
-npm run precheckin             <span class="c"># Format → lint → clean → build → test → validate</span>
+<span class="c"># Gates</span>
+npm run precheckin                <span class="c"># Before a push</span>
+npm run quick:deploy-ready        <span class="c"># Before a deploy</span>
+
+<span class="c"># Publish, from your own machine</span>
+npm run deploy:production         <span class="c"># Build, then sync into the public repository</span>
 </code></pre></div></div>
 
-<h2 id="key-features--capabilities">Key Features &amp; Capabilities</h2>
+<p>Front matter is checked strictly only in production builds. A YAML mistake can pass every development build and still stop a deploy, so run <code class="language-plaintext highlighter-rouge">npm run build:jekyll-prod</code> after you change front matter.</p>
 
-<h3 id="typescript-development">TypeScript Development</h3>
+<p>After a deploy, review the changes in the public repository, then commit and push them there yourself.</p>
 
-<ul>
-  <li>
-<strong>Full IntelliSense Support</strong>: Autocomplete, type checking, and refactoring</li>
-  <li>
-<strong>Modern ES Features</strong>: ES2022 target with latest JavaScript features</li>
-  <li>
-<strong>Debugging Integration</strong>: VS Code debugging with source maps</li>
-  <li>
-<strong>Build Optimization</strong>: Parallel compilation with memory limits</li>
-</ul>
+<h2 id="-key-features--capabilities">✨ Key Features &amp; Capabilities</h2>
 
-<h3 id="jekyll-documentation">Jekyll Documentation</h3>
+<h3 id="-typescript-development">🔧 TypeScript Development</h3>
 
 <ul>
   <li>
-<strong>Live Reload</strong>: Instant feedback with automatic rebuilds and browser refresh</li>
+<strong>Strict Type Checking</strong>: Errors surface in the editor and in <code class="language-plaintext highlighter-rouge">npm run build:ts:check</code>, before anything runs</li>
   <li>
-<strong>Advanced Markdown</strong>: Enhanced syntax with code highlighting and tables</li>
+<strong>Editor Support</strong>: Autocomplete, inline errors and refactoring in VS Code</li>
   <li>
-<strong>SEO Optimized</strong>: Built-in SEO tags, sitemap generation, and meta optimization</li>
+<strong>Source Maps</strong>: Compiled output maps back to the TypeScript you wrote</li>
   <li>
-<strong>Content Management</strong>: FrontMatter CMS integration for visual editing</li>
+<strong>Browser Scripts</strong>: The site’s own scripts are written in TypeScript and compiled before they ship</li>
 </ul>
 
-<h3 id="testing-excellence">Testing Excellence</h3>
+<h3 id="-jekyll-site">📖 Jekyll Site</h3>
 
 <ul>
   <li>
-<strong>Multi-Level Testing</strong>: Jest unit tests, Playwright E2E, accessibility compliance</li>
+<strong>Live Reload</strong>: Save a file and the browser refreshes</li>
   <li>
-<strong>Cross-Browser Matrix</strong>: Automated testing across Chromium, Firefox, WebKit</li>
+<strong>Markdown with Extras</strong>: Syntax highlighting, tables and Mermaid diagrams</li>
   <li>
-<strong>Performance Monitoring</strong>: Built-in performance analysis and optimization</li>
+<strong>SEO</strong>: Search tags, a sitemap and a feed are generated on every build</li>
   <li>
-<strong>CI/CD Integration</strong>: GitHub Actions with parallel job execution</li>
+<strong>Content Management</strong>: FrontMatter CMS for editing posts and pages inside VS Code</li>
 </ul>
 
-<h3 id="quality-assurance">Quality Assurance</h3>
+<h3 id="-testing">🔬 Testing</h3>
 
 <ul>
   <li>
-<strong>Code Standards</strong>: ESLint 10.x with flat config, Prettier formatting</li>
+<strong>Three Levels</strong>: Jest unit tests, Playwright end-to-end tests, and axe-core accessibility checks</li>
   <li>
-<strong>Accessibility</strong>: WCAG 2.1 AA compliance with axe-core integration</li>
+<strong>Cross-Browser</strong>: Chromium, Firefox and WebKit</li>
   <li>
-<strong>Security</strong>: SBOM generation, vulnerability scanning, dependency auditing</li>
-  <li>
-<strong>Performance</strong>: Memory optimization, cache management, build monitoring</li>
+<strong>Selective Runs</strong>: <code class="language-plaintext highlighter-rouge">npm run test:changed</code> picks the tests for the files you touched</li>
 </ul>
 
-<h2 id="development-environment-setup">Development Environment Setup</h2>
+<h3 id="-quality-assurance">✅ Quality Assurance</h3>
 
-<h3 id="nodejs--typescript">Node.js &amp; TypeScript</h3>
+<ul>
+  <li>
+<strong>Code Standards</strong>: ESLint 10 with zero warnings allowed, and Prettier formatting</li>
+  <li>
+<strong>Accessibility</strong>: WCAG 2.2 AA, checked with axe-core and a color-contrast validator (<code class="language-plaintext highlighter-rouge">npm run validate:contrast</code>)</li>
+  <li>
+<strong>Security</strong>: Dependency audits (<code class="language-plaintext highlighter-rouge">npm run audit:all</code>) and a software bill of materials (<code class="language-plaintext highlighter-rouge">npm run sbom:generate</code>)</li>
+  <li>
+<strong>Git Hooks</strong>: The checks run on commit and on push, so a broken build does not leave your machine</li>
+</ul>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Verify Node.js version (22.8+ LTS required)</span>
-node <span class="nt">--version</span>
-npm <span class="nt">--version</span>
+<h2 id="development-environment-setup">🛠️ Development Environment Setup</h2>
 
-<span class="c"># TypeScript compilation check</span>
-npx tsc <span class="nt">--noEmit</span>              <span class="c"># Type checking without output</span>
-npm run build:ts:standard     <span class="c"># Full TypeScript build</span>
-npm run build:ts:performance  <span class="c"># Prod environment, performance settings</span>
-npm run build:ts:production   <span class="c"># Prod environment, performance, removeComments</span>
-npm run build:ts:memory-efficient <span class="c"># 2048 max-old-space</span>
+<h3 id="-nodejs--typescript">📦 Node.js &amp; TypeScript</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Install the Node.js version named in .nvmrc (26), then npm 12</span>
+nvm <span class="nb">install
+</span>nvm use
+npm <span class="nb">install</span> <span class="nt">-g</span> npm@12             <span class="c"># A new Node.js 26 can arrive with npm 11</span>
+
+<span class="c"># Verify</span>
+node <span class="nt">--version</span>                    <span class="c"># Expect v26.x</span>
+npm <span class="nt">--version</span>                     <span class="c"># Expect 12.x</span>
+
+<span class="c"># TypeScript</span>
+npm run build:ts:check            <span class="c"># Type check only, no output</span>
+npm run build:ts:standard         <span class="c"># Full build into dist/</span>
+npm run build:ts:performance      <span class="c"># Production settings</span>
+npm run build:ts:production       <span class="c"># Production settings, comments removed</span>
+npm run build:ts:memory-efficient <span class="c"># Production settings, 2048 MB Node.js memory limit</span>
 </code></pre></div></div>
 
-<h3 id="ruby--jekyll">Ruby &amp; Jekyll</h3>
+<h3 id="-ruby--jekyll">💎 Ruby &amp; Jekyll</h3>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Verify Ruby version (3.3.8+ required)</span>
-ruby <span class="nt">--version</span>
-bundle <span class="nt">--version</span>
+<p>Install Ruby 4.0.10 with rbenv. Install <code class="language-plaintext highlighter-rouge">rustc</code> first: without it Ruby is built without YJIT, and nothing tells you.</p>
 
-<span class="c"># Jekyll development</span>
-<span class="nb">cd </span>jekyll-site
-bundle <span class="nb">exec </span>jekyll serve <span class="nt">--livereload</span> <span class="nt">--drafts</span>  <span class="c"># Development server</span>
-bundle <span class="nb">exec </span>jekyll build                        <span class="c"># Production build</span>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Verify</span>
+ruby <span class="nt">--version</span>                    <span class="c"># Expect 4.0.10</span>
+ruby <span class="nt">--yjit</span> <span class="nt">--version</span>             <span class="c"># "+YJIT" in the output means YJIT is built in</span>
+bundle <span class="nt">--version</span>                  <span class="c"># Expect 4.x</span>
+
+<span class="c"># Jekyll, through the npm scripts</span>
+npm run dev:jekyll                <span class="c"># Development server with live reload</span>
+npm run dev:jekyll:drafts         <span class="c"># The same, with drafts</span>
+npm run build:jekyll              <span class="c"># Development build</span>
+npm run build:jekyll-prod         <span class="c"># Production build</span>
 </code></pre></div></div>
 
-<h3 id="code-examples">Code Examples</h3>
+<p>Prefer the npm scripts to a bare <code class="language-plaintext highlighter-rouge">bundle exec jekyll</code>: they set <code class="language-plaintext highlighter-rouge">GEM_HOME</code> and pass the right configuration files for development or production.</p>
+
+<h3 id="-browsers-for-testing">🌐 Browsers for Testing</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npm run playwright:ensure         <span class="c"># Download the browsers Playwright drives</span>
+npm run <span class="nb">install</span>:browser-deps      <span class="c"># System libraries they need (Linux and WSL; asks for sudo)</span>
+</code></pre></div></div>
+
+<h3 id="-code-examples">📝 Code Examples</h3>
 
 <h4 id="typescript-function-with-types">TypeScript Function with Types</h4>
 
 <div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">export</span> <span class="kr">interface</span> <span class="nx">WorkspaceConfig</span> <span class="p">{</span>
   <span class="nl">name</span><span class="p">:</span> <span class="kr">string</span><span class="p">;</span>
-  <span class="nl">version</span><span class="p">:</span> <span class="kr">string</span><span class="p">;</span>
   <span class="nl">features</span><span class="p">:</span> <span class="kr">string</span><span class="p">[];</span>
 <span class="p">}</span>
 
 <span class="k">export</span> <span class="kd">function</span> <span class="nf">createWorkspace</span><span class="p">(</span><span class="nx">config</span><span class="p">:</span> <span class="nx">WorkspaceConfig</span><span class="p">):</span> <span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">boolean</span><span class="o">&gt;</span> <span class="p">{</span>
-  <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="s2">`Setting up </span><span class="p">${</span><span class="nx">config</span><span class="p">.</span><span class="nx">name</span><span class="p">}</span><span class="s2"> v</span><span class="p">${</span><span class="nx">config</span><span class="p">.</span><span class="nx">version</span><span class="p">}</span><span class="s2">`</span><span class="p">);</span>
+  <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="s2">`Setting up </span><span class="p">${</span><span class="nx">config</span><span class="p">.</span><span class="nx">name</span><span class="p">}</span><span class="s2">`</span><span class="p">);</span>
   <span class="k">return</span> <span class="nb">Promise</span><span class="p">.</span><span class="nf">resolve</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
 <span class="p">}</span>
 
 <span class="c1">// Usage</span>
 <span class="kd">const</span> <span class="nx">config</span><span class="p">:</span> <span class="nx">WorkspaceConfig</span> <span class="o">=</span> <span class="p">{</span>
-  <span class="na">name</span><span class="p">:</span> <span class="dl">"</span><span class="s2">MIJUG .NET Workspace</span><span class="dl">"</span><span class="p">,</span>
-  <span class="na">version</span><span class="p">:</span> <span class="dl">"</span><span class="s2">1.3.5</span><span class="dl">"</span><span class="p">,</span>
-  <span class="na">features</span><span class="p">:</span> <span class="p">[</span><span class="dl">"</span><span class="s2">TypeScript</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">Jekyll</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">Testing</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">CI/CD</span><span class="dl">"</span><span class="p">],</span>
+  <span class="na">name</span><span class="p">:</span> <span class="dl">"</span><span class="s2">MIJUG.net Workspace</span><span class="dl">"</span><span class="p">,</span>
+  <span class="na">features</span><span class="p">:</span> <span class="p">[</span><span class="dl">"</span><span class="s2">TypeScript</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">Jekyll</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">Testing</span><span class="dl">"</span><span class="p">],</span>
 <span class="p">};</span>
 
 <span class="nf">createWorkspace</span><span class="p">(</span><span class="nx">config</span><span class="p">).</span><span class="nf">then</span><span class="p">((</span><span class="nx">success</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
@@ -1239,147 +1299,198 @@ bundle <span class="nb">exec </span>jekyll build                        <span cl
 
 <h4 id="jekyll-front-matter-configuration">Jekyll Front Matter Configuration</h4>
 
+<p>A documentation page, such as this one, needs a title, a description and a permalink. The layout comes from the site configuration.</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nn">---</span>
+<span class="na">title</span><span class="pi">:</span> <span class="s">Development Guide</span>
+<span class="na">description</span><span class="pi">:</span> <span class="s2">"</span><span class="s">One</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">two</span><span class="nv"> </span><span class="s">sentences</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">page</span><span class="nv"> </span><span class="s">covers.</span><span class="nv"> </span><span class="s">Search</span><span class="nv"> </span><span class="s">engines</span><span class="nv"> </span><span class="s">show</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">text."</span>
+<span class="na">permalink</span><span class="pi">:</span> <span class="s">/docs/development-guide/</span>
+<span class="na">nav_order</span><span class="pi">:</span> <span class="m">2</span>
+<span class="na">lastmod</span><span class="pi">:</span> <span class="s">2026-12-30T00:00:00.000Z</span>
+<span class="nn">---</span>
+</code></pre></div></div>
+
+<p>A blog post also names its layout, author and date, and the date matches the one in the file name.</p>
+
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nn">---</span>
 <span class="na">layout</span><span class="pi">:</span> <span class="s">post</span>
-<span class="na">title</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Development</span><span class="nv"> </span><span class="s">Guide"</span>
-<span class="na">date</span><span class="pi">:</span> <span class="s">2025-09-08</span>
-<span class="na">categories</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">development</span><span class="pi">,</span> <span class="nv">tutorial</span><span class="pi">]</span>
-<span class="na">tags</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">typescript</span><span class="pi">,</span> <span class="nv">jekyll</span><span class="pi">,</span> <span class="nv">testing</span><span class="pi">]</span>
-<span class="na">nav_order</span><span class="pi">:</span> <span class="m">2</span>
-<span class="na">description</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Complete</span><span class="nv"> </span><span class="s">development</span><span class="nv"> </span><span class="s">environment</span><span class="nv"> </span><span class="s">setup"</span>
+<span class="na">title</span><span class="pi">:</span> <span class="s">Development Guide</span>
+<span class="na">description</span><span class="pi">:</span> <span class="s2">"</span><span class="s">One</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">two</span><span class="nv"> </span><span class="s">sentences</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">post</span><span class="nv"> </span><span class="s">covers."</span>
 <span class="na">author</span><span class="pi">:</span> <span class="s">Bob Kranson</span>
+<span class="na">date</span><span class="pi">:</span> <span class="s">2026-12-30T18:30:00.000Z</span>
+<span class="na">categories</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="s">development</span>
+<span class="na">tags</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="s">typescript</span>
+  <span class="pi">-</span> <span class="s">jekyll</span>
 <span class="nn">---</span>
 </code></pre></div></div>
 
 <h4 id="packagejson-script-examples">Package.json Script Examples</h4>
 
+<p>Most scripts are short compositions of others. These three are copied from <code class="language-plaintext highlighter-rouge">package.json</code>:</p>
+
 <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
   </span><span class="nl">"scripts"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-    </span><span class="nl">"dev:optimized"</span><span class="p">:</span><span class="w"> </span><span class="s2">"concurrently </span><span class="se">\"</span><span class="s2">npm run dev:ts</span><span class="se">\"</span><span class="s2"> </span><span class="se">\"</span><span class="s2">npm run dev:jekyll</span><span class="se">\"</span><span class="s2"> --names </span><span class="se">\"</span><span class="s2">TS,Jekyll</span><span class="se">\"</span><span class="s2">"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"test:all:safe"</span><span class="p">:</span><span class="w"> </span><span class="s2">"npm run test:unit &amp;&amp; npm run test:e2e &amp;&amp; npm run test:a11y"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"build:parallel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"concurrently </span><span class="se">\"</span><span class="s2">npm run build:ts</span><span class="se">\"</span><span class="s2"> </span><span class="se">\"</span><span class="s2">npm run build:jekyll</span><span class="se">\"</span><span class="s2">"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"precheckin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"npm run format &amp;&amp; npm run lint:fix &amp;&amp; npm run clean &amp;&amp; npm run build:all &amp;&amp; npm run test:all"</span><span class="w">
+    </span><span class="nl">"dev:safe"</span><span class="p">:</span><span class="w"> </span><span class="s2">"npm run check-processes &amp;&amp; npm run dev:optimized"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"build:parallel:safe"</span><span class="p">:</span><span class="w"> </span><span class="s2">"npm run check-processes &amp;&amp; npm run build:parallel"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"test:all"</span><span class="p">:</span><span class="w"> </span><span class="s2">"npm run test:unit &amp;&amp; npm run test:e2e"</span><span class="w">
   </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div></div>
 
-<h2 id="troubleshooting">Troubleshooting</h2>
+<h2 id="-troubleshooting">🔍 Troubleshooting</h2>
 
-<h3 id="common-setup-issues">Common Setup Issues</h3>
+<h3 id="-common-setup-issues">🚧 Common Setup Issues</h3>
 
 <h4 id="nodejs-version-problems">Node.js Version Problems</h4>
 
-<p><strong>Problem</strong>: TypeScript compilation fails or npm scripts error
-<strong>Solution</strong>:</p>
+<p><strong>Problem</strong>: <code class="language-plaintext highlighter-rouge">npm ci</code> stops with a message about the Node.js or npm version, or TypeScript fails to compile.</p>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Use Node Version Manager</span>
-nvm <span class="nb">install</span> <span class="nt">--lts</span>
-nvm use <span class="nt">--lts</span>
-nvm <span class="nb">alias </span>default node
+<p><strong>Solution</strong>: Switch to the versions the project names.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>nvm <span class="nb">install</span>                   <span class="c"># Reads .nvmrc and installs Node.js 26</span>
+nvm use
+nvm <span class="nb">alias </span>default 26
+npm <span class="nb">install</span> <span class="nt">-g</span> npm@12
 </code></pre></div></div>
 
 <h4 id="rubyjekyll-issues">Ruby/Jekyll Issues</h4>
 
-<p><strong>Problem</strong>: Bundle install fails or Jekyll won’t start
-<strong>Solution</strong>:</p>
+<p><strong>Problem</strong>: <code class="language-plaintext highlighter-rouge">bundle install</code> fails, or Jekyll will not start.</p>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Configure Ruby environment</span>
+<p><strong>Solution</strong>: Point RubyGems at a folder you own, then reinstall.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Configure the Ruby environment</span>
 <span class="nb">echo</span> <span class="s1">'export GEM_HOME=$HOME/gems'</span> <span class="o">&gt;&gt;</span> ~/.bashrc
 <span class="nb">echo</span> <span class="s1">'export PATH=$HOME/gems/bin:$PATH'</span> <span class="o">&gt;&gt;</span> ~/.bashrc
 <span class="nb">source</span> ~/.bashrc
 
 <span class="c"># Reinstall dependencies</span>
-<span class="nb">cd </span>jekyll-site
-bundle clean <span class="nt">--force</span>
-bundle <span class="nb">install</span>
+npm run jekyll:setup
+</code></pre></div></div>
+
+<p>If Jekyll stops with <code class="language-plaintext highlighter-rouge">linked to incompatible libruby</code>, a gem was compiled under a different Ruby version. Rebuild it under the current one:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd </span>jekyll-site
+bundle pristine &lt;gem-name&gt;
 </code></pre></div></div>
 
 <h4 id="permission-errors">Permission Errors</h4>
 
-<p><strong>Problem</strong>: Cannot write to directories or install packages
-<strong>Solution</strong>:</p>
+<p><strong>Problem</strong>: npm or gem cannot write to a folder.</p>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Fix npm permissions (avoid sudo)</span>
-<span class="nb">mkdir</span> ~/.npm-global
-npm config <span class="nb">set </span>prefix <span class="s1">'~/.npm-global'</span>
-<span class="nb">echo</span> <span class="s1">'export PATH=~/.npm-global/bin:$PATH'</span> <span class="o">&gt;&gt;</span> ~/.bashrc
+<p><strong>Solution</strong>: Neither tool needs <code class="language-plaintext highlighter-rouge">sudo</code> here. With nvm, Node.js and its global packages already live in your home folder, so leave the npm <code class="language-plaintext highlighter-rouge">prefix</code> setting alone: nvm refuses to work when one is set.</p>
 
-<span class="c"># Fix Ruby gem permissions</span>
-gem <span class="nb">install </span>bundler <span class="nt">--user-install</span> <span class="nt">-v</span> <span class="s1">'~&gt; 4.0'</span>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># If an earlier "sudo npm" left files owned by root</span>
+<span class="nb">sudo chown</span> <span class="nt">-R</span> <span class="s2">"</span><span class="nv">$USER</span><span class="s2">"</span> ~/.npm
+
+<span class="c"># Gems install into $GEM_HOME (set above), with no sudo</span>
+gem <span class="nb">install </span>bundler <span class="nt">-v</span> <span class="s1">'~&gt; 4.0'</span>
 </code></pre></div></div>
 
 <h4 id="port-conflicts">Port Conflicts</h4>
 
-<p><strong>Problem</strong>: Development servers conflict on ports 4000 or 3000
-<strong>Solution</strong>:</p>
+<p><strong>Problem</strong>: A development server will not start because port 4000 is in use.</p>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># NEW: Use automated process checking (recommended)</span>
-npm run check-processes    <span class="c"># Check for conflicts</span>
-npm run kill-dev-servers   <span class="c"># Kill conflicting processes</span>
-npm run dev:restart        <span class="c"># Clean restart</span>
+<p><strong>Solution</strong>:</p>
 
-<span class="c"># Manual approach (if needed)</span>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Automated check (recommended)</span>
+npm run check-processes    <span class="c"># Report what is listening on ports 4000, 3000, 8080 and 8081</span>
+npm run kill-dev-servers   <span class="c"># Stop whatever is listening on those ports</span>
+npm run dev:restart        <span class="c"># Stop, then start again</span>
+
+<span class="c"># By hand</span>
 lsof <span class="nt">-i</span> :4000
-lsof <span class="nt">-i</span> :3000
-<span class="nb">kill</span> <span class="nt">-9</span> &lt;PID&gt;
+<span class="nb">kill</span> &lt;PID&gt;
 
-<span class="c"># Use alternative ports</span>
+<span class="c"># Or serve on another port</span>
 npm run dev:jekyll <span class="nt">--</span> <span class="nt">--port</span> 4001
 </code></pre></div></div>
 
+<p><code class="language-plaintext highlighter-rouge">kill-dev-servers</code> stops every process on those four ports, not only Jekyll, so check the report first if you run other servers. The Playwright tests expect the site on port 4000.</p>
+
 <h4 id="build-cache-corruption">Build Cache Corruption</h4>
 
-<p><strong>Problem</strong>: Builds fail or produce inconsistent results
-<strong>Solution</strong>:</p>
+<p><strong>Problem</strong>: Builds fail, or the site shows old content.</p>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Use process-safe build commands (recommended)</span>
-npm run build:parallel:safe    <span class="c"># Build with process checking</span>
-npm run quick:build            <span class="c"># Quick build with safety checks</span>
+<p><strong>Solution</strong>: Stop the servers, clear the generated folders, and build again.</p>
 
-<span class="c"># Manual cleanup</span>
-npm run kill-dev-servers <span class="o">&amp;&amp;</span> npm run clean <span class="o">&amp;&amp;</span> npm run build
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npm run kill-dev-servers <span class="o">&amp;&amp;</span> npm run clean <span class="o">&amp;&amp;</span> npm run build:parallel
 </code></pre></div></div>
 
-<h4 id="wsl-file-system-issues">WSL File System Issues</h4>
+<h4 id="front-matter-errors-at-deploy-time">Front Matter Errors at Deploy Time</h4>
 
-<p><strong>Problem</strong>: File watching doesn’t work or builds are slow
-<strong>Solution</strong>:</p>
+<p><strong>Problem</strong>: The site builds in development, and the production build or the deploy fails.</p>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Increase file watchers limit</span>
-<span class="nb">echo </span>fs.inotify.max_user_watches<span class="o">=</span>524288 | <span class="nb">sudo tee</span> <span class="nt">-a</span> /etc/sysctl.conf
-<span class="nb">sudo </span>sysctl <span class="nt">-p</span>
+<p><strong>Solution</strong>: Run the production build and read the first error. It is usually a YAML mistake in a file’s front matter, such as an unquoted colon in a title.</p>
 
-<span class="c"># Use WSL2 file system (not Windows mount)</span>
-<span class="c"># Work in /home/user/ not /mnt/c/</span>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npm run build:jekyll-prod
 </code></pre></div></div>
 
-<h3 id="performance-optimization">Performance Optimization</h3>
+<h4 id="end-to-end-tests-fail-after-an-update">End-to-End Tests Fail After an Update</h4>
+
+<p><strong>Problem</strong>: Every Playwright test fails at once, right after a dependency update.</p>
+
+<p><strong>Solution</strong>: A new Playwright needs its own browser builds.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npm run playwright:ensure
+</code></pre></div></div>
+
+<h4 id="file-watching-and-wsl">File Watching and WSL</h4>
+
+<p><strong>Problem</strong>: Live reload stops noticing changes, or a tool reports <code class="language-plaintext highlighter-rouge">ENOSPC: System limit for number of file watchers reached</code>.</p>
+
+<p><strong>Solution</strong>: Look at the limit, then raise it in a settings file of its own.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># The limit now</span>
+sysctl fs.inotify.max_user_watches
+
+<span class="c"># Raise it, in a file that is read at every boot</span>
+<span class="nb">echo</span> <span class="s1">'fs.inotify.max_user_watches = 524288'</span> | <span class="nb">sudo tee</span> /etc/sysctl.d/60-inotify-watches.conf
+
+<span class="c"># Load that file now, without a reboot</span>
+<span class="nb">sudo </span>sysctl <span class="nt">-p</span> /etc/sysctl.d/60-inotify-watches.conf
+
+<span class="c"># Confirm: expect 524288, now and again after the next reboot</span>
+sysctl fs.inotify.max_user_watches
+</code></pre></div></div>
+
+<p>Put the setting in <code class="language-plaintext highlighter-rouge">/etc/sysctl.d/</code>, not in <code class="language-plaintext highlighter-rouge">/etc/sysctl.conf</code>. Debian 13 no longer has that file, and a setting you add to it there is not loaded when the machine starts. A bare <code class="language-plaintext highlighter-rouge">sudo sysctl -p</code> reads only <code class="language-plaintext highlighter-rouge">/etc/sysctl.conf</code>, so name the file as shown.</p>
+
+<p>Raise the limit only if you see that error. The default depends on memory: an 8 GB machine starts at about 65,000 watches, and this workspace, open in VS Code, uses a few thousand.</p>
+
+<p>On WSL, keep the repository in the Linux file system (<code class="language-plaintext highlighter-rouge">/home/&lt;you&gt;/</code>), not on a Windows mount (<code class="language-plaintext highlighter-rouge">/mnt/c/</code>).</p>
+
+<h3 id="-performance-optimization">📈 Performance Optimization</h3>
 
 <h4 id="memory-issues">Memory Issues</h4>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Increase Node.js memory limit</span>
-npm run build:ts <span class="nt">--</span> <span class="nt">--max-old-space-size</span><span class="o">=</span>4096
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Build TypeScript with a raised Node.js memory limit (2048 MB)</span>
+npm run build:memory-efficient
 
-<span class="c"># Use memory-efficient testing</span>
+<span class="c"># Run the lighter end-to-end configuration with the same limit</span>
 npm run <span class="nb">test</span>:memory-efficient
 </code></pre></div></div>
 
 <h4 id="build-speed">Build Speed</h4>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Use parallel builds</span>
-npm run build:parallel:optimized
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Start Jekyll without its first build</span>
+npm run dev:fast
 
-<span class="c"># Enable caching</span>
-npm run cache:optimize
+<span class="c"># Run only the tests your changes need</span>
+npm run <span class="nb">test</span>:changed
 </code></pre></div></div>
 
-<h2 id="next-steps">Next Steps</h2>
+<h2 id="-next-steps">🎯 Next Steps</h2>
 
 <p>Once your environment is set up, explore these guides in order:</p>
 
 <ol>
   <li>
 <strong><a href="/docs/welcome-mijug-workspace/">Workspace Overview</a></strong> - Understand the complete architecture</li>
+  <li>
+<strong><a href="/docs/workspace-state-2026/">Workspace State 2026</a></strong> - What changed since the older guides were written</li>
   <li>
 <strong><a href="/docs/frontmatter-cms/">FrontMatter CMS</a></strong> - Visual content management setup</li>
   <li>
@@ -1390,46 +1501,58 @@ npm run cache:optimize
 <strong><a href="/docs/performance-optimization/">Performance Optimization</a></strong> - Advanced optimization techniques</li>
 </ol>
 
-<h2 id="performance-targets">Performance Targets</h2>
+<h2 id="typical-timings">⏱️ Typical Timings</h2>
+
+<p>Measured in December 2026 on a Raspberry Pi 5 (four cores, 8 GB of memory), with a warm cache. A desktop or laptop is faster, and a first build after <code class="language-plaintext highlighter-rouge">npm run clean</code> takes longer.</p>
 
 <table>
   <thead>
     <tr>
       <th>Operation</th>
-      <th>Target Time</th>
+      <th>Typical time</th>
       <th>Command</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><strong>Development Startup</strong></td>
-      <td>&lt; 15s</td>
+      <td><strong>Development start</strong></td>
+      <td>8 seconds</td>
       <td><code class="language-plaintext highlighter-rouge">npm run quick:start</code></td>
     </tr>
     <tr>
-      <td><strong>Parallel Build</strong></td>
-      <td>&lt; 12s</td>
+      <td><strong>Development build</strong></td>
+      <td>8 seconds</td>
+      <td><code class="language-plaintext highlighter-rouge">npm run build:parallel</code></td>
+    </tr>
+    <tr>
+      <td><strong>Production build</strong></td>
+      <td>8 seconds</td>
       <td><code class="language-plaintext highlighter-rouge">npm run build:parallel:optimized</code></td>
     </tr>
     <tr>
-      <td><strong>Smoke Tests</strong></td>
-      <td>&lt; 15s</td>
+      <td><strong>Health check</strong></td>
+      <td>20 seconds</td>
+      <td><code class="language-plaintext highlighter-rouge">npm run health-check</code></td>
+    </tr>
+    <tr>
+      <td><strong>Smoke tests</strong></td>
+      <td>1 minute</td>
       <td><code class="language-plaintext highlighter-rouge">npm run test:smoke</code></td>
     </tr>
     <tr>
-      <td><strong>Full Test Suite</strong></td>
-      <td>&lt; 90s</td>
-      <td><code class="language-plaintext highlighter-rouge">npm run test:all:safe</code></td>
+      <td><strong>Pre-push gate</strong></td>
+      <td>1 to 2 minutes</td>
+      <td><code class="language-plaintext highlighter-rouge">npm run precheckin</code></td>
     </tr>
     <tr>
-      <td><strong>Pre-commit Check</strong></td>
-      <td>&lt; 120s</td>
-      <td><code class="language-plaintext highlighter-rouge">npm run precheckin</code></td>
+      <td><strong>Full test suite</strong></td>
+      <td>4 minutes</td>
+      <td><code class="language-plaintext highlighter-rouge">npm run test:all:safe</code></td>
     </tr>
   </tbody>
 </table>
 
-<h2 id="getting-help">Getting Help</h2>
+<h2 id="-getting-help">💬 Getting Help</h2>
 
 <ul>
   <li>
@@ -1438,15 +1561,26 @@ npm run cache:optimize
 <strong>Specific Topics</strong>: Explore the <a href="/docs/">complete documentation</a>
 </li>
   <li>
-<strong>Community Support</strong>: <a href="/contact/">Contact our team</a> for assistance</li>
+<strong>Community Support</strong>: <a href="/contact/">Contact us</a> for assistance</li>
   <li>
-<strong>GitHub Issues</strong>: Check the repository for known issues and solutions</li>
+<strong>GitHub Issues</strong>: Check the <a href="https://github.com/Kranson-Enterprises/mijug-dot-net/issues" rel="external noopener noreferrer" target="_blank">public repository’s issues</a> for known problems and their solutions, or open one there with the content request or security report form</li>
 </ul>
 
 <hr>
 
-<p><strong>Environment</strong>: WSL2 + Ubuntu 24.04 LTS | Node.js v26.x | npm v12.x | Ruby v4.0.10 + Bundler 4
-<strong>Last Updated</strong>: September 28, 2025</p>
+<table>
+  <tbody>
+    <tr>
+      <td>
+<strong>Environment</strong>: Debian 13 or Ubuntu 22.04 and later (WSL2 on Windows)</td>
+      <td>Node.js v26.x</td>
+      <td>npm v12.x</td>
+      <td>Ruby v4.0.10 + Bundler 4</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Last Updated</strong>: December 30, 2026</p>
 </div>
 </article>
 </div>
@@ -1468,7 +1602,7 @@ npm run cache:optimize
         </div>
         <div class="footer-col footer-col-3">
           <p>
-            © 2026
+            © 2027
             <a rel="external nofollow" href="https://share.google/8Ir6br641K4uU74l2">Kranson Enterprises</a><br>
                 subscribe
             <a href="/feed.xml">via RSS<svg class="svg-icon">
@@ -1549,8 +1683,8 @@ npm run cache:optimize
 
 
   <!-- Accessibility enhancement for Rouge code blocks: preserve code semantics with accessible labels -->
-  <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
-    // Code block accessibility - ES2020 optimized
+  <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
+    // Code block accessibility
     (() => {
       'use strict';
 
@@ -1584,8 +1718,8 @@ npm run cache:optimize
     })();
   </script>
 
-  <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
-    // Navigation toggle functionality - ES2020 optimized
+  <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
+    // Navigation toggle functionality
     (() => {
       'use strict';
 
@@ -1799,7 +1933,7 @@ npm run cache:optimize
   </script>
 
   <!-- Lazy-load dynamic navigation items (optimization #7) -->
-  <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
+  <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
     // @ts-nocheck -- Liquid template tags are not valid JS; suppress false-positive parse errors
     (() => {
       'use strict';

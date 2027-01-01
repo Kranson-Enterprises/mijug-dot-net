@@ -1,12 +1,12 @@
 {
   "status": "ok",
-  "timestamp": "2026-12-29 22:54:45 UTC",
+  "timestamp": "2027-01-01 00:08:12 UTC",
   "version": "1.0.0",
   "services": {
     "website": {
       "status": "operational",
       "response_time": "fast",
-      "last_updated": "2026-12-29 22:54:45 UTC"
+      "last_updated": "2027-01-01 00:08:12 UTC"
     },
     "jekyll": {
       "status": "operational",
@@ -15,11 +15,11 @@
     }
   },
   "metrics": {
-    "total_posts": 33,
+    "total_posts": 34,
     "total_docs": 24,
     "total_pages": 7,
     "categories": 26,
-    "tags": 94
+    "tags": 95
   },
   "uptime": {
     "status": "monitoring",

@@ -16,7 +16,7 @@
   -->
   <meta http-equiv="Content-Security-Policy" content="
       default-src 'self';
-      script-src 'self' 'unsafe-eval' 'unsafe-inline' 'nonce-ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44' 'strict-dynamic' https: http:;
+      script-src 'self' 'unsafe-eval' 'unsafe-inline' 'nonce-158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563' 'strict-dynamic' https: http:;
       style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net ;
       style-src-elem 'self' 'unsafe-inline' ;
       img-src 'self' data: https:;
@@ -544,9 +544,9 @@ img {
   will-change: transform;
 }
 </style>
-<link rel="preload" href="/assets/main.css?v=6a7156203e27397e23945319d5a24d9b4aadacabd3eee4dabffee44215f6e653" as="style" id="main-css-preload">
-<noscript><link rel="stylesheet" href="/assets/main.css?v=6a7156203e27397e23945319d5a24d9b4aadacabd3eee4dabffee44215f6e653"></noscript>
-<script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
+<link rel="preload" href="/assets/main.css?v=3a761380e1bc8eb2e5c49913829e3d7ec11a776654a969a6986a541e1e76aae8" as="style" id="main-css-preload">
+<noscript><link rel="stylesheet" href="/assets/main.css?v=3a761380e1bc8eb2e5c49913829e3d7ec11a776654a969a6986a541e1e76aae8"></noscript>
+<script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
   // Convert preload to stylesheet after load (CSP compliant)
   var preload = document.getElementById('main-css-preload');
   if (preload) {
@@ -561,22 +561,22 @@ img {
   
   <title>Articles Tagged Migration | MIJUG.net</title>
   
-  <meta name="version" content="Dec 29, 2026" />
+  <meta name="version" content="Jan 01, 2027" />
   
 
   
 
   <meta name="google-site-verification" content="googlece83719b3f856e56" />
-  <meta name="cache-version" content="20261229" />
+  <meta name="cache-version" content="20270101" />
 
   <noscript>
     <div class="legacy-browser-notice" role="alert">
-      <strong>No Script Support Available</strong>
-      <span class="notice-detail">Your browser does not support modern features required.</span>
+      <strong>This site needs JavaScript.</strong>
+      <span class="notice-detail">It is turned off in your browser, or your browser is too old to run it. Please turn it on, or use a current Chrome, Edge, Firefox or Safari.</span>
     </div>
   </noscript>
-  <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
-    // Enhanced module support detection - ES2020 optimized
+  <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
+    // Enhanced module support detection
     (() => {
       'use strict';
 
@@ -593,62 +593,92 @@ img {
         const notice = document.createElement('div');
         notice.className = 'legacy-browser-notice';
         notice.role = 'alert';
-        notice.innerHTML = '<strong>No Module Support Available</strong><span class="notice-detail">Your browser does not support modern features required.</span>';
+        notice.innerHTML = '<strong>This site needs a newer browser.</strong> <span class="notice-detail">Yours is too old to show these pages. Please update it, or use a current Chrome, Edge, Firefox or Safari.</span>';
         document.body?.prepend(notice);
         return;
       }
     })();
   </script>
-  <!-- Attempt to load and run ES13 feature detection (syntax-only check) -->
+  <!-- The ES2022 gate: load the site bundle and run its feature test -->
   
   
   
   
-  <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44" type="module">
+  
+  
+  <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563" type="module">
     (async () => {
 
-      var supportsEcmascript13 = false;
+      // Three outcomes, and only one of them blocks the page:
+      //   supported    the bundle loaded and its feature test passed
+      //   unsupported  the browser cannot parse the bundle (a SyntaxError), or the feature test failed: it is
+      //                below ES2022, and such browsers are blocked (.claude/rules/typescript-es2022.md)
+      //   unknown      the bundle did not arrive (a network fault, a blocker, a request the browser upgraded or
+      //                refused), or arrived without its feature test. That says nothing about the browser, so the
+      //                page stays as it is.
+      // The feature test is the bundle's export `testES13Features`, taken from the imported module and nowhere
+      // else: `npm run check:es13` fails a build whose bundle does not export it.
+      // The test is awaited: it is async, and its result is the verdict (workspace review 2026-12, F20).
+      // The verdict is written to the html element's data-es2022 attribute, where CSS and the browser tests
+      // (tests/e2e/browser-compatibility.spec.ts) can read it.
+      let verdict = 'unknown';
       const html = document.documentElement;
-      const candidatePaths = ['/assets/js/mijug-es13.min.js', '/assets/js/mijug-es13-bundle.js'];
-      for (const path of candidatePaths) {
-        try {
-          const mod = await import(path);
-          if (mod && typeof mod.testES13Features === 'function') {
-            try {
-              mod.testES13Features();
-              supportsEcmascript13 = true;
-              break;
-            } catch (e) { console.error('ES13 test failed:', e); }
-          } else if (typeof window.testES13Features === 'function') {
-            try {
-              window.testES13Features();
-              supportsEcmascript13 = true;
-              break;
-            } catch (e) { console.error('ES13 test failed:', e); }
-          } else {
-            console.debug('ES13 test module loaded but `testES13Features` not found.');
+      const path = '/assets/js/mijug-es13.min.js?v=158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563';
+      try {
+        const mod = await import(path);
+        const test = mod.testES13Features;
+        if (typeof test === 'function') {
+          try {
+            await test();
+            verdict = 'supported';
+          } catch (e) {
+            console.error('ES13 test failed:', e);
+            verdict = 'unsupported';
           }
-        } catch (err) {
-          console.debug('ES13 test module not present or failed to import:', path, err);
+        } else {
+          console.debug('Site bundle loaded but it does not export `testES13Features`:', path);
+        }
+      } catch (err) {
+        if (err instanceof SyntaxError) {
+          verdict = 'unsupported';
+        } else {
+          console.debug('Site bundle did not load:', path, err);
         }
       }
-      if (!supportsEcmascript13) {
+      html.setAttribute('data-es2022', verdict);
+      if (verdict === 'unsupported') {
         html.classList.add('no-ES2022');
-        // Show legacy browser notice for commerce functionality
-        document.write('<div class="legacy-browser-notice" role="alert"><strong>No ES2022 Support Available</strong><span class="notice-detail">Your browser does not support modern features required.</span></div>');
-        return; // Exit early for legacy browsers
+        // Block the page: the notice takes the place of the page's content. It is done in the DOM and not with
+        // document.write(): from an async script a write is honoured or ignored depending on the browser and the
+        // moment (measured 2026-12 with one verdict: Chromium replaced the page, Firefox did in one case of two,
+        // WebKit on one page of two). Only old, plain DOM calls here: this is the code an old browser runs.
+        const block = () => {
+          const notice = document.createElement('div');
+          notice.className = 'legacy-browser-notice';
+          notice.setAttribute('role', 'alert');
+          notice.innerHTML = '<strong>This site needs a newer browser.</strong> <span class="notice-detail">Yours is too old to show these pages. Please update it, or use a current Chrome, Edge, Firefox or Safari.</span>';
+          document.body.innerHTML = '';
+          document.body.appendChild(notice);
+        };
+        if (document.body) {
+          block();
+        } else {
+          document.addEventListener('DOMContentLoaded', block);
+        }
       }
+      // supported, or unknown: the page stays as it is
     })();
   </script>
-  <!-- WCAG 2.1 AA Accessibility Enhancements for scrollable regions -->
-  <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44" type="module" src="/assets/js/mijug-es13.min.js?v=ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44" defer crossorigin="anonymous"></script>
+
+  <!-- WCAG 2.2 AA Accessibility Enhancements for scrollable regions -->
+  <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563" type="module" src="/assets/js/mijug-es13.min.js?v=158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563" defer crossorigin="anonymous"></script>
 
   <link rel="alternate" type="application/rss+xml" title="My Info Just Under Glass"
     href="/feed.xml" />
   
   
-  <link rel="icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261229" />
-  <link rel="apple-touch-icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20261229" />
+  <link rel="icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20270101" />
+  <link rel="apple-touch-icon" type="image/png" href="/assets/kranson_enterprises_logo_180x180.png?v=20270101" />
   
   <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
   
@@ -688,13 +718,13 @@ img {
 </script>
 
 
-    <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
+    <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
   window.MIJUG = window.MIJUG || {};
-  window.MIJUG.cacheVersion = "20261229";
+  window.MIJUG.cacheVersion = "20270101";
 </script>
 
     
-    <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
+    <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
       window.MIJUG_DISABLE_PRINT = true;
       // Disable context menu without inline event handler (CSP compliant)
       document.addEventListener('DOMContentLoaded', function () {
@@ -706,7 +736,7 @@ img {
     </script>
     
 
-    <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44" src="/assets/js/mijug-consent.min.js?v=ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44"
+    <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563" src="/assets/js/mijug-consent.min.js?v=158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563"
   data-policy-version="1"
   data-max-age-days="180" data-ga-id="G-W1M1N0DCD4" data-clarity-id="xf9fa0avlg" data-adsense-client="ca-pub-3383458876439157"></script>
 
@@ -724,14 +754,14 @@ img {
     <div class="wrapper">
       <a class="site-title" rel="home" href="/">
         
-        <img src="/assets/kranson_enterprises_logo_180x180.png?v=20261229" alt="My Info Just Under Glass" width="50" height="50">
+        <img src="/assets/kranson_enterprises_logo_180x180.png?v=20270101" alt="My Info Just Under Glass" width="50" height="50">
          My Info Just Under Glass
       </a>
 
       <!-- Mobile navigation toggle button -->
       <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation menu">
         
-        <img src="/assets/logo-mijug-48x48.png?v=20261229" alt="logo" width="24" height="24" aria-hidden="true">
+        <img src="/assets/logo-mijug-48x48.png?v=20270101" alt="logo" width="24" height="24" aria-hidden="true">
          Menu
       </button>
 
@@ -1038,7 +1068,7 @@ img {
         </div>
         <div class="footer-col footer-col-3">
           <p>
-            © 2026
+            © 2027
             <a rel="external nofollow" href="https://share.google/8Ir6br641K4uU74l2">Kranson Enterprises</a><br>
                 subscribe
             <a href="/feed.xml">via RSS<svg class="svg-icon">
@@ -1119,8 +1149,8 @@ img {
 
 
   <!-- Accessibility enhancement for Rouge code blocks: preserve code semantics with accessible labels -->
-  <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
-    // Code block accessibility - ES2020 optimized
+  <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
+    // Code block accessibility
     (() => {
       'use strict';
 
@@ -1154,8 +1184,8 @@ img {
     })();
   </script>
 
-  <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
-    // Navigation toggle functionality - ES2020 optimized
+  <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
+    // Navigation toggle functionality
     (() => {
       'use strict';
 
@@ -1369,7 +1399,7 @@ img {
   </script>
 
   <!-- Lazy-load dynamic navigation items (optimization #7) -->
-  <script nonce="ba147ed81976d6c056193713ce80668f349a49c2bd6d11b50da4bd550aadad44">
+  <script nonce="158620e1a4a25e4283a960faabb151c3fdd0915141f8f930abe007cf2d31c563">
     // @ts-nocheck -- Liquid template tags are not valid JS; suppress false-positive parse errors
     (() => {
       'use strict';
